@@ -1,0 +1,184 @@
+{
+  "generatedAt": "2026-12-09",
+  "generator": "built-in image_gen",
+  "purpose": "itmakers portfolio business photographs",
+  "notes": [
+    "All images visually inspected. Generated images are illustrative assets, not evidence of real clients or completed customer projects.",
+    "maki-set image contains 20 visible pieces (four rows of five), despite the original prompt's 24-piece request. Match visible count in menu copy.",
+    "maki-rolls image shows six pieces; maki-nigiri shows two pieces.",
+    "OSNOVA interior has a distant classical tower outside the window; avoid a specific address claim from the photograph."
+  ],
+  "assets": [
+    {
+      "key": "osnova-interior",
+      "prompt": "Use case: photorealistic-natural. Asset type: landscape 3:2 editorial photograph for a small renovation company's portfolio. Primary request: a believable completed apartment kitchen and living room in Minsk, beautiful but attainable renovation, matte warm white plaster, light natural oak cabinets, compact dining table, an understated terracotta accent, linen textiles and a lived-in book or ceramic cup. Architectural magazine photograph at eye level, realistic joinery, daylight from a tall window, tactile real materials, quiet natural shadows, no people. Wide interior composition, absolutely not a CGI render. No text, no logos, no watermark, no collage, no impossible geometry.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-7641aaa5-a1a1-431d-a5f4-b54afb5fd825.png",
+      "tool": "built-in image_gen",
+      "asset": "dist/assets/cases/osnova-interior.jpg",
+      "final_path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-bb57a275-9f6a-4c65-bf19-af54b245d381.png"
+    },
+    {
+      "key": "garage-workshop",
+      "prompt": "Use case: photorealistic-natural. Asset type: landscape 3:2 editorial photo for a Belarusian independent auto workshop. Primary request: clean but genuinely used auto service bay, an adult mechanic in dark graphite work clothes attentively checking an unbranded silver passenger car with its hood open. Plausible hands and tools, socket trays and a rolling toolbox, practical overhead industrial lights with daylight from garage door. Authentic small-business documentary photograph, candid activity rather than posed stock photo. Muted charcoal with small warm red accents, actual workshop detail and subtle wear. No text, no brand logos, no watermark, no collage.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-712c799c-90e6-4de6-bf44-b99b01211a68.png",
+      "tool": "built-in image_gen",
+      "asset": "dist/assets/cases/garage-workshop.jpg"
+    },
+    {
+      "key": "pulse-training",
+      "prompt": "Use case: photorealistic-natural. Asset type: landscape 3:2 documentary photograph for a small group fitness studio. Primary request: a real-looking neighborhood functional training studio in Minsk, three adult participants of different ordinary athletic builds and a coach in a candid small group session. Participants doing safe simple kettlebell deadlift or floor mobility exercises with correct anatomy and realistic positions. Black rubber floor, wooden boxes, lime detail on a wall, large windows and natural daylight, candid energetic but not glamorous. Modern editorial commercial photography with natural skin texture. No text, no logos, no watermark, no collage, no extra limbs.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-7fea2147-ac8c-44a5-9d6c-414b71c0cf65.png",
+      "tool": "built-in image_gen",
+      "asset": "dist/assets/cases/pulse-training.jpg"
+    },
+    {
+      "key": "anna-portrait",
+      "prompt": "Use case: photorealistic-natural. Asset type: landscape 3:2 environmental portrait for an independent career consultant's website. Primary request: an entirely fictional friendly professional woman around 35, Eastern European appearance, natural shoulder-length chestnut hair, wearing a simple pale blue shirt and dark trousers, sitting at a small contemporary consultation desk in a real cozy unbranded office. Notebook, ceramic cup, subtle books and green plant, warm natural side daylight. Approachable grounded expression, natural skin texture and ordinary small-business authenticity, documentary editorial portrait, not a beauty advertisement, believable hands. Subject near the right half, some calm background space on left for crop. No text, logos, watermarks or collage.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-2c107aaf-75b3-4dd2-bf3d-9e60c7deb90e.png",
+      "tool": "built-in image_gen",
+      "asset": "dist/assets/cases/anna-portrait.jpg"
+    },
+    {
+      "key": "detal-parts",
+      "prompt": "Use case: product-mockup. Asset type: landscape 3:2 real commercial photograph for an independent auto parts shop. Primary request: an authentic arranged brake disc, a pair of brake pads, an oil filter, pleated air filter and small sealed plain cardboard boxes on a graphite workshop counter. Correct plausible automotive component geometry and realistic stamped metal, rubber and paper texture, items clearly distinct, focus on front parts with warehouse shelves softly out of focus behind. Cool navy and neutral gray palette with small orange packaging accents. Practical retail photography, not a 3D rendering. No text, no logos, no watermark, no collage.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-391f7553-2414-4d1d-a905-86f39869c83a.png",
+      "tool": "built-in image_gen",
+      "asset": "dist/assets/cases/detal-parts.jpg"
+    },
+    {
+      "key": "lapa-grooming",
+      "prompt": "Use case: photorealistic-natural. Asset type: landscape 3:2 candid editorial photo for a neighborhood pet grooming salon. Primary request: an adult female professional groomer gently brushing a relaxed Welsh corgi on a stable nonslip grooming table in a bright practical small salon. Safe visible natural handling, plausible hands, a simple grooming brush, the corgi dry with natural fluffy golden-white fur and realistic animal anatomy. Pale blue accents, clean workstation, towels and mundane real equipment, daylight. Friendly documentary small-business photography, not exaggerated stock smiles. No text, no logos, no watermark, no collage.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-678c8a02-e019-4f89-ac17-52889e7f716b.png",
+      "tool": "built-in image_gen",
+      "asset": "dist/assets/cases/lapa-grooming.jpg"
+    },
+    {
+      "key": "lumi-studio",
+      "prompt": "Use case: photorealistic-natural. Asset type: landscape 3:2 editorial interior photo for a compact nail and lash studio. Primary request: a believable small neighborhood beauty studio in Minsk with two tidy manicure workstations, ergonomic chairs, task lamps, pale blush plaster walls and restrained burgundy accents. Real clean manicure tools neatly arranged, a small plant and coat hooks, natural daylight, believable circulation space and ordinary beautiful working interior, not an over-luxurious render. No people needed. Editorial architectural photography, tactile materials, natural shadows. No text, no logos, no watermark, no collage.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-b58744d8-9950-4440-a86c-cb02a4a47030.png",
+      "tool": "built-in image_gen",
+      "asset": "dist/assets/cases/lumi-studio.jpg"
+    },
+    {
+      "key": "headphones-photo",
+      "prompt": "Use case: product-mockup. Asset type: square 1:1 e-commerce product photograph. Primary request: a single pair of premium wireless over-ear headphones, dark plum and muted lavender materials, angled three-quarter view with earcups visibly cushioned, realistic headband mechanics and matte textured plastic, on a very pale lavender seamless tabletop backdrop. Soft natural studio shadow, clean product catalog photography, tangible fine material detail, restrained premium design. Entire product fits with generous even breathing room. No text, no logos, no watermark, no UI, no collage, no cable or unrelated props.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-e685a8ec-3ed0-418d-992f-de8c8fefd4ae.png",
+      "tool": "built-in image_gen",
+      "asset": "dist/assets/cases/headphones-photo.jpg"
+    },
+    {
+      "key": "lamp-photo",
+      "prompt": "Use case: product-mockup. Asset type: square 1:1 e-commerce product photograph. Primary request: a compact attractive desk lamp with a cream powder-coated metal base and short stem supporting a softly glowing warm opal glass dome, believable cable subtly visible behind the base, three-quarter view on a light neutral cream seamless tabletop background. Real studio commercial photo with a soft grounded shadow, tactile matte finish and glass texture, practical everyday product, entire lamp visible with generous breathing room. No text, logos, watermark, UI or collage.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-a7529539-2cf3-4728-989a-6f942e953a1e.png",
+      "tool": "built-in image_gen",
+      "asset": "dist/assets/cases/lamp-photo.jpg"
+    },
+    {
+      "key": "backpack-photo",
+      "prompt": "Use case: product-mockup. Asset type: square 1:1 e-commerce product photograph. Primary request: one realistic 18-liter olive and graphite urban backpack, quality woven fabric, visible stitching, main zipper, small front pocket, padded straps partially visible behind, practical restrained design. Standing three-quarter view on a very pale warm neutral seamless background, real soft studio lighting and natural grounded shadow, believable fabric texture, entire bag visible with generous breathing room. No text, logos, watermark, UI or collage.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-36daaf29-7b42-49e6-bab5-9b72d514dcbd.png",
+      "tool": "built-in image_gen",
+      "asset": "dist/assets/cases/backpack-photo.jpg"
+    },
+    {
+      "key": "speaker-photo",
+      "prompt": "Use case: product-mockup. Asset type: square 1:1 e-commerce product photograph. Primary request: a compact sand-colored portable bluetooth speaker with tightly woven fabric grille, softly rounded rectangular body, a small neutral woven carry loop and subtle physical control buttons on top. Unbranded restrained everyday product on a pale neutral beige seamless tabletop backdrop, three-quarter view, real studio lighting and softly grounded shadow, detailed believable woven texture, entire product fits with generous breathing room. No text, logos, watermark, UI or collage.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-8e18a74a-eefa-448a-8902-a89706b02eb2.png",
+      "tool": "built-in image_gen",
+      "asset": "dist/assets/cases/speaker-photo.jpg"
+    },
+    {
+      "key": "nestra-interior",
+      "prompt": "Use case: photorealistic-natural. Asset type: landscape 3:2 editorial photograph for a smart-home app. Primary request: an inhabited contemporary living room at early evening, warm table and floor lamps glowing, half-closed linen curtains framing large windows, a comfortable gray-green sofa with a loosely folded throw, a book and a ceramic cup on a wood coffee table, houseplants and a subtle modern wall thermostat. Tactile real oak, fabric and plaster, cozy and lived in, believable modest upper-middle-class home rather than a luxury showroom. Natural architectural photography, warm light pools and gentle dusk outside. No people, no text, no logos, no screens with UI, no collage, no watermark.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-4a86a97b-7964-4d8e-b646-b704f0d4dcf6.png",
+      "tool": "built-in image_gen",
+      "asset": "dist/assets/cases/nestra-interior.jpg"
+    },
+    {
+      "key": "forest-interior",
+      "prompt": "Use case: photorealistic-natural. Asset type: landscape 3:2 interior photograph for a forest cabin rental website. Primary request: a believable compact A-frame cabin living space with black-framed triangular tall windows overlooking a quiet pine forest, warm wood walls and visible roof rafters, a compact functional oak kitchenette, a linen-covered small couch, two mugs, a wool blanket and a simple dining table. Unpretentious thoughtful retreat, real proportions and coherent geometry, natural overcast forest daylight, tactile wooden details. Eye-level architectural editorial photograph, not a CGI render. No people, no text, no logos, no watermark, no collage.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-f69a6e53-2e2f-4755-a269-e0c309564279.png",
+      "tool": "built-in image_gen",
+      "asset": "dist/assets/cases/forest-interior.jpg"
+    },
+    {
+      "key": "maki-rolls",
+      "prompt": "Use case: photorealistic-natural. Asset type: square 1:1 restaurant menu photograph. Primary request: six beautifully made salmon Philadelphia sushi rolls on an understated ceramic restaurant plate, authentic Japanese rice and salmon texture, restrained cream cheese and cucumber visible, fine-cut ginger and a small realistic amount of wasabi at the side. Close but all food fits with breathing room, natural window light, appetizing real restaurant commercial photography, pale warm stone tabletop, a muted coral napkin edge. No text, no logos, no chopsticks crossing food, no watermark, no collage.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-30a7c64b-6d85-4a20-8495-d725310482bd.png",
+      "tool": "built-in image_gen",
+      "asset": "dist/assets/cases/maki-rolls.jpg"
+    },
+    {
+      "key": "bueno-pastry",
+      "prompt": "Use case: photorealistic-natural. Asset type: landscape 3:2 editorial café menu photograph. Primary request: a freshly baked buttery flaky croissant and a small berry-filled Danish pastry on a real ceramic café plate, a few natural crumbs, an off-white espresso cup softly out of focus behind, warm morning window light falling onto an oak café table. Authentic neighborhood coffee shop atmosphere, appetizing crisp pastry layers and real tactile ceramic, candid artisanal bakery commercial photograph, not an excessively glossy food ad. No people, text, logos, watermark or collage.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-af4a3165-2958-46bc-8d4e-7da1f1f4c429.png",
+      "tool": "built-in image_gen",
+      "asset": "dist/assets/cases/bueno-pastry.jpg"
+    },
+    {
+      "key": "maki-set",
+      "prompt": "Use case: photorealistic-natural. Asset type: square 1:1 restaurant menu photograph. Primary request: an appetizing assorted sushi set of 24 pieces on a restrained dark rectangular restaurant platter, four clearly distinct roll varieties arranged in tidy realistic rows: salmon Philadelphia, avocado and cucumber maki, shrimp tempura rolls, and toasted sesame-coated rolls. Authentic rice size, fresh fish texture, natural realistic food portions and fine ingredients, a little ginger and wasabi at one edge. Slightly overhead three-quarter food photography, whole platter visible with breathing room, soft window light on pale warm stone, a muted coral cloth edge. No text, no logos, no watermark, no collage.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-04fd8937-cf73-4b64-a2af-21884880bcec.png",
+      "tool": "built-in image_gen",
+      "asset": "dist/assets/cases/maki-set.jpg"
+    },
+    {
+      "key": "maki-nigiri",
+      "prompt": "Use case: photorealistic-natural. Asset type: square 1:1 restaurant menu photograph. Primary request: two beautifully formed salmon nigiri sushi pieces on a small muted ceramic restaurant plate, authentic small hand-pressed rice pillows topped with fresh salmon slices, visible natural rice grains and fish texture, a small piece of pickled ginger beside the sushi. Close but all food visible with generous breathing room, appetizing natural soft window light on a pale warm stone tabletop, quiet muted coral accent. Real commercial restaurant food photograph. No text, no logos, no watermark, no collage.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-949d9cb0-0813-4052-88d2-953b6ce2f812.png",
+      "tool": "built-in image_gen",
+      "asset": "dist/assets/cases/maki-nigiri.jpg"
+    },
+    {
+      "key": "lumi-lashes",
+      "prompt": "Use case: photorealistic-natural. Asset type: square 1:1 beauty studio portfolio photograph. Primary request: a natural close-up of one open eye, eyebrow and upper cheek of a fictional adult woman after a subtle professional lash and brow treatment. Light natural lash lift and neatly groomed brow, believable individual eyelashes, realistic eye anatomy and fine skin texture, calm neutral salon daylight, understated result suitable for an ordinary client, no dramatic makeup, no glamour retouching, no before-and-after split. Close editorial beauty photograph with soft pale rose background. No text, no logos, no watermark, no collage.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-7538de03-31b9-47e2-a590-6ea5c5d1c149.png",
+      "tool": "built-in image_gen",
+      "asset": "dist/assets/cases/lumi-lashes.jpg"
+    },
+    {
+      "key": "titan-lathe",
+      "prompt": "Use case: photorealistic-natural. Asset type: landscape 3:2 industrial equipment catalog photograph. Primary request: a believable unbranded compact enclosed CNC turning center for precision metal parts, 200 mm chuck class, in a clean but practical small machine factory. Front three-quarter view showing the entire machine clearly: rigid dark graphite and pale gray sheet metal enclosure, one open sliding safety door exposing a horizontal three-jaw chuck and a plausible turret inside, blank dark control display with ordinary tactile buttons on a side console, chip tray and leveling feet. Subtle muted mustard accent on one panel only. Correct engineered structure, realistic cable routing, natural brushed metal and painted steel, softly lit concrete factory backdrop with distant metal shelving. Commercial documentary product photograph, slightly elevated eye level, ample breathing room around machine. No readable text, numbers, brand names, logos, watermarks or collage.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-c904b8ea-2419-4687-93be-3603a2f4e952.png",
+      "tool": "built-in image_gen",
+      "asset": "dist/assets/cases/titan-lathe.jpg"
+    },
+    {
+      "key": "titan-mill",
+      "prompt": "Use case: photorealistic-natural. Asset type: landscape 3:2 industrial equipment catalog photograph. Primary request: a believable unbranded medium vertical CNC machining center in a clean practical machine factory, full machine in front three-quarter view. Pale gray and dark graphite enclosing panels, open front sliding door revealing a realistic vertical spindle above a horizontal T-slot metal work table with a small clamped aluminum billet, side mounted control panel with blank dark screen and tactile buttons, leveling feet, well-defined rigid frame and no impossible parts. Subtle muted mustard accent strip. Realistic cast and painted steel materials, slightly used but maintained, diffuse factory daylight, concrete floor and softly blurred workshop background. Commercial documentary product photo, generous negative space around the machine. No readable text, numbers, logos, watermarks or collage.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-7f9cd353-cc87-4339-b49b-22f63542d1ff.png",
+      "tool": "built-in image_gen",
+      "asset": "dist/assets/cases/titan-mill.jpg"
+    },
+    {
+      "key": "titan-press",
+      "prompt": "Use case: photorealistic-natural. Asset type: landscape 3:2 industrial equipment catalog photograph. Primary request: a believable unbranded 100-ton hydraulic workshop press, massive freestanding welded H-frame of dark graphite steel in a clean practical metal workshop, full object visible in front three-quarter view. Thick parallel upright columns, robust upper beam with a centered hydraulic cylinder and vertical polished ram, adjustable heavy lower press table supported evenly on two thick pins, manual pump unit and realistic black hydraulic hoses at the side, small circular pressure gauge with no legible markings. Subtle muted mustard accents on the crossbeam, heavy steel proportions and ordinary industrial wear. Concrete factory floor with distant out-of-focus machinery, soft window light, natural shadows. Industrial equipment catalog documentary photography with generous space around product. No readable text, brand names, logos, watermarks or collage.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-91942161-f5de-4f63-8314-2559bbe2e525.png",
+      "tool": "built-in image_gen",
+      "asset": "dist/assets/cases/titan-press.jpg"
+    },
+    {
+      "key": "maki-baked",
+      "prompt": "Use case: photorealistic-natural. Asset type: square 1:1 restaurant menu food photograph, matching a warm understated sushi restaurant palette. Primary request: exactly eight baked salmon sushi rolls, arranged in two clear rows of four pieces on a light handmade ceramic plate. Authentic small restaurant rolls with salmon and cream cheese filling, each topped with a restrained golden baked cheese cap, delicate lightly browned surface and a few tiny chopped scallion pieces, believable rice texture and ordinary restaurant portions. All eight pieces visible and countable, no other rolls and no sushi pieces hidden. A little pale pickled ginger and small wasabi dab at the edge. Slightly overhead three-quarter food photography, full plate comfortably in frame, pale warm stone tabletop, soft diffuse window daylight and subtle natural shadows. Real appetizing hot food, minimal natural melted cheese, no exaggerated cheese strings or heavy sauce. No text, logo, branding, watermark or collage.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-28208088-0d6a-4066-952f-11e451ebcbc4.png",
+      "tool": "built-in image_gen",
+      "asset": "dist/assets/cases/maki-baked.jpg"
+    },
+    {
+      "key": "maki-california",
+      "prompt": "Use case: photorealistic-natural. Asset type: square 1:1 restaurant menu food photograph, matching a warm understated sushi restaurant palette. Primary request: exactly eight California sushi rolls, arranged in two clear rows of four pieces on a light handmade ceramic plate. Each roll coated outside with vivid but naturally colored orange tobiko roe, with visible authentic crab meat, ripe avocado and cucumber filling, ordinary small restaurant portions, fine natural rice grains. All eight pieces visible and countable, no other rolls and no sushi pieces hidden. A little pale pickled ginger and small wasabi dab at the edge. Slightly overhead three-quarter food photography, full plate comfortably in frame, pale warm stone tabletop, soft diffuse window daylight and subtle natural shadows. Real appetizing fresh food, natural texture, no excessive glaze, not an illustration. No text, logo, branding, watermark or collage.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-15483c7a-8bf9-41d7-b09c-5ae30dbf065d.png",
+      "tool": "built-in image_gen",
+      "asset": "dist/assets/cases/maki-california.jpg"
+    }
+  ],
+  "edits": [
+    {
+      "key": "osnova-interior",
+      "prompt": "Edit this architectural interior photograph with one localized change only: replace the outdoor city view visible through every window pane with softly out-of-focus deciduous trees and ordinary low-rise anonymous residential buildings, without any distinctive tower, high-rise, monument, landmark, recognizable skyline or identifying signage. The outside scene should feel like an ordinary quiet city neighborhood on a bright overcast day. Preserve the entire interior exactly: the camera position, crop, room geometry, plaster and wood finishes, kitchen cabinetry, furniture, objects, textiles, window frames, reflections, original lighting direction, color palette and realistic photographic quality. Do not redesign, move, remove or add anything inside the room. Keep the existing 3:2 landscape composition and window exposure natural. No text, logos, watermark or collage.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-bb57a275-9f6a-4c65-bf19-af54b245d381.png",
+      "tool": "built-in image_gen",
+      "source": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-7641aaa5-a1a1-431d-a5f4-b54afb5fd825.png"
+    }
+  ]
+}

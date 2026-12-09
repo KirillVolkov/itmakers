@@ -7,6 +7,6 @@
     "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "test": "node --test scripts/test-preferences.mjs",
-    "check": "node --check scripts/build.mjs && node --check src/app.js && node --check src/demo.js && node --check src/mobile-demo.js && node --check src/byday.js && node --check src/business-apps.js && node --check src/preferences.js && node --check src/theme-init.js"
+    "check": "node --check scripts/build.mjs && node --check src/app.js && node --check src/demo.js && node --check src/mobile-demo.js && node --check src/byday.js && node --check src/business-apps.js && node --check src/preferences.js && node --check src/theme-init.js && node --check src/case-design.js"
   }
 }

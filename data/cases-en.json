@@ -1,0 +1,1112 @@
+{
+  "ui": {
+    "details": "What’s included",
+    "questions": "Useful to know",
+    "location": "Where we work",
+    "hours": "Opening hours",
+    "service": "Services",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "delivery": "Delivery and pickup",
+    "composition": "Ingredients and features",
+    "inStock": "In stock",
+    "productDetails": "About this product",
+    "close": "Close",
+    "addToCart": "Add to cart",
+    "orderNote": "Utensils, sauces and order requests",
+    "orderPlaceholder": "For example, no ginger, utensils for two",
+    "notes": "Requests",
+    "deliveryTime": "45–60 min",
+    "pickup": "Pickup",
+    "openNow": "Taking orders until 22:30",
+    "petCare": "We get to know your pet, choose the right care and take our time",
+    "homeAddress": "Apartment · Minsk",
+    "homeStatus": "All systems connected",
+    "humidity": "Humidity",
+    "devicesOnline": "Devices online",
+    "lastSync": "Updated just now",
+    "seller": "Seller",
+    "sellerName": "market / everyday essentials",
+    "returns": "Returns and exchanges",
+    "returnsText": "Keep the packaging and all included items. Check the terms for your product before buying.",
+    "payment": "Payment",
+    "paymentText": "Check the payment method and final total before placing your order.",
+    "budget": "Monthly budget",
+    "budgetNote": "Card spending and available limit",
+    "available": "Limit remaining",
+    "account": "Primary account",
+    "bankHelp": "In-app support",
+    "bankHelpText": "Help with transactions, your card and account settings in one place.",
+    "privacy": "Only you can see your balance",
+    "perServing": "Prepared serving weight",
+    "selected": "Selected",
+    "minutes": "min"
+  },
+  "projects": {
+    "les": {
+      "eyebrow": "Cabins in a pine forest · Minsk Region",
+      "heading": [
+        "Stay",
+        "closer to the forest."
+      ],
+      "hero": "Three small houses, each with a kitchen, underfloor heating and its own terrace. Coffee by a panoramic window in the morning, a walk away from city noise in the evening.",
+      "nav": [
+        "About the place",
+        "Inside the house",
+        "Houses and dates",
+        "Getting here"
+      ],
+      "intro": "Everything for a few unhurried days.",
+      "body": "No need to pack half your apartment: the house has dishes, towels, bed linen and cooking basics. The terraces are separate, and a forest trail is just a few steps away.",
+      "facts": [
+        [
+          "from 220 BYN",
+          "per night"
+        ],
+        [
+          "2–4 guests",
+          "per house"
+        ],
+        [
+          "15:00 / 12:00",
+          "check-in and check-out"
+        ]
+      ],
+      "storyTitle": "A small house with nothing overlooked.",
+      "storyText": "Each house has its own character: a high ceiling in Sosna, a spacious kitchen in Tishina and a large window facing the water in U Ozera. Choose the feel of your trip as well as the dates.",
+      "details": [
+        [
+          "Kitchen and breakfast",
+          "A fridge, stove, kettle, pour-over coffee dripper and dishes. Bring your own groceries."
+        ],
+        [
+          "Terrace and forest",
+          "Outdoor chairs, a table and your own space for an evening outside. Forest trails start nearby."
+        ],
+        [
+          "Comfort in any weather",
+          "Underfloor heating, hot water, Wi-Fi and storage space. You can park beside the house."
+        ]
+      ],
+      "faq": [
+        [
+          "Can I bring a dog?",
+          "Yes, let us know before your trip. We’ll suggest the most suitable house and agree on the details of your pet’s stay."
+        ],
+        [
+          "What’s included in the price?",
+          "Your stay, bed linen, towels, dishes, internet and use of your own terrace. Additional services are discussed separately."
+        ],
+        [
+          "How can I get there without a car?",
+          "Once you’ve chosen your dates, we can discuss a route to the nearest town or village and arrange to meet you there."
+        ]
+      ],
+      "contact": [
+        "Take a couple of days for yourself.",
+        "Browse the houses and available dates. Before your trip, we’ll confirm who’s coming, your arrival time and anything else that matters to you.",
+        "Minsk Region · countryside stays",
+        "Check-in from 15:00 · check-out by 12:00",
+        "Choose a house and dates"
+      ]
+    },
+    "lumi": {
+      "eyebrow": "Nail, lash and brow studio · Minsk",
+      "heading": [
+        "Looking good.",
+        "On your terms."
+      ],
+      "hero": "A manicure that fits your routine, natural-looking lashes and brows without heavy outlines. Book a specialist at a time that’s convenient for you.",
+      "nav": [
+        "Studio",
+        "Our approach",
+        "Services and booking",
+        "Find us"
+      ],
+      "intro": "Let’s discuss shape, color and your daily routine.",
+      "body": "Short nails for work, a soft nude or a color to suit your mood — we’ll start with what feels comfortable for you. Before treatment, we’ll confirm your wishes and what the service includes.",
+      "facts": [
+        [
+          "65 BYN",
+          "manicure with polish"
+        ],
+        [
+          "60 minutes",
+          "treatment time"
+        ],
+        [
+          "09:00–21:00",
+          "every day"
+        ]
+      ],
+      "storyTitle": "A place you don’t need an occasion to visit.",
+      "storyText": "Two workstations, soft lighting and time to choose a color. Alina specializes in neat polish and short nails; Maria works with lashes and natural brow shapes. Choose your specialist when booking.",
+      "details": [
+        [
+          "Know what’s included",
+          "Nail care, shaping and polish are included in the manicure. We’ll discuss removal and any extra designs before we start."
+        ],
+        [
+          "Your shape and length",
+          "We choose an approach based on the condition of your nails and how you use your hands each day."
+        ],
+        [
+          "Easy booking",
+          "ByDay shows services, specialists and times. Compare your options at your own pace and review your selection."
+        ]
+      ],
+      "faq": [
+        [
+          "How much time should I allow?",
+          "Around an hour for a manicure with polish. For complex designs or extra care, it’s best to discuss the time needed in advance."
+        ],
+        [
+          "Can I book removal only?",
+          "Yes, choose the treatment you need or let us know before your visit. You don’t have to get a new coat of polish."
+        ],
+        [
+          "What if I’m running late?",
+          "Let us know as soon as you can. We’ll work out whether there’s enough time left or whether it’s better to reschedule."
+        ]
+      ],
+      "contact": [
+        "Make time for yourself.",
+        "Choose a treatment and specialist. You can discuss removal, design and any care needs before your visit.",
+        "Minsk · Victory Square area",
+        "Daily · 09:00–21:00",
+        "Choose a treatment"
+      ]
+    },
+    "titan": {
+      "eyebrow": "Metalworking · supply and configuration",
+      "heading": [
+        "Equipment",
+        "for your parts."
+      ],
+      "hero": "We select machines based on the material, workpiece dimensions and accuracy you need. Our proposal covers the configuration, site requirements and clear delivery stages.",
+      "nav": [
+        "About supply",
+        "Configuration",
+        "Catalog",
+        "Ask an engineer"
+      ],
+      "intro": "First, the technical requirements. Then, the machine.",
+      "body": "A useful comparison starts with a part drawing, material and production volume. We use these to discuss power, working area, tooling and connection requirements.",
+      "facts": [
+        [
+          "CNC and conventional",
+          "turning and milling"
+        ],
+        [
+          "380 V",
+          "connection requirements to be confirmed"
+        ],
+        [
+          "Depends on configuration",
+          "price and delivery time"
+        ]
+      ],
+      "storyTitle": "Delivery with a plan for getting started.",
+      "storyText": "Door dimensions, floor load capacity, maintenance access and power supply matter as much as the machine’s specifications when getting it running. We review these before agreeing on supply.",
+      "details": [
+        [
+          "Selection and comparison",
+          "Working diameter, axis travel, spindle speed and control system in one technical proposal."
+        ],
+        [
+          "Tooling and consumables",
+          "We discuss chucks, holders, cutting tools and consumables for your operations."
+        ],
+        [
+          "Delivery and commissioning",
+          "We agree on logistics, unloading, connection and the commissioning process."
+        ]
+      ],
+      "faq": [
+        [
+          "Why isn’t there a single catalog price?",
+          "The total depends on the control system, tooling, configuration and delivery terms. We compare proposals with the same scope."
+        ],
+        [
+          "What information do you need to select a machine?",
+          "A drawing or description of the part, material, workpiece dimensions and expected machine workload."
+        ],
+        [
+          "Can I see the site requirements?",
+          "Yes. For the selected model, we’ll provide dimensions, power requirements and the space needed for maintenance."
+        ]
+      ],
+      "contact": [
+        "Let’s discuss your production needs.",
+        "Choose a model or machining process. Your inquiry can include the material, part dimensions and expected workload.",
+        "Supply across Belarus · working with manufacturers",
+        "Mon–Fri · 09:00–18:00",
+        "Find equipment"
+      ]
+    },
+    "osnova": {
+      "eyebrow": "Apartment and property renovation · Minsk",
+      "heading": [
+        "Renovation with a clear",
+        "estimate and plan."
+      ],
+      "hero": "Preparation, rough work and finishing. We’ll assess the property’s condition, list the work needed and agree on what we handle ourselves and where other specialists are involved.",
+      "nav": [
+        "Approach",
+        "Scope of work",
+        "Estimate",
+        "Discuss your property"
+      ],
+      "intro": "Fewer surprises on site.",
+      "body": "Before we start, we inspect walls, floors and utility connection points. The estimate separates labor and materials, flags unresolved issues and sets out the sequence of work in advance.",
+      "facts": [
+        [
+          "from 40 BYN/m²",
+          "labor cost by renovation type"
+        ],
+        [
+          "Labor priced separately",
+          "materials are an additional cost"
+        ],
+        [
+          "Stage by stage",
+          "measurements, estimate, finishing and sign-off"
+        ]
+      ],
+      "storyTitle": "From a bare shell to a room that works for you.",
+      "storyText": "We discuss storage niches, outlet placement, tile joints and task lighting before finishing begins. This helps achieve a neat result without rework at the end.",
+      "details": [
+        [
+          "Rough preparation",
+          "Demolition, wall leveling, and floor and subfloor preparation — after inspecting the property."
+        ],
+        [
+          "Finishing",
+          "Tiles, paint, wallpaper, flooring and baseboards. We discuss joints and complex details separately."
+        ],
+        [
+          "Organizing the work",
+          "We agree on site access, purchasing, waste removal and inspection points for each stage."
+        ]
+      ],
+      "faq": [
+        [
+          "What does the calculator show?",
+          "An initial guide based on floor area and renovation type. It excludes materials, complex demolition and bespoke work."
+        ],
+        [
+          "Can you renovate just one room?",
+          "Yes. We’ll discuss the scope, the room’s condition and how to separate the work area from the rest of the apartment."
+        ],
+        [
+          "Who buys the materials?",
+          "You can buy them yourself from an agreed list, or arrange separate help with selection and delivery."
+        ]
+      ],
+      "contact": [
+        "Let’s start with your property.",
+        "Enter the floor area and the kind of renovation you need. After an inspection, we can confirm the scope, stages and estimate.",
+        "Minsk and nearby suburbs",
+        "Measurements and meetings · by arrangement",
+        "Estimate the work"
+      ]
+    },
+    "detal": {
+      "eyebrow": "Car parts and consumables · Minsk",
+      "heading": [
+        "The right part.",
+        "First time."
+      ],
+      "hero": "Filters, pads, discs and consumables for scheduled maintenance. Search by part number and check compatibility with your specific vehicle configuration before ordering.",
+      "nav": [
+        "About the store",
+        "Selection and collection",
+        "Catalog",
+        "Getting your order"
+      ],
+      "intro": "Find it by part number. Confirm it by VIN.",
+      "body": "Even the same car model can have different brakes, engines and filter mounts. Build a parts list in the catalog, then check compatibility before buying.",
+      "facts": [
+        [
+          "By part number",
+          "search without extra categories"
+        ],
+        [
+          "BYN",
+          "prices per item"
+        ],
+        [
+          "Pickup",
+          "after availability is confirmed"
+        ]
+      ],
+      "storyTitle": "Everything for your next service.",
+      "storyText": "An oil change needs more than a filter and a container of oil. You may also need a sealing ring, drain plug or extra fasteners. It’s easier to check these details in advance.",
+      "details": [
+        [
+          "Compatibility check",
+          "We check the part number, engine, model year and configuration details. A VIN helps us select the right part."
+        ],
+        [
+          "Quantity and what’s included",
+          "We show the unit price and confirm whether a part is sold as a set or individually."
+        ],
+        [
+          "Collection and exchanges",
+          "We agree on availability, collection timing and exchange terms before payment. Keep the packaging and labels."
+        ]
+      ],
+      "faq": [
+        [
+          "Can I search for a part by name?",
+          "Yes, start with the type of part. If there are several options, confirm the part number or vehicle details."
+        ],
+        [
+          "Will one filter fit every engine in a model?",
+          "Not always. Compatibility depends on the engine, year and configuration; check before ordering."
+        ],
+        [
+          "What’s included in the list total?",
+          "The selected parts and quantities. Delivery and additional items are agreed separately."
+        ]
+      ],
+      "contact": [
+        "Build a list for your next service.",
+        "Find the parts you need and check the quantities. Availability and compatibility are confirmed before purchase.",
+        "Minsk · order collection and delivery by arrangement",
+        "Mon–Sat · 09:00–19:00",
+        "Find parts"
+      ]
+    },
+    "garage": {
+      "eyebrow": "Passenger car servicing · Minsk",
+      "heading": [
+        "Time for a service?",
+        "Book ahead."
+      ],
+      "hero": "Diagnostics, oil changes and brake servicing. We’ll discuss the symptoms, your car and a convenient time, then agree on the work after an inspection.",
+      "nav": [
+        "Service center",
+        "How we work",
+        "Services and booking",
+        "Visit the service center"
+      ],
+      "intro": "No guesswork when replacing parts.",
+      "body": "First, we’ll listen to what’s changed in your car’s behavior, then inspect it in a service bay. We’ll discuss any faults and consumables before starting repairs.",
+      "facts": [
+        [
+          "from 40 BYN",
+          "scheduled maintenance"
+        ],
+        [
+          "2 bays",
+          "choose when booking"
+        ],
+        [
+          "09:00–20:00",
+          "Monday — Saturday"
+        ]
+      ],
+      "storyTitle": "We’ll show you what needs attention now.",
+      "storyText": "Not every noise means an urgent repair. After inspection, we prioritize the work: what needs doing now and what can be monitored until the next service.",
+      "details": [
+        [
+          "Oil and filters",
+          "We’ll discuss oil specifications, quantity and the consumables your engine needs."
+        ],
+        [
+          "Braking system",
+          "We check pads, discs and related parts before agreeing on replacements."
+        ],
+        [
+          "Diagnostics",
+          "We read fault codes and compare them with the symptoms. A code alone doesn’t replace a vehicle inspection."
+        ]
+      ],
+      "faq": [
+        [
+          "Can I bring my own parts?",
+          "Yes, mention this when agreeing on the work. Compatibility and completeness need to be checked before installation."
+        ],
+        [
+          "How long will the service take?",
+          "It depends on the service and your car’s condition. The standard time is shown when booking; any extra work is discussed after inspection."
+        ],
+        [
+          "What happens if you find another fault?",
+          "We discuss it with the owner first. The scope and price change only after that conversation."
+        ]
+      ],
+      "contact": [
+        "Make time for your car.",
+        "Choose a service, bay and day. Have your make, model and a brief description of the problem ready.",
+        "Minsk · servicing by appointment",
+        "Mon–Sat · 09:00–20:00",
+        "Book a service"
+      ]
+    },
+    "nord": {
+      "eyebrow": "NØRD · private house architecture",
+      "heading": [
+        "A home begins",
+        "with how you live."
+      ],
+      "hero": "We design houses and interiors, from positioning on the site to layouts and materials. First, we understand how you live; then we draw the walls.",
+      "nav": [
+        "Studio",
+        "Project stages",
+        "Work",
+        "Discuss your home"
+      ],
+      "intro": "Beyond the facade: the way you move through each day.",
+      "body": "Where to leave wet boots, how to bring in groceries, where the morning light falls and where to work quietly — these questions shape the layout.",
+      "facts": [
+        [
+          "Private houses",
+          "architecture and layouts"
+        ],
+        [
+          "Interiors",
+          "materials, lighting and storage"
+        ],
+        [
+          "Stage by stage",
+          "from the brief to construction documents"
+        ]
+      ],
+      "storyTitle": "Fewer decisions left to chance on site.",
+      "storyText": "We coordinate architecture, interiors and technical requirements. We document decisions in drawings so window openings, stairs and built-in furniture don’t have to be worked out on site.",
+      "details": [
+        [
+          "Site and constraints",
+          "We study orientation, terrain, access and existing constraints before choosing the house’s form."
+        ],
+        [
+          "Concept and layouts",
+          "We explore daily routines and several design options. We discuss floor area, light and connections between rooms."
+        ],
+        [
+          "Construction documents",
+          "We agree on the documentation you need: plans, sections, details, specifications and support."
+        ]
+      ],
+      "faq": [
+        [
+          "How does the work begin?",
+          "With a conversation about your family, site, budget and routines. A site plan and examples of what you like are useful."
+        ],
+        [
+          "Can you design just the interior?",
+          "Yes, the house’s architecture and interior can be discussed as separate projects."
+        ],
+        [
+          "Do you help during construction?",
+          "We agree separately on the support and design reviews, alongside the scope of the project."
+        ]
+      ],
+      "contact": [
+        "Tell us about your future home.",
+        "We’ll start with the site, the rooms you need and what matters in your everyday life.",
+        "Minsk · house and interior design",
+        "Studio and online meetings · by appointment",
+        "View projects"
+      ]
+    },
+    "bueno": {
+      "eyebrow": "Your neighborhood café · Minsk",
+      "heading": [
+        "Your coffee.",
+        "First thing."
+      ],
+      "hero": "We brew espresso and filter coffee, bake croissants and give you time to choose. Pick something up on your way to work or stay by the window with your laptop.",
+      "nav": [
+        "Café",
+        "Coffee and pastries",
+        "Menu",
+        "Visit us"
+      ],
+      "intro": "For a quick stop or a long breakfast.",
+      "body": "Classic coffee, seasonal drinks and pastries in small batches. If you’re unsure what to choose, tell us whether you like milk, bright acidity or something sweeter.",
+      "facts": [
+        [
+          "08:00–21:00",
+          "coffee every day"
+        ],
+        [
+          "from 5 BYN",
+          "espresso"
+        ],
+        [
+          "To go or to stay",
+          "to suit your routine"
+        ]
+      ],
+      "storyTitle": "Mornings smell of coffee and buttery pastry.",
+      "storyText": "We brew the first filter coffee for opening. Croissants go into the display in batches rather than keeping the shelves equally full all day. The pastry selection may change by evening.",
+      "details": [
+        [
+          "Coffee to your taste",
+          "Espresso, cappuccino, flat white and filter coffee. Ask at the counter about the beans and flavor profile."
+        ],
+        [
+          "Milk and extras",
+          "Check milk options, sweetness and any allergens before ordering."
+        ],
+        [
+          "A place to pause",
+          "We have window tables and power outlets. At busy times, taking your drink to go can be convenient."
+        ]
+      ],
+      "faq": [
+        [
+          "Do you have plant-based milk?",
+          "Ask the barista about available options and any extra charge before ordering."
+        ],
+        [
+          "Can I bring a dog?",
+          "Yes, if your pet is comfortable around other guests. Please keep them close to you."
+        ],
+        [
+          "Is the full menu available all day?",
+          "We make drinks until closing; pastries depend on what’s left in the display."
+        ]
+      ],
+      "contact": [
+        "Stop by on your way.",
+        "Coffee, a few pastries and a place to take a breath. The menu and prices are just above.",
+        "Minsk · city café",
+        "Daily · 08:00–21:00",
+        "View menu"
+      ]
+    },
+    "pulse": {
+      "eyebrow": "Group workouts · Minsk",
+      "heading": [
+        "Train.",
+        "At your own pace."
+      ],
+      "hero": "Strength and functional training, mobility and stretching in a small group. Your trainer will demonstrate the technique and offer options for your fitness level.",
+      "nav": [
+        "Studio",
+        "Workout types",
+        "Schedule",
+        "First class"
+      ],
+      "intro": "You don’t need an athletic background to start.",
+      "body": "At your first class, tell us about your experience and any limitations. There’s no need to keep up with the person beside you: focus on learning the movement and finding a manageable load.",
+      "facts": [
+        [
+          "from 18 BYN",
+          "single class"
+        ],
+        [
+          "45–60 minutes",
+          "depending on the class type"
+        ],
+        [
+          "Morning and evening",
+          "scheduled classes"
+        ]
+      ],
+      "storyTitle": "A small group. Attention to movement.",
+      "storyText": "The studio has room to warm up, free weights and basic functional training equipment. The schedule alternates more demanding workouts with recovery-focused classes.",
+      "details": [
+        [
+          "Strength and functional training",
+          "Basic movement patterns, free weights and bodyweight exercises. The pace and exercises can be adapted."
+        ],
+        [
+          "Mobility and stretching",
+          "Steady-paced classes for movement control and mobility. No competition to see who can reach furthest."
+        ],
+        [
+          "Preparing for class",
+          "Bring comfortable clothes, clean shoes and water. If you have health limitations, discuss participation with your healthcare professional beforehand."
+        ]
+      ],
+      "faq": [
+        [
+          "Is the class suitable for beginners?",
+          "Check the group’s level and tell the trainer about your experience before class begins."
+        ],
+        [
+          "What should I bring?",
+          "Comfortable sportswear, a change of shoes and water. The studio provides the equipment for the class."
+        ],
+        [
+          "Can I choose a trainer?",
+          "Yes, when booking you can view the workout type, duration and available trainer."
+        ]
+      ],
+      "contact": [
+        "Start with one class.",
+        "Choose a day and workout type. Before your first visit, tell us about your experience and the level of effort you’re looking for.",
+        "Minsk · group fitness studio",
+        "Morning and evening classes · see the schedule",
+        "Choose a workout"
+      ]
+    },
+    "anna": {
+      "eyebrow": "Anna Mir · career consulting",
+      "heading": [
+        "When you want",
+        "to talk about work."
+      ],
+      "hero": "Changing roles, finding your direction or preparing for an interview. I help break a work-related question into clear parts and plan the next step.",
+      "nav": [
+        "My approach",
+        "What we can work on",
+        "Meeting formats",
+        "Book a meeting"
+      ],
+      "intro": "Time to work things through together, with you making the decisions.",
+      "body": "We can take time to discuss what isn’t working in your job, what you can draw on and what you want next. At the end, we note the key takeaways and manageable actions.",
+      "facts": [
+        [
+          "50 minutes",
+          "per meeting"
+        ],
+        [
+          "60 BYN",
+          "consultation fee"
+        ],
+        [
+          "Online / in the office",
+          "choose the format that suits you"
+        ]
+      ],
+      "storyTitle": "One question in one meeting is a good start.",
+      "storyText": "You don’t need a perfectly worded request. Start with a specific situation: choosing between offers, explaining your experience or figuring out where to go next.",
+      "details": [
+        [
+          "Your next career step",
+          "We’ll discuss development options, the working conditions that matter to you and what to check before deciding."
+        ],
+        [
+          "CV and interview",
+          "We’ll look at how you describe your experience and prepare a clear account of your responsibilities and results."
+        ],
+        [
+          "Workplace conversations",
+          "We’ll examine a difficult conversation, expectations for your role and useful questions to ask your manager or team."
+        ]
+      ],
+      "faq": [
+        [
+          "Do I need to prepare a question in advance?",
+          "A brief description of the situation is enough. If it concerns a CV or job opening, the relevant materials will help."
+        ],
+        [
+          "Can I book just one meeting?",
+          "Yes. Any further meetings depend on your needs and how useful the first one was."
+        ],
+        [
+          "How does an online meeting work?",
+          "By video call. Choose a quiet place, check your connection and allow time without other tasks competing for your attention."
+        ]
+      ],
+      "contact": [
+        "Start with a short description of the situation.",
+        "Choose an online or in-office meeting. Review the time and format in your booking before your visit.",
+        "Minsk · online from anywhere",
+        "Meetings by appointment",
+        "Choose a meeting time"
+      ]
+    },
+    "maki": {
+      "eyebrow": "MAKI · made to order",
+      "heading": [
+        "Rolls for",
+        "your evening."
+      ],
+      "hero": "Salmon classics, warm rolls and sets to share. Choose your dishes, check the ingredients and add any requests to your order.",
+      "nav": [
+        "Restaurant",
+        "Delivery",
+        "Menu",
+        "About your order"
+      ],
+      "intro": "Rice, fish and nothing left to chance.",
+      "body": "We make each roll to order. Soy sauce, ginger, wasabi and the number of utensils can be specified separately; each dish’s ingredients are listed on its card.",
+      "facts": [
+        [
+          "45–60 min",
+          "estimated delivery time"
+        ],
+        [
+          "11:00–22:30",
+          "order hours"
+        ],
+        [
+          "Pickup",
+          "confirm a convenient time"
+        ]
+      ],
+      "storyTitle": "For two, for a group or just for yourself.",
+      "storyText": "The menu includes individual rolls, nigiri and ready-made combinations. Weight and piece counts help you choose a portion; mention requests about spicy ingredients or anything else before preparation.",
+      "details": [
+        [
+          "Delivery across Minsk",
+          "The area, time and price depend on your address and how busy the kitchen is. Check the final terms before ordering."
+        ],
+        [
+          "Pickup",
+          "You can collect your order yourself. We’ll agree on a ready time once you’ve chosen your dishes."
+        ],
+        [
+          "Ingredients and allergens",
+          "Fish, seafood, dairy, soy and other ingredients are listed in the description. Let us know about any important dietary restrictions in advance."
+        ]
+      ],
+      "faq": [
+        [
+          "Can you leave out an ingredient?",
+          "Add your request in the comments. Whether a change is possible depends on the dish."
+        ],
+        [
+          "Are utensils included?",
+          "Specify how many you need in your requests so you don’t receive extras."
+        ],
+        [
+          "How do I choose a set size?",
+          "Use the weight and piece count on the dish card as a guide. For a group, combining different kinds of rolls works well."
+        ]
+      ],
+      "contact": [
+        "A good reason to stay home.",
+        "Choose your dishes and review your order before the next step.",
+        "Minsk · delivery and pickup",
+        "Daily · 11:00–22:30",
+        "Open menu"
+      ]
+    },
+    "lapa": {
+      "eyebrow": "LAPA · dog grooming",
+      "heading": [
+        "Clean coat.",
+        "Calm pet."
+      ],
+      "hero": "Bathing, brushing, trimming and nail care. First, we’ll get to know your pet and find out what feels comfortable for them.",
+      "nav": [
+        "Salon",
+        "Care",
+        "Booking",
+        "First visit"
+      ],
+      "intro": "Care for their coat, size and habits.",
+      "body": "Corgis and spitzes have different grooming needs. Your pet’s profile keeps their size, coat details and treatment preferences in one place.",
+      "facts": [
+        [
+          "from 20 BYN",
+          "targeted care"
+        ],
+        [
+          "45–90 minutes",
+          "bath or full groom"
+        ],
+        [
+          "By appointment",
+          "time to get acquainted"
+        ]
+      ],
+      "storyTitle": "Grooming without the rush.",
+      "storyText": "Before the first visit, it helps to know how your pet reacts to water, dryers and touch. This guides the order of care and helps us discuss a realistic duration.",
+      "details": [
+        [
+          "Full grooming",
+          "Bathing, drying, brushing, trimming to suit the coat type and nail care."
+        ],
+        [
+          "Trim preferences",
+          "Tell us what works at home: coat length, paw trimming and how often you brush. You can discuss a photo of the look you want before your visit."
+        ],
+        [
+          "Getting acquainted",
+          "Tell us about behavior, coat condition and sensitive areas. We discuss complex cases in advance."
+        ]
+      ],
+      "faq": [
+        [
+          "Why might the price vary?",
+          "Size, coat type and condition, matting and the care needed all affect the price. We agree on the final scope before treatment."
+        ],
+        [
+          "What should I tell you before the first visit?",
+          "Breed, size, previous grooming experience and behavior."
+        ],
+        [
+          "Can I choose a particular groomer?",
+          "We can agree on an available groomer and time when you book."
+        ]
+      ],
+      "contact": [
+        "Plan your pet’s next groom.",
+        "Choose a pet, treatment and convenient time.",
+        "Minsk · dog grooming salon",
+        "By prior appointment",
+        "Choose a treatment"
+      ]
+    },
+    "nestra": {
+      "eyebrow": "NESTRA · your apartment",
+      "heading": [
+        "At home, everything",
+        "is in its place."
+      ],
+      "hero": "Lights, climate, curtains and security in one place. Choose a room or apply a familiar scene.",
+      "nav": [
+        "Home",
+        "Scenes",
+        "Devices",
+        "System"
+      ],
+      "intro": "One ecosystem. Clear settings.",
+      "body": "Each room has its own lighting, temperature and curtain position. Scenes combine several changes so you don’t have to repeat them manually each day.",
+      "facts": [
+        [
+          "3 rooms",
+          "one apartment overview"
+        ],
+        [
+          "Light · Air · Shade",
+          "lights, climate and curtains"
+        ],
+        [
+          "Guard",
+          "security status"
+        ]
+      ],
+      "storyTitle": "An evening at home starts with soft light.",
+      "storyText": "Adjust brightness, target temperature and curtain position. After manual changes, you can return to a saved scene.",
+      "details": [
+        [
+          "At home",
+          "A comfortable temperature, main lighting and open curtains."
+        ],
+        [
+          "Away",
+          "The lights turn off, climate control switches to an energy-saving mode and security is armed."
+        ],
+        [
+          "Night",
+          "Dim living room lighting, closed curtains and a cool bedroom."
+        ]
+      ],
+      "faq": [
+        [
+          "Which devices are supported?",
+          "Devices from the NESTRA Light, Air, Shade and Guard ranges."
+        ],
+        [
+          "Can I set up rooms separately?",
+          "Yes, each room has separate lighting, climate and curtain settings."
+        ],
+        [
+          "How do I undo manual changes?",
+          "Choose a suitable scene to apply its preset settings."
+        ]
+      ],
+      "contact": [
+        "Your home, your daily rhythm.",
+        "Check device status and room settings.",
+        "Apartment · Minsk",
+        "Device control in one place",
+        "Open devices"
+      ]
+    },
+    "market": {
+      "eyebrow": "market · things for everyday life",
+      "heading": [
+        "For work.",
+        "For yourself."
+      ],
+      "hero": "Headphones for the road, a desk lamp and an everyday backpack. Details, price and delivery before you add anything to your order.",
+      "nav": [
+        "Our selection",
+        "About the products",
+        "Catalog",
+        "Delivery"
+      ],
+      "intro": "A small selection without endless options.",
+      "body": "We’ve brought together practical things for home, travel and the working day. View specifications on the product card, then check quantities and the total in your cart.",
+      "facts": [
+        [
+          "BYN",
+          "prices in Belarusian rubles"
+        ],
+        [
+          "Delivery to your address",
+          "terms confirmed before ordering"
+        ],
+        [
+          "Favorites",
+          "to return to your choices later"
+        ]
+      ],
+      "storyTitle": "It’s easier to choose when the details are clear.",
+      "storyText": "Materials, dimensions, power requirements and what’s included matter more than general promises. Open the product cards and compare what’s useful to you.",
+      "details": [
+        [
+          "Before buying",
+          "Check the color, size, included items and availability of your chosen product."
+        ],
+        [
+          "Receiving your order",
+          "The address, time and final delivery cost are agreed before checkout."
+        ],
+        [
+          "After buying",
+          "Keep the packaging, documents and all included items. Exchange terms depend on the product."
+        ]
+      ],
+      "faq": [
+        [
+          "Can I save a product for later?",
+          "Tap the heart to add the product to favorites."
+        ],
+        [
+          "How do I change the quantity?",
+          "Use the buttons beside the product in your cart."
+        ],
+        [
+          "Is delivery included in the cart total?",
+          "The cart shows the cost of the products. Delivery terms are agreed separately."
+        ]
+      ],
+      "contact": [
+        "Things you’ll use.",
+        "Compare specifications and build your order.",
+        "Belarus · delivery by arrangement",
+        "The catalog is available at any time",
+        "Choose products"
+      ]
+    },
+    "finance": {
+      "eyebrow": "Welcome back, Alexey",
+      "heading": [
+        "Your money,",
+        "under your control."
+      ],
+      "hero": "Available balance, recent transactions and card settings. The essentials are visible at once; details are in the relevant section.",
+      "nav": [
+        "Overview",
+        "Card",
+        "Spending",
+        "Support"
+      ],
+      "intro": "Your account and card without extra screens.",
+      "body": "Check your available funds, hide your balance with one tap or change your spending limit. Transaction history helps explain the total for a given period.",
+      "facts": [
+        [
+          "BYN",
+          "primary account currency"
+        ],
+        [
+          "•••• 4812",
+          "primary card"
+        ],
+        [
+          "Week / month",
+          "choose a spending period"
+        ]
+      ],
+      "storyTitle": "Spending by category, alongside the full list.",
+      "storyText": "Shopping, transport, subscriptions and cafés are grouped into separate categories. Switch the period to see how each category contributes to the total.",
+      "details": [
+        [
+          "Quick check",
+          "Recent transactions and your available balance are on the home screen."
+        ],
+        [
+          "Card settings",
+          "Temporary freezing and a spending limit are available in the card section."
+        ],
+        [
+          "On-screen privacy",
+          "Hide amounts when using the app around other people."
+        ]
+      ],
+      "faq": [
+        [
+          "How do I hide amounts?",
+          "Tap the icon beside your balance. Your choice applies to amounts across the app’s screens."
+        ],
+        [
+          "Where can I change the limit?",
+          "In the card section. The amount updates as you move the slider."
+        ],
+        [
+          "Where can I see weekly spending?",
+          "Select Week in the spending section."
+        ]
+      ],
+      "contact": [
+        "The essentials, quickly and clearly.",
+        "Transactions, card settings and spending are in the bottom navigation.",
+        "Personal account · BYN",
+        "Overview, card and statistics",
+        "Open overview"
+      ]
+    }
+  },
+  "menu": {
+    "phila": {
+      "name": "Philadelphia",
+      "desc": "Salmon, cream cheese, cucumber",
+      "weight": "195 g · 6 pcs"
+    },
+    "california": {
+      "name": "California",
+      "desc": "Crab, avocado, tobiko",
+      "weight": "240 g · 8 pcs"
+    },
+    "baked": {
+      "name": "Baked salmon",
+      "desc": "Salmon, cheese, unagi sauce",
+      "weight": "290 g · 8 pcs"
+    },
+    "set": {
+      "name": "Evening for two",
+      "desc": "Four varieties of rolls to share",
+      "weight": "650 g · 20 pcs"
+    },
+    "nigiri": {
+      "name": "Salmon nigiri",
+      "desc": "Rice and fresh salmon",
+      "weight": "100 g · 2 pcs"
+    }
+  },
+  "productSpecs": {
+    "wave": [
+      "Bluetooth 5.3",
+      "40 h",
+      "USB-C",
+      "260 g"
+    ],
+    "glow": [
+      "2700 K",
+      "32 cm",
+      "USB-C",
+      "LED"
+    ],
+    "route": [
+      "18 L",
+      "14″",
+      "640 g"
+    ],
+    "tone": [
+      "Bluetooth 5.3",
+      "12 h",
+      "USB-C",
+      "IPX4"
+    ]
+  },
+  "merchants": [
+    "Zeleny supermarket",
+    "BUENO",
+    "Salary",
+    "Music+",
+    "City taxi",
+    "Home & Light"
+  ]
+}

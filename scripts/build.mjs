@@ -8,7 +8,8 @@ const source = path.join(root, 'src');
 const output = path.join(root, 'dist');
 const locales = ['ru', 'be', 'en'];
 const translatedFiles = ['style.css', 'demo.css', 'projects.js', 'app.js', 'demo.js', 'byday-config.js', 'byday.js', 'mobile-demo.js', 'business-apps.js'];
-const sharedFiles = ['theme-init.js', 'preferences.js', 'appearance.css'];
+const sharedFiles = ['theme-init.js', 'preferences.js', 'appearance.css', 'case-design.js', 'case-design.css'];
+const localizedAssets = [...translatedFiles, 'cases.js'];
 const catalog = JSON.parse(await fs.readFile(path.join(root, 'i18n/source.json'), 'utf8'));
 const keys = Object.keys(catalog).sort((a, b) => b.length - a.length);
 const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -40,7 +41,7 @@ function decoratePage(html, locale, pagePath = '', project = false) {
   html = translate(html, locale).replace('<html lang="ru"', '<html lang="' + locale + '"');
   html = html.replace('<!--SITE_PREFERENCES-->', preferencesMarkup(pagePath, locale, !project));
   html = html.replace(/(src|href)="(assets\/[^"#]+)"/g, '$1="/$2"');
-  html = html.replace(/(src|href)="\/?([a-z-]+\.(?:js|css))"/g, (all, attribute, file) => attribute + '="' + (translatedFiles.includes(file) ? localeAsset(file, locale) : '/' + file) + '"');
+  html = html.replace(/(src|href)="\/?([a-z-]+\.(?:js|css))"/g, (all, attribute, file) => attribute + '="' + (localizedAssets.includes(file) ? localeAsset(file, locale) : '/' + file) + '"');
   const url = code => 'https://itmakers.by/' + (code === 'ru' ? '' : code + '/') + pagePath;
   const metadata = '<link rel="canonical" href="' + url(locale) + '">' + locales.map(code => '<link rel="alternate" hreflang="' + code + '" href="' + url(code) + '">').join('') + '<link rel="alternate" hreflang="x-default" href="' + url('ru') + '"><meta property="og:locale" content="' + ({ru: 'ru_BY', be: 'be_BY', en: 'en_GB'}[locale]) + '">';
   const credit = '<small class="geo-credit"><a href="https://db-ip.com" target="_blank" rel="noopener noreferrer">IP Geolocation by DB-IP</a></small>';
@@ -59,13 +60,15 @@ for (const locale of locales) {
   if (locale !== 'ru') await fs.rm(directory, {recursive: true, force: true});
   await fs.mkdir(directory, {recursive: true});
   for (const file of translatedFiles) await fs.writeFile(path.join(directory, file), prepareCode(await fs.readFile(path.join(source, file), 'utf8'), locale, file));
+  const caseContent = JSON.parse(await fs.readFile(path.join(root, 'data/cases-' + locale + '.json'), 'utf8'));
+  await fs.writeFile(path.join(directory, 'cases.js'), 'window.ITMAKERS_CASES=' + JSON.stringify(caseContent) + ';\n');
   await fs.writeFile(path.join(directory, 'index.html'), decoratePage(home, locale));
   for (const project of projects) {
     const pagePath = 'projects/' + project.id + '/';
     const target = path.join(directory, pagePath);
     await fs.mkdir(target, {recursive: true});
     const appScript = ['market', 'finance'].includes(project.id) ? 'business-apps.js' : 'mobile-demo.js';
-    const html = '<!doctype html>\n<html lang="ru" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="' + project.accent + '"><meta name="robots" content="noindex,follow"><meta name="description" content="' + project.description + '"><title>' + project.name + ' — itmakers</title><script src="/theme-init.js"></script><link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml"><link rel="stylesheet" href="/demo.css"><link rel="stylesheet" href="/appearance.css"><script defer src="/preferences.js"></script><script defer src="/projects.js"></script><script defer src="/demo.js"></script><script defer src="/byday-config.js"></script><script defer src="/byday.js"></script>' + (project.category === 'apps' ? '<script defer src="/' + appScript + '"></script>' : '') + '</head><body data-project="' + project.id + '"><div class="concept-banner"><a href="../../#projects" target="_top">itmakers / проекты</a><span>' + project.niche + '</span><!--SITE_PREFERENCES--><button class="make-site">Хочу похожий</button></div><div id="demo-root"></div><noscript><p>Для просмотра проекта включите JavaScript. <a href="../../">Вернуться в itmakers</a></p></noscript></body></html>';
+    const html = '<!doctype html>\n<html lang="ru" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="' + project.accent + '"><meta name="robots" content="noindex,follow"><meta name="description" content="' + project.description + '"><title>' + project.name + ' — itmakers</title><script src="/theme-init.js"></script><link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml"><link rel="stylesheet" href="/demo.css"><link rel="stylesheet" href="/appearance.css"><link rel="stylesheet" href="/case-design.css"><script defer src="/preferences.js"></script><script defer src="/projects.js"></script><script defer src="/cases.js"></script><script defer src="/case-design.js"></script><script defer src="/demo.js"></script><script defer src="/byday-config.js"></script><script defer src="/byday.js"></script>' + (project.category === 'apps' ? '<script defer src="/' + appScript + '"></script>' : '') + '</head><body data-project="' + project.id + '"><div class="concept-banner"><a href="../../#projects" target="_top">itmakers / проекты</a><span>' + project.niche + '</span><!--SITE_PREFERENCES--><button class="make-site">Хочу похожий</button></div><div id="demo-root"></div><noscript><p>Для просмотра проекта включите JavaScript. <a href="../../">Вернуться в itmakers</a></p></noscript></body></html>';
     await fs.writeFile(path.join(target, 'index.html'), decoratePage(html, locale, pagePath, true));
   }
 }

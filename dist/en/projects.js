@@ -85,6 +85,7 @@ window.ITMAKERS_PROJECTS = [
       "other spaces."
     ],
     "description": "A construction team’s website: types of work and an initial estimate based on floor area.",
+    "image": "cases/osnova-interior",
     "mode": "construction",
     "intro": "First, we’ll discuss the scope of work.",
     "body": "Cosmetic or major renovations, finishing and turnkey work. Enter the floor area, choose an option and view a sample estimate.",
@@ -109,6 +110,7 @@ window.ITMAKERS_PROJECTS = [
       "car."
     ],
     "description": "A parts catalog with part number search, product cards and an order list.",
+    "image": "cases/detal-parts",
     "mode": "parts",
     "intro": "Search by name or part number.",
     "body": "Filters, pads, discs and other consumables. Find a part in the catalog and add the quantity you need to your order list.",
@@ -132,6 +134,7 @@ window.ITMAKERS_PROJECTS = [
       "and maintenance."
     ],
     "description": "Car service options, job selection and booking a convenient day through ByDay.",
+    "image": "cases/garage-workshop",
     "mode": "garage",
     "intro": "Choose what you need help with.",
     "body": "Diagnostics, oil changes and brake maintenance. Enter your car, choose a service and prepare a service booking.",
@@ -204,6 +207,7 @@ window.ITMAKERS_PROJECTS = [
       "in a group."
     ],
     "description": "Workout types, daily schedules and class booking through ByDay.",
+    "image": "cases/pulse-training",
     "mode": "fitness",
     "intro": "Choose a class from the schedule.",
     "body": "Strength and functional training, mobility and stretching. Check class times, choose a workout type and book a session.",
@@ -227,6 +231,7 @@ window.ITMAKERS_PROJECTS = [
       "sessions."
     ],
     "description": "A professional’s website with session formats, contact details and appointment booking.",
+    "image": "cases/anna-portrait",
     "mode": "expert",
     "intro": "Online or in the office.",
     "body": "Explore the ways we can work together and choose a convenient meeting format. To get in touch, leave your contact details and briefly describe what brings you here.",
