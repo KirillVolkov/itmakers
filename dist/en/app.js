@@ -92,7 +92,7 @@
         '</div>'
       );
     return (
-      '<div class="scene scene-' +
+      '<div class="scene scene-site scene-' +
       p.id +
       '" aria-hidden="true">' +
       (p.image
@@ -105,7 +105,7 @@
       '</span><small>About us &nbsp; Services &nbsp; Contact</small></div><div class="scene-copy"><span>' +
       p.eyebrow +
       '</span><div class="scene-title">' +
-      p.lines.map((l) => '<span>' + l + '</span>').join('<br>') +
+      p.lines.map((l) => '<span>' + l + '</span>').join('') +
       '</div><span class="scene-button">' +
       {
         les: 'Choose your home',
