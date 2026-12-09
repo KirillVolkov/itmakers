@@ -1,5 +1,32 @@
 (() => {
   'use strict';
+  const ticker = document.querySelector('.ticker');
+  const tickerTrack = ticker?.querySelector('.ticker-track');
+  if (tickerTrack) {
+    const unit = document.createElement('div');
+    unit.className = 'ticker-unit';
+    unit.append(...tickerTrack.childNodes);
+    const group = document.createElement('div');
+    group.className = 'ticker-group';
+    group.append(unit);
+    tickerTrack.append(group);
+    let previousCount = 0, previousWidth = 0;
+    function fillTicker() {
+      const width = unit.offsetWidth;
+      if (!width) return;
+      const count = Math.ceil(ticker.clientWidth / width) + 1;
+      if (count === previousCount && width === previousWidth) return;
+      previousCount = count;
+      previousWidth = width;
+      group.replaceChildren(unit, ...Array.from({length: count - 1}, () => unit.cloneNode(true)));
+      tickerTrack.replaceChildren(group, group.cloneNode(true));
+      tickerTrack.style.setProperty('--ticker-duration', (group.scrollWidth / 30) + 's');
+    }
+    fillTicker();
+    document.fonts?.ready.then(fillTicker);
+    if ('ResizeObserver' in window) new ResizeObserver(fillTicker).observe(ticker);
+    else window.addEventListener('resize', fillTicker);
+  }
   const projects = window.ITMAKERS_PROJECTS;
   const grid = document.querySelector('#project-grid');
   const projectDialog = document.querySelector('#project-dialog');
@@ -47,7 +74,7 @@
     document.querySelector('#open-demo-page').href=path;
     document.querySelector('#demo-frame').src=path;
     document.querySelector('#demo-frame').title=currentProject.name+' — прагляд праекта';
-    document.querySelector('#similar-project').textContent=currentProject.category==='apps'?'Хачу такое прыкладанне':'Хачу падобны сайт';
+    document.querySelector('#similar-project').textContent=currentProject.category==='apps'?'Хачу такі дадатак':'Хачу падобны сайт';
     setDevice(currentProject.category==='apps'?'mobile':'desktop');
     projectDialog.showModal();document.body.classList.add('modal-open');
   }
@@ -70,7 +97,7 @@
     if(!briefDialog.open)briefDialog.showModal();document.body.classList.add('modal-open');
   }
   document.querySelector('#similar-project').addEventListener('click',()=>{
-    if(currentProject)openBrief(currentProject.category==='apps'?'Прыкладанне / інтэрфейс':currentProject.category==='sales'?'Сайт для бізнесу / каталог':'Пакуль не ведаю — абмяркуем','Падабаецца праект «'+currentProject.name+'». Хачу абмеркаваць падобны '+(currentProject.category==='apps'?'інтэрфейс прыкладання':'сайт')+' для свайго бізнесу.');
+    if(currentProject)openBrief(currentProject.category==='apps'?'Дадатак / інтэрфейс':currentProject.category==='sales'?'Сайт для бізнесу / каталог':'Пакуль не ведаю — абмяркуем','Падабаецца праект «'+currentProject.name+'». Хачу абмеркаваць падобны '+(currentProject.category==='apps'?'інтэрфейс дадатку':'сайт')+' для свайго бізнесу.');
   });
   document.querySelector('#brief-form').addEventListener('submit',e=>{
     e.preventDefault();const fd=new FormData(e.target);
@@ -95,5 +122,5 @@
   const stage=document.querySelector('.hero-stage');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();stage.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(2));stage.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(2));});stage.addEventListener('pointerleave',()=>{stage.style.setProperty('--mx',0);stage.style.setProperty('--my',0);});}
   window.addEventListener('message',e=>{if(e.origin===location.origin && e.source===document.querySelector('#demo-frame').contentWindow && e.data?.type==='itmakers-brief' && currentProject)document.querySelector('#similar-project').click();});
   const query=new URLSearchParams(location.search);
-  if(query.get('brief')==='1'){const selected=projects.find(p=>p.id===query.get('project'));openBrief(selected?.category==='apps'?'Прыкладанне / інтэрфейс':undefined,selected?'Хачу абмеркаваць праект у стылі «'+selected.name+'».':undefined);}
+  if(query.get('brief')==='1'){const selected=projects.find(p=>p.id===query.get('project'));openBrief(selected?.category==='apps'?'Дадатак / інтэрфейс':undefined,selected?'Хачу абмеркаваць праект у стылі «'+selected.name+'».':undefined);}
 })();

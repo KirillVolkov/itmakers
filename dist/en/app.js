@@ -1,5 +1,32 @@
 (() => {
   'use strict';
+  const ticker = document.querySelector('.ticker');
+  const tickerTrack = ticker?.querySelector('.ticker-track');
+  if (tickerTrack) {
+    const unit = document.createElement('div');
+    unit.className = 'ticker-unit';
+    unit.append(...tickerTrack.childNodes);
+    const group = document.createElement('div');
+    group.className = 'ticker-group';
+    group.append(unit);
+    tickerTrack.append(group);
+    let previousCount = 0, previousWidth = 0;
+    function fillTicker() {
+      const width = unit.offsetWidth;
+      if (!width) return;
+      const count = Math.ceil(ticker.clientWidth / width) + 1;
+      if (count === previousCount && width === previousWidth) return;
+      previousCount = count;
+      previousWidth = width;
+      group.replaceChildren(unit, ...Array.from({length: count - 1}, () => unit.cloneNode(true)));
+      tickerTrack.replaceChildren(group, group.cloneNode(true));
+      tickerTrack.style.setProperty('--ticker-duration', (group.scrollWidth / 30) + 's');
+    }
+    fillTicker();
+    document.fonts?.ready.then(fillTicker);
+    if ('ResizeObserver' in window) new ResizeObserver(fillTicker).observe(ticker);
+    else window.addEventListener('resize', fillTicker);
+  }
   const projects = window.ITMAKERS_PROJECTS;
   const grid = document.querySelector('#project-grid');
   const projectDialog = document.querySelector('#project-dialog');
