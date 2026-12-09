@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/serve.mjs",
-    "build": "node scripts/generate-demos.mjs",
-    "check": "node --check dist/app.js && node --check dist/demo.js && node --check dist/mobile-demo.js && node --check dist/byday.js && node --check dist/business-apps.js"
+    "build": "node scripts/build.mjs",
+    "check": "node --check scripts/build.mjs && node --check src/app.js && node --check src/demo.js && node --check src/mobile-demo.js && node --check src/byday.js && node --check src/business-apps.js && node --check src/preferences.js && node --check src/theme-init.js"
   }
 }

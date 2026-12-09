@@ -2,7 +2,7 @@
   'use strict';
   const project = window.ITMAKERS_PROJECTS.find(p => p.id === document.body.dataset.project);
   if (!project) return;
-  const p = project, assets = '../../assets/';
+  const p = project, assets = '/assets/';
   window.DEMO_PROJECT = p;
   const money = n => new Intl.NumberFormat('ru-BY').format(n) + ' BYN';
   const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate()+1);
