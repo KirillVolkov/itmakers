@@ -3,7 +3,7 @@
 
 No visitor addresses are submitted to DB-IP. Refresh the monthly snapshot with:
 python3 scripts/update-country-ranges.py --csv /path/to/dbip-country-lite.csv.gz \
-  --release YYYY-MM --caddyfile ../hosting/hoster-by/Caddyfile
+  --release YYYY-MM --caddyfile deploy/hoster-by/Caddyfile
 """
 import argparse
 import csv
@@ -19,6 +19,7 @@ END = '    # END itmakers country detection'
 
 
 def render(networks):
+    """Собрать один управляемый блок Caddy; маркеры нужны для последующего обновления."""
     lines = [BEGIN, '    handle /_country {',
              '        header Content-Type application/json',
              '        header Cache-Control "no-store"', '        @belarus {']
@@ -29,6 +30,7 @@ def render(networks):
 
 
 def main():
+    """Свернуть BY-диапазоны в CIDR и записать метаданные базы и конфигурацию сервера."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--csv', type=Path, required=True)
     parser.add_argument('--release', required=True)

@@ -1,0 +1,17 @@
+# Одноразовая первоначальная активация HTTPS; не используется для каждого релиза.
+# Скрипт и шаблон ingress-https.caddy должны быть установлены в /opt/itmakers.
+[Unit]
+Description=Activate itmakers HTTPS after the domain DNS is published
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/itmakers
+ExecStart=/usr/bin/python3 /opt/itmakers/activate-https.py --wait-dns 10800
+Environment=PYTHONUNBUFFERED=1
+TimeoutStartSec=11400
+RemainAfterExit=yes
+StandardOutput=journal
+StandardError=journal

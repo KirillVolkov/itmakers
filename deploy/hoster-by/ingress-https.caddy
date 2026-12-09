@@ -1,0 +1,9 @@
+# BEGIN itmakers managed block
+itmakers.by {
+    reverse_proxy itmakers-web:8080
+}
+
+www.itmakers.by {
+    redir https://itmakers.by{uri} 308
+}
+# END itmakers managed block

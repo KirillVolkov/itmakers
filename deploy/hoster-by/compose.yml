@@ -1,0 +1,36 @@
+# Отдельный статический сервис itmakers. Внешние 80/443 обслуживает прокси Prayer.
+# Тома доступны только для чтения; служебные данные Caddy ограничены tmpfs.
+name: itmakers
+services:
+  web:
+    image: caddy:2.11.8-alpine
+    user: '10001:10001'
+    environment:
+      GOMEMLIMIT: 64MiB
+      XDG_DATA_HOME: /tmp/data
+      XDG_CONFIG_HOME: /tmp/config
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./site:/srv:ro
+    expose: ['8080']
+    networks:
+      prayer_web:
+        aliases: [itmakers-web]
+    read_only: true
+    tmpfs: ['/tmp:size=8m,mode=1777']
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    mem_limit: 96m
+    cpus: 0.5
+    pids_limit: 64
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8080/healthz']
+      interval: 5s
+      timeout: 3s
+      retries: 6
+      start_period: 3s
+    restart: unless-stopped
+networks:
+  prayer_web:
+    external: true
+    name: prayer-cloud_web

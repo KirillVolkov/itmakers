@@ -1,0 +1,6 @@
+# BEGIN itmakers managed block
+# HTTP staging until itmakers.by DNS is switched to this server.
+http://itmakers.by, http://www.itmakers.by {
+    reverse_proxy itmakers-web:8080
+}
+# END itmakers managed block
