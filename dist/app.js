@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const projects = window.BYPASS_PROJECTS;
+  const projects = window.ITMAKERS_PROJECTS;
   const grid = document.querySelector('#project-grid');
   const projectDialog = document.querySelector('#project-dialog');
   const briefDialog = document.querySelector('#brief-dialog');
@@ -8,9 +8,9 @@
   const dog = '<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M26 32C10 17 4 37 17 61l16-12m41-17c16-15 22 5 9 29L67 49" fill="#9d7050"/><path d="M24 35c4-24 48-24 52 0l5 34c-6 28-56 28-62 0l5-34Z" fill="#e6b88b"/><path d="M37 67c4-13 22-13 26 0 4 18-30 18-26 0Z" fill="#fbe3c6"/><circle cx="35" cy="49" r="3" fill="#352f2d"/><circle cx="65" cy="49" r="3" fill="#352f2d"/><path d="M44 62q6-5 12 0l-6 7-6-7Z" fill="#352f2d"/><path d="M45 74q5 6 10 0" stroke="#352f2d" stroke-width="2" stroke-linecap="round"/></svg>';
   function miniPhone(p, second) {
     let content = '';
-    if(p.id === 'maki') content = second ? '<small>Ваш вкусный вечер</small><strong>Всё самое<br>любимое.</strong><div class="phone-row">Филадельфия <b>× 2</b></div><div class="phone-row">Лосось нигири <b>× 1</b></div><div class="phone-row">Имбирь <b>× 1</b></div><img src="assets/sushi.jpg" alt=""><div class="phone-total">Ваш заказ <b>В корзине</b></div>' : '<small>Доставим хорошее настроение</small><strong>Ну что,<br>по роллам?</strong><div class="phone-pills"><i>Роллы</i><i>Сеты</i><i>Нигири</i></div><img src="assets/sushi.jpg" alt=""><span class="phone-label">Филадельфия классик</span><div class="phone-total">Выбрать <b>+</b></div>';
-    if(p.id === 'lapa') content = second ? '<small>Только для вашего друга</small><strong>Хороший день<br>для груминга.</strong><div class="phone-row">Комплексный уход <b>✓</b></div><div class="phone-row">Мытьё и сушка <b>✓</b></div><span class="phone-label">Выберите время</span><div class="phone-pills"><i>10:00</i><i>12:30</i><i>15:00</i></div><div class="phone-dog">'+dog+'</div>' : '<small>Привет, хозяин Бублика</small><strong>Лапки в порядке.<br>Вы спокойны.</strong><div class="phone-dog">'+dog+'</div><span class="phone-label">Бублик · корги</span><div class="phone-row">Записаться на уход <b>+</b></div>';
-    if(p.id === 'nestra') content = second ? '<small>Все комнаты под рукой</small><strong>Уют начинается<br>с касания.</strong><div class="phone-light">☀</div><div class="phone-device-grid"><span>Свет<br>Включён</span><span>Шторы<br>Открыты</span><span>Климат<br>22°C</span><span>Сценарий<br>Дома</span></div>' : '<small>Гостиная · NESTRA</small><strong>Дома<br>хорошо.</strong><div class="phone-pills"><i>Дома</i><i>Ушёл</i><i>Ночь</i></div><div class="phone-dial"><b>22°</b></div><div class="phone-row">Освещение <b>65%</b></div><div class="phone-row">Шторы <b>Открыты</b></div>';
+    if(p.id === 'maki') content = second ? '<small>Ваш заказ</small><strong>Корзина</strong><div class="phone-row">Филадельфия <b>× 2</b></div><div class="phone-row">Лосось нигири <b>× 1</b></div><div class="phone-row">Имбирь <b>× 1</b></div><img src="assets/sushi.jpg" alt=""><div class="phone-total">Ваш заказ <b>В корзине</b></div>' : '<small>Доставка из ресторана</small><strong>Роллы<br>с доставкой.</strong><div class="phone-pills"><i>Роллы</i><i>Сеты</i><i>Нигири</i></div><img src="assets/sushi.jpg" alt=""><span class="phone-label">Филадельфия классик</span><div class="phone-total">Выбрать <b>+</b></div>';
+    if(p.id === 'lapa') content = second ? '<small>Услуги салона</small><strong>Выберите<br>услугу и время.</strong><div class="phone-row">Комплексный уход <b>✓</b></div><div class="phone-row">Мытьё и сушка <b>✓</b></div><span class="phone-label">Выберите время</span><div class="phone-pills"><i>10:00</i><i>12:30</i><i>15:00</i></div><div class="phone-dog">'+dog+'</div>' : '<small>Запись на груминг</small><strong>Запишите<br>питомца на уход.</strong><div class="phone-dog">'+dog+'</div><span class="phone-label">Бублик · корги</span><div class="phone-row">Записаться на уход <b>+</b></div>';
+    if(p.id === 'nestra') content = second ? '<small>Устройства в гостиной</small><strong>Свет, климат<br>и шторы.</strong><div class="phone-light">☀</div><div class="phone-device-grid"><span>Свет<br>Включён</span><span>Шторы<br>Открыты</span><span>Климат<br>22°C</span><span>Сценарий<br>Дома</span></div>' : '<small>Гостиная · NESTRA</small><strong>Мой дом</strong><div class="phone-pills"><i>Дома</i><i>Ушёл</i><i>Ночь</i></div><div class="phone-dial"><b>22°</b></div><div class="phone-row">Освещение <b>65%</b></div><div class="phone-row">Шторы <b>Открыты</b></div>';
     return '<div class="mini-phone phone-'+p.id+(second?' second':'')+'"><div class="mini-phone-content">'+content+'</div></div>';
   }
   function scene(p) {
@@ -72,18 +72,18 @@
   });
   document.querySelector('#brief-form').addEventListener('submit',e=>{
     e.preventDefault();const fd=new FormData(e.target);
-    const text='Здравствуйте! Хочу обсудить проект с BYpass.\n\nИмя: '+String(fd.get('name')).trim()+'\nКонтакт: '+String(fd.get('contact')).trim()+'\nФормат: '+fd.get('type')+'\n\nЗадача: '+String(fd.get('idea')).trim();
+    const text='Здравствуйте! Хочу обсудить проект с itmakers.\n\nИмя: '+String(fd.get('name')).trim()+'\nКонтакт: '+String(fd.get('contact')).trim()+'\nФормат: '+fd.get('type')+'\n\nЗадача: '+String(fd.get('idea')).trim();
     document.querySelector('#brief-text').value=text;
     document.querySelector('#send-brief').href='https://t.me/galoperidools?text='+encodeURIComponent(text);
-    document.querySelector('#email-brief').href='mailto:kirill.volkov.by@gmail.com?subject='+encodeURIComponent('Новый проект для BYpass')+'&body='+encodeURIComponent(text);
+    document.querySelector('#email-brief').href='mailto:kirill.volkov.by@gmail.com?subject='+encodeURIComponent('Новый проект для itmakers')+'&body='+encodeURIComponent(text);
     e.target.hidden=true;document.querySelector('#brief-result').hidden=false;document.querySelector('#send-brief').focus();
   });
   document.querySelector('#edit-brief').addEventListener('click',()=>{document.querySelector('#brief-form').hidden=false;document.querySelector('#brief-result').hidden=true;document.querySelector('#brief-form input').focus();});
   let toastTimer;
   document.querySelector('#copy-brief').addEventListener('click',async()=>{
     const field=document.querySelector('#brief-text');
-    try {await navigator.clipboard.writeText(field.value);const toast=document.querySelector('#toast');toast.textContent='Бриф скопирован. Его можно вставить в переписку.';toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.hidden=true,4000);}
-    catch {field.focus();field.select();document.querySelector('#copy-brief').textContent='Текст выделен — скопируйте его';}
+    try {await navigator.clipboard.writeText(field.value);const toast=document.querySelector('#toast');toast.textContent='Текст скопирован. Его можно вставить в переписку.';toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.hidden=true,4000);}
+    catch {field.focus();field.select();document.querySelector('#copy-brief').textContent='Текст выделен — можно скопировать';}
   });
   const toggle=document.querySelector('.menu-toggle'),menu=document.querySelector('#mobile-nav');
   toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden));toggle.setAttribute('aria-label',menu.hidden?'Открыть меню':'Закрыть меню');});
@@ -91,7 +91,7 @@
   document.querySelector('#year').textContent=new Date().getFullYear();
   if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target);}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));}
   const stage=document.querySelector('.hero-stage');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();stage.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(2));stage.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(2));});stage.addEventListener('pointerleave',()=>{stage.style.setProperty('--mx',0);stage.style.setProperty('--my',0);});}
-  window.addEventListener('message',e=>{if(e.origin===location.origin && e.source===document.querySelector('#demo-frame').contentWindow && e.data?.type==='bypass-brief' && currentProject)document.querySelector('#similar-project').click();});
+  window.addEventListener('message',e=>{if(e.origin===location.origin && e.source===document.querySelector('#demo-frame').contentWindow && e.data?.type==='itmakers-brief' && currentProject)document.querySelector('#similar-project').click();});
   const query=new URLSearchParams(location.search);
   if(query.get('brief')==='1'){const selected=projects.find(p=>p.id===query.get('project'));openBrief(selected?.category==='apps'?'Приложение / интерфейс':undefined,selected?'Хочу обсудить проект в стиле «'+selected.name+'».':undefined);}
 })();
