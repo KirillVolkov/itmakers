@@ -43,6 +43,8 @@ function decoratePage(html, locale, pagePath = '', project = false) {
   html = html.replace(/(src|href)="\/?([a-z-]+\.(?:js|css))"/g, (all, attribute, file) => attribute + '="' + (translatedFiles.includes(file) ? localeAsset(file, locale) : '/' + file) + '"');
   const url = code => 'https://itmakers.by/' + (code === 'ru' ? '' : code + '/') + pagePath;
   const metadata = '<link rel="canonical" href="' + url(locale) + '">' + locales.map(code => '<link rel="alternate" hreflang="' + code + '" href="' + url(code) + '">').join('') + '<link rel="alternate" hreflang="x-default" href="' + url('ru') + '"><meta property="og:locale" content="' + ({ru: 'ru_BY', be: 'be_BY', en: 'en_GB'}[locale]) + '">';
+  const credit = '<small class="geo-credit"><a href="https://db-ip.com" target="_blank" rel="noopener noreferrer">IP Geolocation by DB-IP</a></small>';
+  html = project ? html.replace('</body>', credit + '</body>') : html.replace('</footer>', credit + '</footer>');
   return html.replace('</head>', metadata + '</head>');
 }
 const projectContext = {window: {}};
@@ -50,6 +52,8 @@ vm.runInNewContext(await fs.readFile(path.join(source, 'projects.js'), 'utf8'), 
 const projects = projectContext.window.ITMAKERS_PROJECTS;
 const home = await fs.readFile(path.join(source, 'index.html'), 'utf8');
 for (const file of sharedFiles) await fs.copyFile(path.join(source, file), path.join(output, file));
+// Static previews fall back to the browser language; production Caddy serves GeoIP here.
+await fs.writeFile(path.join(output, '_country'), '{"country":null}\n');
 for (const locale of locales) {
   const directory = locale === 'ru' ? output : path.join(output, locale);
   if (locale !== 'ru') await fs.rm(directory, {recursive: true, force: true});

@@ -7,6 +7,10 @@ const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8'
 const server=http.createServer(async(req,res)=>{
   try{
     const url=new URL(req.url,'http://127.0.0.1');
+    if(url.pathname==='/_country'){
+      res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});
+      res.end(JSON.stringify({country:process.env.PREVIEW_COUNTRY==='BY'?'BY':null}));return;
+    }
     let file=path.resolve(directory,'.'+decodeURIComponent(url.pathname));
     if(file!==directory&&!file.startsWith(directory+path.sep)){res.writeHead(403);res.end('Forbidden');return;}
     const stat=await fs.stat(file);if(stat.isDirectory())file=path.join(file,'index.html');

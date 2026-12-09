@@ -41,7 +41,6 @@
       else link.removeAttribute('aria-current');
     });
   }
-  try { localStorage.setItem('itmakers-language', language); } catch {}
   if (window.parent !== window) document.body.classList.add('is-embedded');
   applyTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
   updateLanguageLinks();
@@ -55,11 +54,12 @@
     }
     const link = event.target.closest('[data-language]');
     if (link) {
+      window.ITMAKERS_LANGUAGE_CHANGED = true;
       link.href = localePath(link.dataset.language);
       try { localStorage.setItem('itmakers-language', link.dataset.language); } catch {}
     }
   });
   window.addEventListener('storage', event => {
-    if (event.key === 'itmakers-theme') applyTheme(event.newValue === 'light' ? 'light' : 'dark');
+    if (event.key === 'itmakers-theme' && ['light', 'dark'].includes(event.newValue)) applyTheme(event.newValue);
   });
 })();

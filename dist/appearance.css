@@ -113,6 +113,10 @@ html[data-theme=dark] .studio-page .brief-content label{color:#d8e6cb}
 html[data-theme=dark] .studio-page .form-hint{color:#a1b391}
 html[data-theme=dark] .studio-page .toast{background:#e1efc9;color:#17220e}
 .support-top>div,.ai-intro,.team-panel>div{min-width:0}
+.geo-credit{display:block;text-align:center;padding:16px 20px;font-size:12px;line-height:1.5;opacity:.65}
+.geo-credit a{text-decoration:underline;text-underline-offset:3px}
+.footer .geo-credit{text-align:left;padding:20px 0 0}
+.is-embedded .geo-credit{display:none}
 @media(max-width:600px){.concept-banner{flex-wrap:wrap}.concept-banner .make-site{white-space:normal!important;max-width:45%;text-align:right;margin-left:auto}}
 @media(max-width:1100px){.header-actions{gap:11px}.header{gap:18px}.desktop-nav{gap:21px}}
 @media(max-width:900px){.header-actions{gap:12px}.header .header-contact{margin-left:0}.header .menu-toggle{margin:0}}
