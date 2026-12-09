@@ -25,3 +25,5 @@
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
 @media(max-width:360px){.business-chips,.app-chips{margin-inline:-19px;padding-inline:19px}}
+
+.brand-symbol{display:inline-block;width:1em;height:1em;flex:none;vertical-align:-.12em;fill:currentColor}
