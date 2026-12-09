@@ -11,6 +11,8 @@
     if(p.id === 'maki') content = second ? '<small>Ваш заказ</small><strong>Корзина</strong><div class="phone-row">Филадельфия <b>× 2</b></div><div class="phone-row">Лосось нигири <b>× 1</b></div><div class="phone-row">Имбирь <b>× 1</b></div><img src="assets/sushi.jpg" alt=""><div class="phone-total">Ваш заказ <b>В корзине</b></div>' : '<small>Доставка из ресторана</small><strong>Роллы<br>с доставкой.</strong><div class="phone-pills"><i>Роллы</i><i>Сеты</i><i>Нигири</i></div><img src="assets/sushi.jpg" alt=""><span class="phone-label">Филадельфия классик</span><div class="phone-total">Выбрать <b>+</b></div>';
     if(p.id === 'lapa') content = second ? '<small>Услуги салона</small><strong>Выберите<br>услугу и время.</strong><div class="phone-row">Комплексный уход <b>✓</b></div><div class="phone-row">Мытьё и сушка <b>✓</b></div><span class="phone-label">Выберите время</span><div class="phone-pills"><i>10:00</i><i>12:30</i><i>15:00</i></div><div class="phone-dog">'+dog+'</div>' : '<small>Запись на груминг</small><strong>Запишите<br>питомца на уход.</strong><div class="phone-dog">'+dog+'</div><span class="phone-label">Бублик · корги</span><div class="phone-row">Записаться на уход <b>+</b></div>';
     if(p.id === 'nestra') content = second ? '<small>Устройства в гостиной</small><strong>Свет, климат<br>и шторы.</strong><div class="phone-light">☀</div><div class="phone-device-grid"><span>Свет<br>Включён</span><span>Шторы<br>Открыты</span><span>Климат<br>22°C</span><span>Сценарий<br>Дома</span></div>' : '<small>Гостиная · NESTRA</small><strong>Мой дом</strong><div class="phone-pills"><i>Дома</i><i>Ушёл</i><i>Ночь</i></div><div class="phone-dial"><b>22°</b></div><div class="phone-row">Освещение <b>65%</b></div><div class="phone-row">Шторы <b>Открыты</b></div>';
+    if(p.id === 'market') content = second ? '<small>Ваши покупки</small><strong>Корзина</strong><div class="market-mini-art"><img src="assets/headphones.svg" alt=""><img src="assets/lamp.svg" alt=""></div><div class="phone-row">Наушники Wave <b>249 BYN</b></div><div class="phone-row">Лампа Glow <b>139 BYN</b></div><div class="phone-total">Итого <b>388 BYN</b></div>' : '<small>Техника, дом и повседневные вещи</small><strong>Находки<br>на каждый день.</strong><div class="phone-pills"><i>Всё</i><i>Техника</i><i>Дом</i></div><div class="market-mini-art"><img src="assets/headphones.svg" alt=""><img src="assets/backpack.svg" alt=""></div><span class="phone-label">Наушники Wave</span><div class="phone-total">249 BYN <b>+</b></div>';
+    if(p.id === 'finance') content = second ? '<small>Ваши расходы</small><strong>410,80 BYN</strong><div class="phone-mini-chart"><i></i><i></i><i></i><i></i><i></i></div><div class="phone-row">Покупки <b>334,40</b></div><div class="phone-row">Транспорт <b>42,00</b></div><div class="phone-row">Кафе <b>14,50</b></div>' : '<small>Обзор счёта</small><strong>Ваши финансы</strong><div class="phone-bank-card"><span>finance</span><strong>24 680,50</strong><small>BYN &nbsp; •••• 4812</small></div><div class="phone-row">Карты и лимиты <b>+</b></div><div class="phone-row">История операций <b>+</b></div>';
     return '<div class="mini-phone phone-'+p.id+(second?' second':'')+'"><div class="mini-phone-content">'+content+'</div></div>';
   }
   function scene(p) {
@@ -20,10 +22,10 @@
   function render() {
     const matches = projects.filter(p=>filter === 'all' || p.category === filter);
     const visible = filter === 'all' && !expanded ? matches.slice(0,6) : matches;
-    grid.innerHTML = visible.map(p=>'<article class="project-card"><a class="project-thumb thumb-'+p.id+'" href="projects/'+p.id+'/" data-project="'+p.id+'" aria-label="Открыть '+p.name+'">'+scene(p)+'</a><div class="project-caption"><div><h3><a href="projects/'+p.id+'/" data-project="'+p.id+'">'+p.name+'</a></h3><p>'+p.type+'</p></div><span>Демо-концепт</span></div><p class="project-description">'+p.description+'</p></article>').join('');
+    grid.innerHTML = visible.map(p=>'<article class="project-card"><a class="project-thumb thumb-'+p.id+'" href="projects/'+p.id+'/" data-project="'+p.id+'" aria-label="Открыть '+p.name+'">'+scene(p)+'</a><div class="project-caption"><div><h3><a href="projects/'+p.id+'/" data-project="'+p.id+'">'+p.name+'</a></h3><p>'+p.type+'</p></div></div><p class="project-description">'+p.description+'</p></article>').join('');
     const more = document.querySelector('#more-projects');
     more.hidden = filter !== 'all';
-    more.innerHTML = expanded ? 'Показать меньше <span>−</span>' : 'Ещё 7 проектов <span>+</span>';
+    more.innerHTML = expanded ? 'Показать меньше <span>−</span>' : 'Показать ещё <span>+</span>';
     document.querySelector('#filter-status').textContent = 'Показано проектов: '+visible.length;
   }
   render();
@@ -44,7 +46,7 @@
     document.querySelector('#project-dialog-title').textContent=currentProject.name;
     document.querySelector('#open-demo-page').href=path;
     document.querySelector('#demo-frame').src=path;
-    document.querySelector('#demo-frame').title=currentProject.name+' — интерактивное демо';
+    document.querySelector('#demo-frame').title=currentProject.name+' — просмотр проекта';
     document.querySelector('#similar-project').textContent=currentProject.category==='apps'?'Хочу такое приложение':'Хочу похожий сайт';
     setDevice(currentProject.category==='apps'?'mobile':'desktop');
     projectDialog.showModal();document.body.classList.add('modal-open');
@@ -68,7 +70,7 @@
     if(!briefDialog.open)briefDialog.showModal();document.body.classList.add('modal-open');
   }
   document.querySelector('#similar-project').addEventListener('click',()=>{
-    if(currentProject)openBrief(currentProject.category==='apps'?'Приложение / интерфейс':currentProject.category==='sales'?'Сайт для бизнеса / каталог':'Пока не знаю — обсудим','Нравится демо «'+currentProject.name+'». Хочу обсудить похожий '+(currentProject.category==='apps'?'интерфейс приложения':'сайт')+' для своего бизнеса.');
+    if(currentProject)openBrief(currentProject.category==='apps'?'Приложение / интерфейс':currentProject.category==='sales'?'Сайт для бизнеса / каталог':'Пока не знаю — обсудим','Нравится проект «'+currentProject.name+'». Хочу обсудить похожий '+(currentProject.category==='apps'?'интерфейс приложения':'сайт')+' для своего бизнеса.');
   });
   document.querySelector('#brief-form').addEventListener('submit',e=>{
     e.preventDefault();const fd=new FormData(e.target);

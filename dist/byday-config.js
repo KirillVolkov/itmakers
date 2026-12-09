@@ -1,5 +1,3 @@
-/* Fictional businesses and sample data for the ByDay product prototype.
-   No external booking provider or production API is connected. */
 window.BYDAY_DEMOS = {
   lumi:{title:'LUMI / запись к мастеру',staffLabel:'Мастер',staff:['Любой мастер','Алина','Мария'],services:[['Маникюр с покрытием',65,60],['Бережный маникюр',40,45],['Педикюр',80,75],['Классическое наращивание',90,120],['Ламинирование ресниц',65,60],['Снятие наращивания',20,30],['Архитектура бровей',30,30],['Окрашивание',25,30],['Долговременная укладка',50,45]]},
   garage:{title:'GARAGE / запись на сервис',staffLabel:'Пост сервиса',staff:['Любой свободный пост','Пост 1','Пост 2'],vehicle:true,services:[['Диагностика',50,45],['Замена масла',40,45],['Тормозная система',90,90]]},
