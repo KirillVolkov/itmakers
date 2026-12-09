@@ -1,0 +1,30 @@
+{
+  "generator": "Built-in ImageGen",
+  "purpose": "Изображения для концептов портфолио BYpass",
+  "prompts": [
+    {
+      "key": "nord",
+      "prompt": "Use case: photorealistic-natural. Asset type: hero photography for a fictional high-end architectural studio website, wide landscape composition 1536 by 1024. Subject: a striking low, dark charcoal timber modernist house nestled in wild green grass on a forest edge, huge clear glass panes, subtle warm light from inside, tall pine trees behind it, dramatic overcast northern sky. Editorial architectural photography, quiet Scandinavian luxury, realistic tactile natural textures, cinematic moody light, finely detailed, shot from low three-quarter front view, the house fills the middle two thirds. Restrained charcoal and sage green palette. No text, no typography, no watermark, no frame or website elements. Save as a project asset and include the generated local file path in output_hint."
+    },
+    {
+      "key": "coffee",
+      "prompt": "Use case: product-mockup. Asset type: editorial hero photo for a fictional bright contemporary coffee shop website. Wide landscape composition 1536 by 1024. Subject: two sculptural ceramic espresso cups in chocolate brown and pale yellow on a vivid powder blue table, one contains an espresso with golden crema, the second contains a flat white with elegant latte art. A flaky golden croissant on crumpled cream paper at the edge, a few coffee beans. Strong warm morning sun creates crisp diagonal architectural shadows. Sophisticated real still life photography for a design magazine, playful considered composition, tactile, almost palpable coffee and pastry. Color palette is ice blue, buttery yellow, espresso brown. No text, no logos, no watermark, no website elements. Save as a project asset and include the generated local file path in output_hint."
+    },
+    {
+      "key": "beauty",
+      "prompt": "Use case: photorealistic-natural. Asset type: wide editorial image for a fictional premium beauty studio website covering nails and eyelashes. Primary request: close-up of elegant female hands with immaculate short almond shaped milky pink manicure, soft glossy finish, delicately holding a single pale pink anthurium flower against a warm burgundy draped backdrop. Contemporary fashion beauty photography, sculptural composition, soft direct studio lighting, realistic skin texture, sophisticated and artistic, muted powder pink and deep cherry tones. Landscape 1536 by 1024. No face needed, no text, no watermark, no frame or website elements. Include the generated local file path in output_hint."
+    },
+    {
+      "key": "industrial",
+      "prompt": "Use case: photorealistic-natural. Asset type: wide industrial hero photo for a fictional website selling manufacturing machinery and heavy equipment. A highly detailed modern large CNC metalworking machine in a pristine dark industrial factory, yellow safety accents, powerful cylindrical steel parts, brushed metal panels and ribbed machine tool carriage. Cinematic dramatic directional light with a hint of cool blue, premium industrial catalogue photography, clean and engineered, honest realistic functional machinery, landscape 1536 by 1024. No people, no text, no brand names, no watermark, no frame or website elements. Include the generated local file path in output_hint."
+    },
+    {
+      "key": "forest",
+      "prompt": "Use case: photorealistic-natural. Asset type: wide travel photography for a fictional forest cabin rental website. A small exquisite dark timber A-frame cabin with large triangular floor-to-ceiling windows lit warmly from inside, nestled in a dense peaceful pine forest, wooden deck and two modern outdoor chairs, golden evening sunlight filtering through tall pine trunks, fern undergrowth, a simple path. Calm escapist feeling, cinematic premium travel photography with natural realistic textures, sage green and warm amber, landscape 1536 by 1024. No people, no text, no logos, no watermark, no frame or website elements. Include the generated local file path in output_hint."
+    },
+    {
+      "key": "sushi",
+      "prompt": "Use case: product-mockup. Asset type: food photography for the menu of a fictional sushi delivery mobile app. Primary request: beautiful premium salmon sushi rolls and nigiri neatly arranged on a dark charcoal ceramic round plate, a small dab of wasabi, thin ginger slices and black chopsticks at the edge. Slightly overhead three-quarter shot, delicious natural salmon texture, crisp rice grains and glossy nori, bright soft studio light, warm orange salmon accents against near-black background, contemporary food editorial style. Landscape 1536 by 1024. No text, no logos, no watermark or website UI. Include the generated local file path in output_hint."
+    }
+  ]
+}

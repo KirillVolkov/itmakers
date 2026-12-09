@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+*.tar.gz
+*.log
+.openai/site-workflow-state.json
