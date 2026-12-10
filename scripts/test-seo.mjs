@@ -10,6 +10,9 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist');
 const origin = 'https://itmakers.by';
+const verification = JSON.parse(
+  await fs.readFile(new URL('../data/search-verification.json', import.meta.url), 'utf8'),
+);
 const read = (file) => fs.readFile(path.join(root, file), 'utf8');
 const attrs = (tag) =>
   Object.fromEntries(
@@ -103,6 +106,12 @@ test('search pages contain valid JSON-LD and complete social sharing metadata', 
       assert.ok(graph['@graph'].some((item) => item['@type'] === 'BreadcrumbList'));
     }
     const metadata = tags(html, 'meta');
+    if (!url.includes('/services/') && verification.google)
+      assert.equal(
+        metadata.find((tag) => tag.name === 'google-site-verification')?.content,
+        verification.google,
+        url,
+      );
     assert.equal(metadata.find((tag) => tag.property === 'og:url')?.content, url);
     assert.equal(
       metadata.find((tag) => tag.name === 'twitter:card')?.content,
@@ -155,6 +164,11 @@ test('business examples stay noindex, while legacy routes and 404 remain usable'
     );
   }
   const entry = await read('index.html');
+  if (verification.google)
+    assert.equal(
+      tags(entry, 'meta').find((tag) => tag.name === 'google-site-verification')?.content,
+      verification.google,
+    );
   assert.equal(tags(entry, 'link').find((tag) => tag.rel === 'canonical')?.href, origin + '/ru/');
   assert.ok((await read('projects/lumi/index.html')).includes('/ru/demo.js'));
   assert.match(await read('404.html'), /name="robots" content="noindex,follow"/);
