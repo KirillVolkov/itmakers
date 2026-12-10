@@ -1,0 +1,161 @@
+/**
+ * @file Регрессии публичного SEO-контракта на собранном HTML, без сети и браузера.
+ * Проверяем доступность страниц и ресурсов, самоссылочные canonical, языковые пары,
+ * индексируемое содержимое, разметку и исключение интерактивных примеров из sitemap.
+ */
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist');
+const origin = 'https://itmakers.by';
+const read = (file) => fs.readFile(path.join(root, file), 'utf8');
+const attrs = (tag) =>
+  Object.fromEntries(
+    [...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map((match) => [match[1], match[2]]),
+  );
+const tags = (html, name) =>
+  [...html.matchAll(new RegExp('<' + name + '\\b[^>]*>', 'g'))].map((match) => attrs(match[0]));
+const toFile = (url) => new URL(url).pathname.replace(/^\//, '') + 'index.html';
+const sitemap = await read('sitemap.xml');
+const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+
+test('sitemap contains only the 18 canonical home and service pages', async () => {
+  assert.equal(new Set(urls).size, 18);
+  assert.equal(urls.length, 18);
+  for (const url of urls) {
+    assert.match(url, /^https:\/\/itmakers\.by\/(ru|be|en)\/(?:services\/[a-z-]+\/)?$/);
+    assert.ok(!url.includes('/projects/'));
+    await fs.access(path.join(root, toFile(url)));
+  }
+  const robots = await read('robots.txt');
+  assert.match(robots, /^User-agent: \*/m);
+  assert.match(robots, /^Sitemap: https:\/\/itmakers\.by\/sitemap\.xml$/m);
+  assert.ok(!/^Disallow:\s*\/$/m.test(robots));
+  assert.ok(!/^Disallow:.*(?:projects|\.js|\.css)/m.test(robots));
+});
+
+test('every search page has a unique title, description, H1 and a self canonical', async () => {
+  const titles = new Set(),
+    descriptions = new Set();
+  for (const url of urls) {
+    const html = await read(toFile(url));
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    const description = tags(html, 'meta').filter((tag) => tag.name === 'description');
+    assert.ok(title?.includes('itmakers'), url);
+    assert.equal(description.length, 1, url);
+    assert.ok(description[0].content.length > 70, url);
+    assert.equal([...html.matchAll(/<h1\b/g)].length, 1, url);
+    assert.deepEqual(
+      tags(html, 'link')
+        .filter((tag) => tag.rel === 'canonical')
+        .map((tag) => tag.href),
+      [url],
+    );
+    assert.ok(
+      !tags(html, 'meta')
+        .find((tag) => tag.name === 'robots')
+        .content.includes('noindex'),
+      url,
+    );
+    assert.ok(!html.includes('<!--PROJECT_CARDS-->') && !html.includes('<!--SERVICE_LINKS-->'));
+    titles.add(title);
+    descriptions.add(description[0].content);
+  }
+  assert.equal(titles.size, urls.length);
+  assert.equal(descriptions.size, urls.length);
+});
+
+test('language alternates are reachable, reciprocal and agree with the sitemap', async () => {
+  for (const url of urls) {
+    const html = await read(toFile(url));
+    const links = tags(html, 'link').filter((tag) => tag.rel === 'alternate');
+    assert.deepEqual(
+      new Set(links.map((tag) => tag.hreflang)),
+      new Set(['ru', 'be', 'en', 'x-default']),
+    );
+    for (const link of links.filter((item) => item.hreflang !== 'x-default')) {
+      assert.ok(urls.includes(link.href), url + ' -> ' + link.href);
+      const target = await read(toFile(link.href));
+      assert.match(target, new RegExp('<html lang="' + link.hreflang + '"'));
+      assert.ok(tags(target, 'link').some((item) => item.rel === 'alternate' && item.href === url));
+      assert.ok(sitemap.includes('hreflang="' + link.hreflang + '" href="' + link.href + '"'));
+    }
+  }
+});
+
+test('search pages contain valid JSON-LD and complete social sharing metadata', async () => {
+  for (const url of urls) {
+    const html = await read(toFile(url));
+    const graph = JSON.parse(
+      html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1],
+    );
+    assert.equal(graph['@context'], 'https://schema.org');
+    assert.ok(
+      graph['@graph'].some(
+        (item) => item['@type'] === 'Organization' && item.telephone === '+375298189887',
+      ),
+    );
+    assert.ok(graph['@graph'].some((item) => item['@type'] === 'WebPage' && item.url === url));
+    if (url.includes('/services/')) {
+      assert.ok(graph['@graph'].some((item) => item['@type'] === 'Service' && item.url === url));
+      assert.ok(graph['@graph'].some((item) => item['@type'] === 'BreadcrumbList'));
+    }
+    const metadata = tags(html, 'meta');
+    assert.equal(metadata.find((tag) => tag.property === 'og:url')?.content, url);
+    assert.equal(
+      metadata.find((tag) => tag.name === 'twitter:card')?.content,
+      'summary_large_image',
+    );
+    const image = metadata.find((tag) => tag.property === 'og:image')?.content;
+    assert.equal(image, origin + '/assets/itmakers-social.png');
+    assert.ok((await fs.stat(path.join(root, new URL(image).pathname))).size > 1000);
+  }
+});
+
+test('content, navigation and portfolio are present before JavaScript executes', async () => {
+  for (const locale of ['ru', 'be', 'en']) {
+    const home = await read(locale + '/index.html');
+    assert.equal([...home.matchAll(/class="project-card"/g)].length, 6);
+    assert.ok(home.includes('data-project="lumi"'));
+    assert.ok(home.includes('/' + locale + '/services/web-development/'));
+    for (const url of urls.filter((item) => item.includes('/' + locale + '/services/'))) {
+      const html = await read(toFile(url));
+      assert.equal([...html.matchAll(/<details>/g)].length, 3);
+      assert.ok(html.includes('https://t.me/galoperidools'));
+      assert.ok(!tags(html, 'script').some((tag) => tag.src?.endsWith('/app.js')));
+    }
+  }
+});
+
+test('all internal hyperlinks, scripts, stylesheets and images on search pages exist', async () => {
+  for (const url of urls) {
+    const html = await read(toFile(url));
+    for (const tag of ['a', 'script', 'link', 'img'].flatMap((name) => tags(html, name))) {
+      const value = tag.href || tag.src;
+      if (!value || /^(?:mailto:|tel:|data:)/.test(value)) continue;
+      const target = new URL(value.replaceAll('&amp;', '&'), url);
+      if (target.origin !== origin) continue;
+      const file = target.pathname.endsWith('/') ? target.pathname + 'index.html' : target.pathname;
+      await assert.doesNotReject(
+        fs.access(path.join(root, decodeURIComponent(file))),
+        url + ' -> ' + value,
+      );
+    }
+  }
+});
+
+test('business examples stay noindex, while legacy routes and 404 remain usable', async () => {
+  for (const locale of ['ru', 'be', 'en']) {
+    const project = await read(locale + '/projects/lumi/index.html');
+    assert.equal(
+      tags(project, 'meta').find((tag) => tag.name === 'robots')?.content,
+      'noindex,follow',
+    );
+  }
+  const entry = await read('index.html');
+  assert.equal(tags(entry, 'link').find((tag) => tag.rel === 'canonical')?.href, origin + '/ru/');
+  assert.ok((await read('projects/lumi/index.html')).includes('/ru/demo.js'));
+  assert.match(await read('404.html'), /name="robots" content="noindex,follow"/);
+});

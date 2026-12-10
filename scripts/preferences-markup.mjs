@@ -22,7 +22,7 @@ export function preferencesMarkup(path = '', locale = 'ru', theme = true) {
     .map(
       ([code, name]) =>
         '<a href="/' +
-        (code === 'ru' ? '' : code + '/') +
+        (code + '/') +
         path +
         '" data-language="' +
         code +

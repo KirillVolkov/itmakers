@@ -1,0 +1,316 @@
+{
+  "home": {
+    "title": "Website, mobile app and AI development — itmakers, Belarus",
+    "description": "itmakers builds websites, online stores, mobile apps and AI integrations for businesses in Belarus and remotely. Design, development, SEO, SMM and support.",
+    "region": "We work with businesses in Belarus and remotely. We handle requirements, design, development, domains, hosting and ongoing support."
+  },
+  "ui": {
+    "home": "Home",
+    "directory": "What we can help with",
+    "region": "Belarus and remote projects",
+    "discuss": "Discuss your project",
+    "email": "Send us an email",
+    "forWhom": "When this makes sense",
+    "deliverables": "What we handle",
+    "process": "How we get started",
+    "examples": "Explore examples",
+    "faq": "Before we start",
+    "related": "Other services",
+    "contact": "Tell us what you need",
+    "contactText": "A short message is enough to start: what you want to build, what you already have and when you want to launch. We will clarify the details and suggest a next step.",
+    "footer": "Development, AI and support for digital products.",
+    "more": "Explore this service",
+    "notFound": "Page not found",
+    "notFoundText": "The address may have changed. Choose a language and return to the homepage."
+  },
+  "services": [
+    {
+      "slug": "web-development",
+      "name": "Website development",
+      "title": "Website and e-commerce development in Belarus — itmakers",
+      "description": "Business websites, landing pages, company sites and online stores. Responsive design, forms, integrations, domains and hosting from the itmakers team.",
+      "heading": "Website development around your needs",
+      "intro": "Need to present your services, collect enquiries or sell products? We start with how your customers choose and what they need to know. Then we plan the structure, design the pages and build a site that works comfortably on a phone.",
+      "fit": "A small website can suit an independent professional or studio. A landing page works for a particular service or campaign. For a wider offering, we can build a company website, catalogue or online store with search and product pages.",
+      "deliverables": [
+        [
+          "Structure and content",
+          "We discuss your services and audience, gather requirements and help with copy and materials. The sections are agreed before development starts."
+        ],
+        [
+          "Design and responsive layouts",
+          "We can create a visual identity or use your existing brand. We plan mobile layouts, readable content, navigation and forms."
+        ],
+        [
+          "Development and integrations",
+          "We implement the necessary workflows: enquiries, catalogues, search, booking through ByDay or connections to other business services."
+        ],
+        [
+          "Domain, hosting and launch",
+          "We help choose a domain, deploy the site and configure HTTPS and SEO basics. You receive the source code and an explanation of how to maintain it."
+        ]
+      ],
+      "process": [
+        [
+          "Discuss the task",
+          "Tell us about your product, customers and current website. We clarify the features, materials and constraints."
+        ],
+        [
+          "Agree the scope",
+          "We propose a format, stages, price and schedule. Technology choices and implementation details are our responsibility."
+        ],
+        [
+          "Review and test",
+          "We show progress, check forms on different screen sizes and prepare the site for publication."
+        ]
+      ],
+      "faq": [
+        [
+          "How much does a website cost?",
+          "The price depends on the number of pages, design, catalogue and integrations. After discussing the task, we prepare an estimate and scope. Domains, hosting and paid third-party services are agreed separately."
+        ],
+        [
+          "Can we start without copy or a logo?",
+          "Yes. We can help with requirements, structure, copy and visual identity. We will ask for facts about your business, examples of your services and available photographs so the site reflects your work."
+        ],
+        [
+          "What happens after launch?",
+          "We hand over the project and deployment instructions. By agreement, we can continue with support, content updates, SEO and promotion. The terms of ongoing work are discussed in advance."
+        ]
+      ],
+      "examples": [
+        "lumi",
+        "garage",
+        "les"
+      ]
+    },
+    {
+      "slug": "mobile-apps",
+      "name": "Mobile apps",
+      "title": "iOS, Android and PWA app development — itmakers",
+      "description": "Native and cross-platform iOS and Android apps, PWAs, customer accounts, delivery and marketplaces. Product design, development, integrations and support.",
+      "heading": "Mobile apps for iOS and Android",
+      "intro": "An app makes sense when customers return to order delivery, book a service, check purchases or control devices. We begin with those workflows and help choose a suitable format.",
+      "fit": "We work on products for small businesses, e-commerce, marketplaces and fintech. We can build an individual interface, connect an app to an existing service or plan a product together with its backend.",
+      "deliverables": [
+        [
+          "Choosing the format",
+          "A native app uses the capabilities of a particular platform. A cross-platform solution lets iOS and Android share part of the code."
+        ],
+        [
+          "PWA in plain language",
+          "A PWA is a website that can be added to a phone’s home screen and opened from an icon. It can suit catalogues, accounts or bookings; we check feature support for the required devices."
+        ],
+        [
+          "Design and features",
+          "We plan catalogues, carts, repeat orders, bookings, notifications and settings. Smart home projects also require the manufacturer’s device protocols and constraints."
+        ],
+        [
+          "Integrations and release",
+          "We connect APIs and required services, then test on devices. We help prepare builds and materials for publication in the app stores."
+        ]
+      ],
+      "process": [
+        [
+          "Explore the workflows",
+          "We identify the users and the actions that should be more convenient than using a regular website."
+        ],
+        [
+          "Plan the first version",
+          "We choose launch features, design the screens and agree how the app will connect to your infrastructure."
+        ],
+        [
+          "Develop and maintain",
+          "We show working versions, test the main journeys and discuss updates after release."
+        ]
+      ],
+      "faq": [
+        [
+          "Should we choose a PWA or an app?",
+          "That depends on device features, usage frequency and distribution channels. We discuss the task and suggest a format with both the initial build and ongoing support costs in mind."
+        ],
+        [
+          "Can you use our existing backend and API?",
+          "Yes. We review the documentation and methods, authentication and limitations. If anything is missing, we agree the necessary backend changes before starting the integration."
+        ],
+        [
+          "Who owns the app store accounts?",
+          "Publication and access are agreed with you. Store accounts, paid subscriptions and external services are the product owner’s responsibility; their conditions and costs are discussed separately."
+        ]
+      ],
+      "examples": [
+        "maki",
+        "market",
+        "nestra"
+      ]
+    },
+    {
+      "slug": "ai",
+      "name": "AI for business",
+      "title": "AI consulting, training and business integrations — itmakers",
+      "description": "Practical AI training, process reviews and model integrations for websites, CRMs and internal tools. Consulting, pilot projects and evaluation with itmakers.",
+      "heading": "AI for your team’s everyday work",
+      "intro": "We start with a concrete task: preparing documents, answering customers, searching a knowledge base or processing enquiries. We look at where AI can save time, what data it needs and who checks the results.",
+      "fit": "This service can help a team learn the tools, choose an implementation scenario or connect a model to its product. We work with Codex, Claude, Qwen, ChatGPT, Gemini and other models according to the task and availability.",
+      "deliverables": [
+        [
+          "Team training",
+          "Practical sessions using your examples: framing tasks, preparing context, checking answers and bringing the tools into everyday work."
+        ],
+        [
+          "Consulting and planning",
+          "We review processes, available data and constraints. Together we choose a small scenario to test the value before a larger implementation."
+        ],
+        [
+          "Product integration",
+          "We connect AI to a website, bot, CRM or internal service. Workflows can include document search, request processing and escalation to a person."
+        ],
+        [
+          "Evaluation and control",
+          "We agree quality criteria, access rights and data handling. We check errors, request costs and the selected provider’s limitations."
+        ]
+      ],
+      "process": [
+        [
+          "Review the process",
+          "We choose a recurring task and define what a useful result would mean for the team."
+        ],
+        [
+          "Run a pilot",
+          "We build a small working scenario and evaluate it using an agreed set of examples."
+        ],
+        [
+          "Bring it into the workflow",
+          "After evaluating the pilot, we agree the integration, employee training and ongoing support."
+        ]
+      ],
+      "faq": [
+        [
+          "Do we need to train our own model?",
+          "A ready-made model, clear instructions and retrieval from your documents are often sufficient. Fine-tuning is considered when the task and available data justify it. Technology choices follow the requirements."
+        ],
+        [
+          "Can we use internal documents?",
+          "That depends on the data, access rights and company policies. Before integration, we agree what can be sent to a model provider and what must remain within your infrastructure."
+        ],
+        [
+          "How do we evaluate the investment?",
+          "Before the pilot, we choose measurable criteria such as processing time, answers needing correction or employee workload. Then we compare the outcome with the original workflow and the cost of using the service."
+        ]
+      ],
+      "examples": []
+    },
+    {
+      "slug": "seo-smm",
+      "name": "SEO, SMM and promotion",
+      "title": "SEO, social media and website promotion — itmakers",
+      "description": "Technical SEO, website structure and content, social media and online advertising. Indexing setup, search queries and analytics for businesses in Belarus.",
+      "heading": "Help customers find your business",
+      "intro": "A website is a starting point. We check whether search engines can read the pages, whether the services are clear to customers and where advertising sends them. We plan the work around your audience and budget.",
+      "fit": "We can join before launch or review an existing project. SEO develops organic search visibility, SMM supports communication on social platforms, and advertising helps test demand and reach an audience for specific services.",
+      "deliverables": [
+        [
+          "Technical SEO",
+          "We check indexing, metadata, URLs, language versions, mobile layouts and content accessibility. We configure sitemaps and information for search engines."
+        ],
+        [
+          "Structure and copy",
+          "We review customer queries, create pages for actual services and help prepare useful descriptions, answers to questions and supporting material."
+        ],
+        [
+          "Social media and content",
+          "We help set up social profiles, plan content and prepare copy and visuals. The tone of communication and publication schedule are agreed with you."
+        ],
+        [
+          "Advertising and analytics",
+          "We select channels, configure campaigns and agree analytics events. We review enquiries and adjust the plan based on the available data."
+        ]
+      ],
+      "process": [
+        [
+          "Review the starting point",
+          "We look at the site, search results, content and available analytics. We clarify priority services and target regions."
+        ],
+        [
+          "Plan the work",
+          "We separate technical fixes, content and advertising tasks, then agree priorities, costs and evaluation criteria."
+        ],
+        [
+          "Implement and observe",
+          "We publish changes, check indexing and follow search queries, visits and enquiries."
+        ]
+      ],
+      "faq": [
+        [
+          "When will the site appear in search?",
+          "A search engine must discover and process pages after publication. Timing depends on its crawl, site quality and competition. Webmaster tools help track the status and submit pages for inspection."
+        ],
+        [
+          "Can you guarantee the top position?",
+          "Search engines determine rankings, which vary by query and region. We agree concrete work and measure visibility, traffic and enquiries."
+        ],
+        [
+          "Is advertising spend included in development?",
+          "Advertising placements, paid services and the team’s work are budgeted separately. Before starting, we discuss spending limits and the data available to evaluate results."
+        ]
+      ],
+      "examples": []
+    },
+    {
+      "slug": "support",
+      "name": "IT product support",
+      "title": "Website, app and IT product support — itmakers",
+      "description": "Support for websites, mobile apps and internal tools built by your team or another developer. Reviews, fixes, integrations, hosting and ongoing development.",
+      "heading": "Support for existing IT products",
+      "intro": "If the product already exists, we begin with its current state. We review the code, infrastructure and outstanding tasks, help establish a clear change process and identify the next priorities.",
+      "fit": "We work with websites, mobile apps, catalogues and internal services. You can come with a specific bug, an unfinished project or a plan to develop an existing product further.",
+      "deliverables": [
+        [
+          "Getting to know the project",
+          "We review source code, documentation and deployment. We identify dependencies, access requirements and constraints before the first change."
+        ],
+        [
+          "Fixes and updates",
+          "We investigate bugs, update components and improve problematic workflows. Affected features are checked before publication."
+        ],
+        [
+          "Development and integrations",
+          "We add sections, features, APIs and third-party connections. We help estimate tasks and decide their implementation order."
+        ],
+        [
+          "Hosting and maintenance",
+          "We review domains, hosting, HTTPS, backups and monitoring. Access and recovery procedures are agreed in advance."
+        ]
+      ],
+      "process": [
+        [
+          "Gather the context",
+          "Tell us about the issues and show us the available documentation. We agree a suitable way to provide access."
+        ],
+        [
+          "Estimate the first tasks",
+          "We record the starting state, risks and immediate plan, then discuss the format and cost of support."
+        ],
+        [
+          "Work in manageable stages",
+          "We show results, check changes and document key decisions so the project remains understandable."
+        ]
+      ],
+      "faq": [
+        [
+          "Do you take over projects from other developers?",
+          "Yes. We first need access to the source code and an understanding of the infrastructure. After reviewing the project, we explain which tasks we can take on and what further work will require."
+        ],
+        [
+          "Can we contact you with a single task?",
+          "Yes. Describe the desired result and include the available information about the problem. If the fix requires a broader review, we discuss that before starting."
+        ],
+        [
+          "How quickly do you respond to incidents?",
+          "Response times, availability hours and critical workflows are agreed in the support terms. Continuous monitoring or on-call coverage is a separate part of that agreement."
+        ]
+      ],
+      "examples": []
+    }
+  ]
+}

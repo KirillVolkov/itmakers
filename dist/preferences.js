@@ -72,9 +72,9 @@
   }
   /** Меняет только префикс локали, сохраняя путь, query и hash. */
   function localePath(locale) {
-    let path = location.pathname.replace(/^\/(?:be|en)(?=\/|$)/, '');
+    let path = location.pathname.replace(/^\/(?:ru|be|en)(?=\/|$)/, '');
     if (!path || path === '/index.html') path = '/';
-    return (locale === 'ru' ? '' : '/' + locale) + path + location.search + location.hash;
+    return '/' + locale + path + location.search + location.hash;
   }
   /** Обновляет ссылки после смены раздела и отмечает текущий язык. */
   function updateLanguageLinks() {

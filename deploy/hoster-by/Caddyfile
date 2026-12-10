@@ -16,6 +16,14 @@
     header Cache-Control "no-cache"
     header X-Content-Type-Options nosniff
     respond /healthz "ok" 200
+    # Убираем index.html из публичного адреса, сохраняя query для рекламных ссылок.
+    @indexQuery {
+        path_regexp indexQuery ^(.*/)index[.]html$
+        expression `{http.request.uri.query} != ""`
+    }
+    redir @indexQuery {re.indexQuery.1}?{query} 308
+    @indexFile path_regexp indexFile ^(.*/)index[.]html$
+    redir @indexFile {re.indexFile.1} 308
     # BEGIN itmakers country detection
     handle /_country {
         header Content-Type application/json
@@ -628,4 +636,12 @@
     }
     # END itmakers country detection
     file_server
+    # Ошибка остаётся HTTP 404; отсутствующие адреса не превращаются в главную с 200.
+    handle_errors {
+        @notFound expression {http.error.status_code} == 404
+        handle @notFound {
+            rewrite * /404.html
+            file_server
+        }
+    }
 }

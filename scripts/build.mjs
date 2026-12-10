@@ -10,16 +10,53 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { preferencesMarkup } from './preferences-markup.mjs';
+import {
+  locales,
+  seoMetadata,
+  serviceLinks,
+  servicePage,
+  sitemap,
+  notFoundPage,
+  escapeHtml,
+} from './seo.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = path.join(root, 'src');
 const output = path.join(root, 'dist');
-const locales = ['ru', 'be', 'en'];
+const seo = {};
+for (const locale of locales)
+  seo[locale] = JSON.parse(
+    await fs.readFile(path.join(root, 'data/seo-' + locale + '.json'), 'utf8'),
+  );
+const verification = JSON.parse(
+  await fs.readFile(path.join(root, 'data/search-verification.json'), 'utf8'),
+);
+const serviceSlugs = seo.ru.services.map((service) => service.slug);
+for (const locale of locales) {
+  if (
+    JSON.stringify(seo[locale].services.map((service) => service.slug)) !==
+    JSON.stringify(serviceSlugs)
+  )
+    throw Error('Service locale mismatch: ' + locale);
+  for (const service of seo[locale].services) {
+    for (const field of ['name', 'title', 'description', 'heading', 'intro', 'fit'])
+      if (!service[field]?.trim())
+        throw Error('Missing service field: ' + locale + '/' + service.slug + '/' + field);
+    if (
+      !/^[a-z-]+$/.test(service.slug) ||
+      service.deliverables.length < 3 ||
+      service.process.length < 3 ||
+      service.faq.length < 3
+    )
+      throw Error('Incomplete service: ' + service.slug);
+  }
+}
 // Эти файлы получают отдельную копию для ru/be/en. Общие файлы ниже переводов не содержат.
 const translatedFiles = [
   'style.css',
   'demo.css',
   'projects.js',
   'app.js',
+  'project-cards.js',
   'demo.js',
   'byday-config.js',
   'byday.js',
@@ -32,6 +69,7 @@ const sharedFiles = [
   'appearance.css',
   'case-design.js',
   'case-design.css',
+  'seo.css',
 ];
 const localizedAssets = [...translatedFiles, 'cases.js'];
 const catalog = JSON.parse(await fs.readFile(path.join(root, 'i18n/source.json'), 'utf8'));
@@ -60,7 +98,7 @@ function translate(value, locale) {
 }
 /** Возвращает абсолютный URL ресурса, отдельного для каждой локали. */
 function localeAsset(file, locale) {
-  return '/' + (locale === 'ru' ? '' : locale + '/') + file;
+  return '/' + locale + '/' + file;
 }
 /** Нормализует пути, переводит интерфейс и проверяет синтаксис результата JavaScript. */
 function prepareCode(text, locale, file) {
@@ -76,8 +114,11 @@ function prepareCode(text, locale, file) {
   return text;
 }
 /** Добавляет настройки, локальные ресурсы, canonical/hreflang и атрибуцию GeoIP. */
-function decoratePage(html, locale, pagePath = '', project = false) {
-  html = translate(html, locale).replace('<html lang="ru"', '<html lang="' + locale + '"');
+function decoratePage(html, locale, pagePath = '', project = false, options = {}) {
+  html = (options.localized ? html : translate(html, locale)).replace(
+    '<html lang="ru"',
+    '<html lang="' + locale + '"',
+  );
   html = html.replace('<!--SITE_PREFERENCES-->', preferencesMarkup(pagePath, locale, !project));
   html = html.replace(/(src|href)="(assets\/[^"#]+)"/g, '$1="/$2"');
   html = html.replace(
@@ -88,25 +129,29 @@ function decoratePage(html, locale, pagePath = '', project = false) {
       (localizedAssets.includes(file) ? localeAsset(file, locale) : '/' + file) +
       '"',
   );
-  const url = (code) => 'https://itmakers.by/' + (code === 'ru' ? '' : code + '/') + pagePath;
-  const metadata =
-    '<link rel="canonical" href="' +
-    url(locale) +
-    '">' +
-    locales
-      .map((code) => '<link rel="alternate" hreflang="' + code + '" href="' + url(code) + '">')
-      .join('') +
-    '<link rel="alternate" hreflang="x-default" href="' +
-    url('ru') +
-    '"><meta property="og:locale" content="' +
-    { ru: 'ru_BY', be: 'be_BY', en: 'en_GB' }[locale] +
-    '">';
+  const title = project ? html.match(/<title>([^<]+)<\/title>/)?.[1] : options.service?.title;
+  const description = project
+    ? html.match(/<meta name="description" content="([^"]*)"/)?.[1]
+    : options.service?.description;
+  html = html
+    .replace(/<title>[^<]*<\/title>/g, '')
+    .replace(
+      /<meta (?:name="(?:description|robots|twitter:[^"]+)"|property="og:[^"]+")[^>]*>/g,
+      '',
+    );
+  const metadata = seoMetadata(locale, pagePath, seo[locale], {
+    title,
+    description,
+    project,
+    service: options.service,
+    verification,
+  });
   const credit =
     '<small class="geo-credit"><a href="https://db-ip.com" target="_blank" rel="noopener noreferrer">IP Geolocation by DB-IP</a></small>';
   html = project
     ? html.replace('</body>', credit + '</body>')
     : html.replace('</footer>', credit + '</footer>');
-  return html.replace('</head>', metadata + '</head>');
+  return html.replace('</head>', metadata + '</head>').replace(/^[ \t]+$/gm, '');
 }
 // projects.js исполняется только как декларация данных: добавлять DOM-побочные эффекты нельзя.
 const projectContext = { window: {} };
@@ -117,9 +162,9 @@ for (const file of sharedFiles) await fs.copyFile(path.join(source, file), path.
 // Static previews fall back to the browser language; production Caddy serves GeoIP here.
 await fs.writeFile(path.join(output, '_country'), '{"country":null}\n');
 for (const locale of locales) {
-  const directory = locale === 'ru' ? output : path.join(output, locale);
-  // Удаляются только языковые сборки; dist/assets и исходники всегда сохраняются.
-  if (locale !== 'ru') await fs.rm(directory, { recursive: true, force: true });
+  const directory = path.join(output, locale);
+  // Удаляются только языковые сборки; постоянные dist/assets сохраняются.
+  await fs.rm(directory, { recursive: true, force: true });
   await fs.mkdir(directory, { recursive: true });
   for (const file of translatedFiles)
     await fs.writeFile(
@@ -133,7 +178,40 @@ for (const locale of locales) {
     path.join(directory, 'cases.js'),
     'window.ITMAKERS_CASES=' + JSON.stringify(caseContent) + ';\n',
   );
-  await fs.writeFile(path.join(directory, 'index.html'), decoratePage(home, locale));
+  // Один renderer для статического HTML и интерактивных фильтров исключает расхождение карточек.
+  const previewContext = { window: { ITMAKERS_CASES: caseContent } };
+  vm.runInNewContext(
+    await fs.readFile(path.join(directory, 'projects.js'), 'utf8'),
+    previewContext,
+  );
+  vm.runInNewContext(
+    await fs.readFile(path.join(directory, 'project-cards.js'), 'utf8'),
+    previewContext,
+  );
+  const localizedProjects = previewContext.window.ITMAKERS_PROJECTS;
+  const homeHtml = decoratePage(home, locale)
+    .replace(
+      '<!--PROJECT_CARDS-->',
+      localizedProjects.slice(0, 6).map(previewContext.window.ITMAKERS_CARDS.card).join(''),
+    )
+    .replace('<!--SERVICE_LINKS-->', serviceLinks(locale, seo[locale]))
+    .replace(
+      '<!--STUDIO_REGION-->',
+      '<div class="wrap"><p class="seo-region">' +
+        escapeHtml(seo[locale].home.region) +
+        '</p></div>',
+    );
+  await fs.writeFile(path.join(directory, 'index.html'), homeHtml);
+  for (const service of seo[locale].services) {
+    const pagePath = 'services/' + service.slug + '/';
+    const target = path.join(directory, pagePath);
+    await fs.mkdir(target, { recursive: true });
+    const html = servicePage(locale, service, seo[locale], localizedProjects);
+    await fs.writeFile(
+      path.join(target, 'index.html'),
+      decoratePage(html, locale, pagePath, false, { localized: true, service }),
+    );
+  }
   for (const project of projects) {
     const pagePath = 'projects/' + project.id + '/';
     const target = path.join(directory, pagePath);
@@ -158,10 +236,18 @@ for (const locale of locales) {
     await fs.writeFile(path.join(target, 'index.html'), decoratePage(html, locale, pagePath, true));
   }
 }
+// / остаётся точкой автовыбора языка; прежние прямые пути к кейсам продолжают работать.
+await fs.copyFile(path.join(output, 'ru/index.html'), path.join(output, 'index.html'));
+await fs.rm(path.join(output, 'projects'), { recursive: true, force: true });
+await fs.cp(path.join(output, 'ru/projects'), path.join(output, 'projects'), { recursive: true });
+for (const file of localizedAssets)
+  await fs.copyFile(path.join(output, 'ru', file), path.join(output, file));
+await fs.writeFile(
+  path.join(output, 'robots.txt'),
+  'User-agent: *\nAllow: /\nDisallow: /_country\nDisallow: /healthz\n\nSitemap: https://itmakers.by/sitemap.xml\n',
+);
+await fs.writeFile(path.join(output, 'sitemap.xml'), sitemap(seo.ru));
+await fs.writeFile(path.join(output, '404.html'), notFoundPage());
 console.log(
-  'Built ' +
-    locales.length +
-    ' languages and ' +
-    (projects.length + 1) * locales.length +
-    ' HTML pages.',
+  'Built 3 stable locales, 18 indexable pages, 45 interactive examples, 16 legacy aliases and 404.',
 );

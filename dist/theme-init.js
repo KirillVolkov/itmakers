@@ -2,8 +2,8 @@
  * @file Ранний выбор темы и языка до отрисовки страницы.
  *
  * Подключается синхронно в head, без defer. Сначала применяет сохранённую тему или тему
- * устройства. Язык нейтрального URL выбирается через /_country с тайм-аутом; прямые /be/ и
- * /en/ не перенаправляются.
+ * устройства. Язык нейтрального URL / выбирается через /_country с тайм-аутом; прямые /be/ и
+ * /en/ и /ru/ не перенаправляются.
  */
 (() => {
   'use strict';
@@ -29,15 +29,14 @@
   document.documentElement.dataset.theme = theme;
   // Embedded cases inherit their parent's language and never change its preference.
   if (window.parent !== window) return;
-  const explicit = location.pathname.match(/^\/(be|en)(?=\/|$)/)?.[1];
+  const explicit = location.pathname.match(/^\/(ru|be|en)(?=\/|$)/)?.[1];
   const savedLocale = read('itmakers-language');
   if (explicit) {
     if (!validLocale(savedLocale)) save('itmakers-language', explicit);
     return;
   }
-  /** Перенаправляет только на непустой языковой префикс, сохраняя страницу и раздел. */
+  /** Открывает постоянный языковой префикс, сохраняя страницу и раздел. */
   function openLocale(locale) {
-    if (locale === 'ru') return;
     const path = location.pathname === '/index.html' ? '/' : location.pathname;
     location.replace('/' + locale + path + location.search + location.hash);
   }

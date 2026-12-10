@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /_country
+Disallow: /healthz
+
+Sitemap: https://itmakers.by/sitemap.xml

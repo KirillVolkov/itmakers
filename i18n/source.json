@@ -1,58 +1,58 @@
 {
   "Бублик · корги": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "В корзине": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "Ваш заказ": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "Ваши покупки": [
-    "dist/app.js",
-    "dist/business-apps.js"
+    "dist/business-apps.js",
+    "dist/project-cards.js"
   ],
   "Ваши расходы": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "Ваши финансы": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "Включён": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "Всё": [
-    "dist/app.js",
-    "dist/business-apps.js"
+    "dist/business-apps.js",
+    "dist/project-cards.js"
   ],
   "Выберите": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "Выберите время": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "Выбрать": [
-    "dist/app.js",
     "dist/byday.js",
-    "dist/demo.js"
+    "dist/demo.js",
+    "dist/project-cards.js"
   ],
   "Выбрать свой дом": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "Гостиная · NESTRA": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "Дом": [
-    "dist/app.js",
     "dist/business-apps.js",
-    "dist/mobile-demo.js"
+    "dist/mobile-demo.js",
+    "dist/project-cards.js"
   ],
   "Дома": [
-    "dist/app.js",
-    "dist/mobile-demo.js"
+    "dist/mobile-demo.js",
+    "dist/project-cards.js"
   ],
   "Доставка из ресторана": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "Задача:": [
     "dist/app.js"
@@ -61,137 +61,138 @@
     "dist/app.js"
   ],
   "Записаться": [
-    "dist/app.js",
-    "dist/demo.js"
+    "dist/demo.js",
+    "dist/project-cards.js"
   ],
   "Записаться на сервис": [
-    "dist/app.js",
-    "dist/demo.js"
+    "dist/demo.js",
+    "dist/project-cards.js"
   ],
   "Записаться на уход": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "Запись на груминг": [
-    "dist/app.js",
     "dist/mobile-demo.js",
-    "dist/projects.js"
+    "dist/projects.js",
+    "dist/project-cards.js"
   ],
   "Запишите": [
-    "dist/app.js",
-    "dist/mobile-demo.js"
+    "dist/mobile-demo.js",
+    "dist/project-cards.js"
   ],
   "Здравствуйте! Хочу обсудить проект с itmakers.\\n\\nИмя:": [
     "dist/app.js"
   ],
   "Имбирь": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "История операций": [
-    "dist/app.js",
-    "dist/business-apps.js"
+    "dist/business-apps.js",
+    "dist/project-cards.js"
   ],
   "Итого": [
-    "dist/app.js",
     "dist/business-apps.js",
-    "dist/mobile-demo.js"
+    "dist/mobile-demo.js",
+    "dist/project-cards.js"
   ],
   "Карты и лимиты": [
-    "dist/app.js",
-    "dist/business-apps.js"
+    "dist/business-apps.js",
+    "dist/project-cards.js"
   ],
   "Кафе": [
-    "dist/app.js",
-    "dist/business-apps.js"
+    "dist/business-apps.js",
+    "dist/project-cards.js"
   ],
   "Климат": [
-    "dist/app.js",
-    "dist/mobile-demo.js"
+    "dist/mobile-demo.js",
+    "dist/project-cards.js"
   ],
   "Комплексный уход": [
-    "dist/app.js",
     "dist/byday-config.js",
-    "dist/mobile-demo.js"
+    "dist/mobile-demo.js",
+    "dist/project-cards.js"
   ],
   "Контакт:": [
     "dist/app.js"
   ],
   "Корзина": [
-    "dist/app.js",
     "dist/business-apps.js",
-    "dist/mobile-demo.js"
+    "dist/mobile-demo.js",
+    "dist/project-cards.js"
   ],
   "Лампа Glow": [
-    "dist/app.js",
-    "dist/business-apps.js"
+    "dist/business-apps.js",
+    "dist/project-cards.js"
   ],
   "Лосось нигири": [
-    "dist/app.js",
-    "dist/mobile-demo.js"
+    "dist/mobile-demo.js",
+    "dist/project-cards.js"
   ],
   "Мой дом": [
-    "dist/app.js",
-    "dist/mobile-demo.js"
+    "dist/mobile-demo.js",
+    "dist/project-cards.js"
   ],
   "Мытьё и сушка": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "На тренировку": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "Найти запчасть": [
-    "dist/app.js",
-    "dist/demo.js"
+    "dist/demo.js",
+    "dist/project-cards.js"
   ],
   "Наушники Wave": [
-    "dist/app.js",
-    "dist/business-apps.js"
+    "dist/business-apps.js",
+    "dist/project-cards.js"
   ],
   "Находки": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "Нигири": [
-    "dist/app.js",
-    "dist/mobile-demo.js"
+    "dist/mobile-demo.js",
+    "dist/project-cards.js"
   ],
   "Новый проект для itmakers": [
     "dist/app.js"
   ],
   "Ночь": [
-    "dist/app.js",
-    "dist/mobile-demo.js"
+    "dist/mobile-demo.js",
+    "dist/project-cards.js"
   ],
   "Нравится проект «": [
     "dist/app.js"
   ],
   "О нас &nbsp; Услуги &nbsp; Контакты": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "Обзор счёта": [
-    "dist/app.js",
-    "dist/business-apps.js"
+    "dist/business-apps.js",
+    "dist/project-cards.js"
   ],
   "Освещение": [
-    "dist/app.js",
-    "dist/mobile-demo.js"
+    "dist/mobile-demo.js",
+    "dist/project-cards.js"
   ],
   "Открыты": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "Открыть": [
-    "dist/app.js"
+    "dist/app.js",
+    "dist/project-cards.js"
   ],
   "Открыть каталог": [
-    "dist/app.js",
     "dist/business-apps.js",
-    "dist/demo.js"
+    "dist/demo.js",
+    "dist/project-cards.js"
   ],
   "Открыть меню": [
     "dist/app.js",
     "dist/index.html"
   ],
   "Познакомиться": [
-    "dist/app.js",
-    "dist/demo.js"
+    "dist/demo.js",
+    "dist/project-cards.js"
   ],
   "Пока не знаю — обсудим": [
     "dist/app.js",
@@ -208,46 +209,46 @@
     "dist/app.js"
   ],
   "Покупки": [
-    "dist/app.js",
-    "dist/business-apps.js"
+    "dist/business-apps.js",
+    "dist/project-cards.js"
   ],
   "Посмотреть меню": [
-    "dist/app.js",
-    "dist/demo.js"
+    "dist/demo.js",
+    "dist/project-cards.js"
   ],
   "Приложение / интерфейс": [
     "dist/app.js",
     "dist/index.html"
   ],
   "Рассчитать проект": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "Роллы": [
-    "dist/app.js",
     "dist/mobile-demo.js",
-    "dist/projects.js"
+    "dist/projects.js",
+    "dist/project-cards.js"
   ],
   "Сайт для бизнеса / каталог": [
     "dist/app.js",
     "dist/index.html"
   ],
   "Свет": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "Свет, климат": [
-    "dist/app.js",
-    "dist/projects.js"
+    "dist/projects.js",
+    "dist/project-cards.js"
   ],
   "Сеты": [
-    "dist/app.js",
-    "dist/mobile-demo.js"
+    "dist/mobile-demo.js",
+    "dist/project-cards.js"
   ],
   "Смотреть проекты": [
-    "dist/app.js",
-    "dist/demo.js"
+    "dist/demo.js",
+    "dist/project-cards.js"
   ],
   "Сценарий": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "Текст выделен — можно скопировать": [
     "dist/app.js"
@@ -256,34 +257,34 @@
     "dist/app.js"
   ],
   "Техника": [
-    "dist/app.js",
-    "dist/business-apps.js"
+    "dist/business-apps.js",
+    "dist/project-cards.js"
   ],
   "Техника, дом и повседневные вещи": [
-    "dist/app.js",
-    "dist/business-apps.js"
+    "dist/business-apps.js",
+    "dist/project-cards.js"
   ],
   "Транспорт": [
-    "dist/app.js",
-    "dist/business-apps.js"
+    "dist/business-apps.js",
+    "dist/project-cards.js"
   ],
   "Услуги салона": [
-    "dist/app.js",
-    "dist/mobile-demo.js"
+    "dist/mobile-demo.js",
+    "dist/project-cards.js"
   ],
   "Устройства в гостиной": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "Ушёл": [
-    "dist/app.js",
-    "dist/mobile-demo.js"
+    "dist/mobile-demo.js",
+    "dist/project-cards.js"
   ],
   "Филадельфия": [
-    "dist/app.js",
-    "dist/mobile-demo.js"
+    "dist/mobile-demo.js",
+    "dist/project-cards.js"
   ],
   "Филадельфия классик": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "Формат:": [
     "dist/app.js"
@@ -302,39 +303,40 @@
     "dist/app.js"
   ],
   "Шторы": [
-    "dist/app.js",
-    "dist/mobile-demo.js"
+    "dist/mobile-demo.js",
+    "dist/project-cards.js"
   ],
   "для своего бизнеса.": [
     "dist/app.js"
   ],
   "и шторы.": [
-    "dist/app.js",
-    "dist/projects.js"
+    "dist/projects.js",
+    "dist/project-cards.js"
   ],
   "интерфейс приложения": [
     "dist/app.js"
   ],
   "на каждый день.": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "питомца на уход.": [
-    "dist/app.js",
-    "dist/mobile-demo.js"
+    "dist/mobile-demo.js",
+    "dist/project-cards.js"
   ],
   "просмотр проекта": [
     "dist/app.js"
   ],
   "с доставкой.": [
-    "dist/app.js",
     "dist/mobile-demo.js",
-    "dist/projects.js"
+    "dist/projects.js",
+    "dist/project-cards.js"
   ],
   "сайт": [
-    "dist/app.js"
+    "dist/app.js",
+    "dist/project-cards.js"
   ],
   "услугу и время.": [
-    "dist/app.js"
+    "dist/project-cards.js"
   ],
   "Адрес доставки": [
     "dist/business-apps.js",

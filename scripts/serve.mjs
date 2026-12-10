@@ -17,12 +17,20 @@ const types = {
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.jpg': 'image/jpeg',
+  '.png': 'image/png',
+  '.xml': 'application/xml; charset=utf-8',
   '.woff2': 'font/woff2',
   '.txt': 'text/plain; charset=utf-8',
 };
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://127.0.0.1');
+    // Повторяем production-нормализацию адресов для локальной проверки SEO.
+    if (url.pathname.endsWith('/index.html')) {
+      res.writeHead(308, { Location: url.pathname.slice(0, -10) + url.search });
+      res.end();
+      return;
+    }
     // В production ответ формируется Caddy по локальной GeoIP-базе, здесь — только эмуляция.
     if (url.pathname === '/_country') {
       res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
@@ -46,8 +54,8 @@ const server = http.createServer(async (req, res) => {
     });
     res.end(body);
   } catch {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('Страница не найдена');
+    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(await fs.readFile(path.join(directory, '404.html')));
   }
 });
 server.listen(Number(process.env.PORT) || 4173, '127.0.0.1', () =>

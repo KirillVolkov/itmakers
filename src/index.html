@@ -17,9 +17,11 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="/appearance.css" />
     <link rel="stylesheet" href="/case-design.css" />
+    <link rel="stylesheet" href="/seo.css" />
     <script defer src="/preferences.js"></script>
     <script defer src="projects.js"></script>
     <script defer src="cases.js"></script>
+    <script defer src="project-cards.js"></script>
     <script defer src="app.js"></script>
   </head>
   <body class="studio-page">
@@ -121,7 +123,7 @@
           </div>
         </div>
         <div class="filter-bar" role="group" aria-label="Фильтровать проекты по сфере"><button class="filter active" data-filter="all" aria-pressed="true">Все проекты</button><button class="filter" data-filter="services" aria-pressed="false">Услуги и специалисты</button><button class="filter" data-filter="beauty" aria-pressed="false">Бьюти</button><button class="filter" data-filter="sales" aria-pressed="false">Продажи и каталоги</button><button class="filter" data-filter="rest" aria-pressed="false">Отдых и еда</button><button class="filter" data-filter="apps" aria-pressed="false">Приложения</button></div>
-        <div class="project-grid" id="project-grid"></div>
+        <div class="project-grid" id="project-grid"><!--PROJECT_CARDS--></div>
         <div class="work-bottom">
           <button class="button secondary" id="more-projects">Показать ещё <span>+</span></button>
         </div>
@@ -170,6 +172,7 @@
             </div>
             <p class="section-aside">Поможем определиться с форматом.<br />Дизайн и техническую часть берём на себя.</p>
           </div>
+          <!--SERVICE_LINKS-->
           <div class="services-grid">
             <article class="service-card reveal">
               <div class="service-art art-card" aria-hidden="true"><span></span><i></i><b></b></div>
@@ -547,6 +550,7 @@
         </div>
       </section>
     </main>
+    <!--STUDIO_REGION-->
     <footer class="footer wrap">
       <div class="footer-top">
         <a class="wordmark" href="#" aria-label="itmakers — вернуться к началу"

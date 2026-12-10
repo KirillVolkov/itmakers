@@ -103,7 +103,7 @@ test('saved Russian is a choice, not a missing value', () => {
     dark: true,
   });
   assert.equal(v.requests.length, 0);
-  assert.equal(v.redirects.length, 0);
+  assert.deepEqual(v.redirects, ['/ru/']);
   assert.equal(v.context.document.documentElement.dataset.theme, 'light');
 });
 
@@ -120,7 +120,7 @@ test('manual selection wins over a country response that arrives later', async (
   resolve({ ok: true, json: async () => ({ country: 'BY' }) });
   await v.ready;
   assert.equal(v.values.get('itmakers-language'), 'en');
-  assert.equal(v.redirects.length, 0);
+  assert.deepEqual(v.redirects, []);
 });
 
 test('blocked storage still works and explicit localized pages do not redirect again', async () => {
@@ -173,5 +173,21 @@ test('a slow country request is aborted and uses the browser language', async ()
   v.timers[0]();
   await v.ready;
   assert.equal(v.values.get('itmakers-language'), 'ru');
-  assert.equal(v.redirects.length, 0);
+  assert.deepEqual(v.redirects, ['/ru/']);
+});
+
+// Постоянные адреса не зависят от страны, языка браузера и сохранённой настройки.
+test('all explicit locale URLs remain stable for visitors and crawlers', async () => {
+  for (const locale of ['ru', 'be', 'en']) {
+    const v = visitor({
+      pathname: '/' + locale + '/services/mobile-apps/',
+      languages: ['en-US'],
+      country: 'BY',
+      saved: { 'itmakers-language': 'be' },
+    });
+    await v.ready;
+    assert.deepEqual(v.redirects, []);
+    assert.equal(v.requests.length, 0);
+    assert.equal(v.values.get('itmakers-language'), 'be');
+  }
 });
