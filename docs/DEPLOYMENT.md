@@ -74,19 +74,44 @@ python3 deploy/hoster-by/package.py --output /tmp/itmakers-release.tar.gz
 
 ### 2. Передать архив — рабочий компьютер
 
-Используйте настроенный SSH-доступ и проверенную запись сервера в `known_hosts`. В текущем workspace она находится в `/Users/kir.volkov/Documents/Prayer/.state/cloud-ssh/known_hosts`; на другом компьютере укажите свой проверенный файл. При первом подключении отпечаток получают у администратора сервера; проверку имени хоста не отключают.
+Рабочий маршрут: **Mac → Raspberry Pi `kirylvolkau@192.168.0.106` → облако `root@178.172.173.9`**. Прямое подключение из текущей VPN-сети может зависать до получения SSH-приветствия. Для публикации используйте `ProxyCommand` через Pi; VPN может оставаться включённым.
+
+На Mac уже существует управляющий сокет `/Users/kir.volkov/.ssh/raspberry-control`. Сначала проверьте его:
+
+```sh
+ITMAKERS_PI=kirylvolkau@192.168.0.106
+ITMAKERS_PI_SOCKET="$HOME/.ssh/raspberry-control"
+ssh -S "$ITMAKERS_PI_SOCKET" -O check "$ITMAKERS_PI"
+```
+
+Если сокет отсутствует, владелец входит на Pi интерактивно и создаёт сеанс:
+
+```sh
+ssh -o ControlMaster=auto -o ControlPersist=600 \
+  -o ControlPath="$ITMAKERS_PI_SOCKET" \
+  -o StrictHostKeyChecking=yes "$ITMAKERS_PI"
+```
+
+После входа оставьте этот терминал открытым. При первом подключении с нового компьютера отпечатки Pi и облачного сервера получают у администратора и добавляют в проверенный `known_hosts`; проверку имени хоста не отключают.
+
+В текущем workspace ключ хоста облака закреплён в `/Users/kir.volkov/Documents/Prayer/.state/cloud-ssh/known_hosts`. На другом компьютере укажите свой проверенный файл. Сокет Pi использует уже аутентифицированное соединение; ключ для облака остаётся на Mac.
 
 ```sh
 ITMAKERS_HOST=root@178.172.173.9
 ITMAKERS_KNOWN_HOSTS=/Users/kir.volkov/Documents/Prayer/.state/cloud-ssh/known_hosts
+ITMAKERS_PROXY="ssh -S '$ITMAKERS_PI_SOCKET' -o BatchMode=yes -o StrictHostKeyChecking=yes -W %h:%p '$ITMAKERS_PI'"
 
-scp -o BatchMode=yes -o StrictHostKeyChecking=yes \
+scp -o ProxyCommand="$ITMAKERS_PROXY" \
+  -o BatchMode=yes -o StrictHostKeyChecking=yes \
   -o UserKnownHostsFile="$ITMAKERS_KNOWN_HOSTS" \
   /tmp/itmakers-release.tar.gz "$ITMAKERS_HOST:/tmp/itmakers-release.tar.gz"
 
-ssh -o BatchMode=yes -o StrictHostKeyChecking=yes \
+ssh -o ProxyCommand="$ITMAKERS_PROXY" \
+  -o BatchMode=yes -o StrictHostKeyChecking=yes \
   -o UserKnownHostsFile="$ITMAKERS_KNOWN_HOSTS" "$ITMAKERS_HOST"
 ```
+
+Если доступ к Pi работает только в открытом владельцем сеансе, обычный `ssh` без `-S` может завершаться `Permission denied`. Сначала проверьте управляющий сокет, затем `ProxyCommand`. Уже открытый владельцем master-сеанс не закрывайте при завершении публикации.
 
 Следующие команды выполняются **в открытой SSH-сессии на сервере**.
 
