@@ -44,7 +44,7 @@ Production — [https://itmakers.by](https://itmakers.by). Сервер `178.172
 
 ### 1. Собрать и зафиксировать версию — рабочий компьютер
 
-Все команды выполняются из корня `bypass-studio`.
+Все команды выполняются из корня клонированного репозитория `itmakers` (в исходном workspace каталог называется `bypass-studio`).
 
 ```sh
 npm run check

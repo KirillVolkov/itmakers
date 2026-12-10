@@ -6,7 +6,14 @@
 
 ## Быстрый запуск
 
-Нужен **Node.js 22+** с npm. Все команды этого README выполняются из корня репозитория `bypass-studio`.
+Нужен **Node.js 22+** с npm. Сначала клонируйте репозиторий:
+
+```sh
+git clone https://github.com/KirillVolkov/itmakers.git
+cd itmakers
+```
+
+Все дальнейшие команды этого README выполняются из корня проекта.
 
 ```sh
 npm run build
