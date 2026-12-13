@@ -5,7 +5,6 @@
  * HTML получают посетители и роботы. / — прежняя точка автоматического выбора языка,
  * /ru/, /be/, /en/ — постоянные адреса с самоссылочным canonical.
  */
-import { preferencesMarkup } from './preferences-markup.mjs';
 
 export const origin = 'https://itmakers.by';
 export const locales = ['ru', 'be', 'en'];
@@ -23,10 +22,6 @@ export const escapeHtml = (value) =>
   );
 export const localePath = (locale, path = '') => '/' + locale + '/' + path;
 export const pageUrl = (locale, path = '') => origin + localePath(locale, path);
-const mark =
-  '<svg class="brand-symbol" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 3h16v6H9v10H3V3Zm26 26H13v-6h10V13h6v16ZM13 13h6v6h-6v-6Z"/></svg>';
-const brand = '<span>it<span>makers</span></span><i aria-hidden="true">' + mark + '</i>';
-
 /** Не добавляем адрес офиса, рейтинги, клиентов или цены, которых нет в исходных данных. */
 function organization() {
   return {
@@ -161,40 +156,6 @@ export function serviceLinks(locale, catalog, except = '') {
       .join('') +
     '</nav>'
   );
-}
-
-/** Самостоятельная страница услуги: без app.js, iframe и скрытого контента. */
-export function servicePage(locale, service, catalog, projects) {
-  const words = catalog.ui;
-  const path = 'services/' + service.slug + '/';
-  const home = localePath(locale);
-  const cards = (items) =>
-    items
-      .map(
-        ([title, text]) =>
-          `<article class="service-detail-card"><h3>${escapeHtml(title)}</h3><p>${escapeHtml(text)}</p></article>`,
-      )
-      .join('');
-  const examples = service.examples.map((id) => projects.find((project) => project.id === id));
-  if (examples.some((project) => !project))
-    throw Error('Unknown example in service ' + service.slug);
-  return `<!doctype html><html lang="${locale}" data-theme="dark"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111713">
-<script src="/theme-init.js"></script><link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/appearance.css"><link rel="stylesheet" href="/seo.css"><script defer src="/preferences.js"></script>
-</head><body class="studio-page service-page"><a class="skip-link" href="#service-content">${escapeHtml(words.deliverables)}</a>
-<header class="header wrap service-header"><a class="wordmark" href="${home}" aria-label="itmakers — ${escapeHtml(words.home)}">${brand}</a><div class="header-actions">${preferencesMarkup(path, locale)}</div></header>
-<main id="service-content"><section class="wrap service-hero"><nav class="service-breadcrumbs" aria-label="${escapeHtml(words.home)}"><a href="${home}">${escapeHtml(words.home)}</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHtml(service.name)}</span></nav>
-<span class="eyebrow">itmakers · ${escapeHtml(words.region)}</span><h1>${escapeHtml(service.heading)}</h1><p class="service-lead">${escapeHtml(service.intro)}</p>
-<div class="service-actions"><a class="button" href="https://t.me/galoperidools" target="_blank" rel="noopener noreferrer">${escapeHtml(words.discuss)}</a><a class="text-link" href="mailto:kirill.volkov.by@gmail.com">${escapeHtml(words.email)}</a></div>
-<div class="service-fit"><h2>${escapeHtml(words.forWhom)}</h2><p>${escapeHtml(service.fit)}</p></div></section>
-<section class="wrap service-section" aria-labelledby="service-scope"><h2 id="service-scope">${escapeHtml(words.deliverables)}</h2><div class="service-detail-grid">${cards(service.deliverables)}</div></section>
-<section class="wrap service-section" aria-labelledby="service-process"><h2 id="service-process">${escapeHtml(words.process)}</h2><div class="service-process-grid">${cards(service.process)}</div></section>
-${examples.length ? `<section class="wrap service-section" aria-labelledby="service-examples"><h2 id="service-examples">${escapeHtml(words.examples)}</h2><div class="service-example-links">${examples.map((project) => `<a href="${localePath(locale, 'projects/' + project.id + '/')}"><strong>${escapeHtml(project.name)}</strong><span>${escapeHtml(project.description)}</span></a>`).join('')}</div></section>` : ''}
-<section class="wrap service-section" aria-labelledby="service-questions"><h2 id="service-questions">${escapeHtml(words.faq)}</h2><div class="service-faq">${service.faq.map(([question, answer]) => `<details><summary>${escapeHtml(question)}</summary><p>${escapeHtml(answer)}</p></details>`).join('')}</div></section>
-<section class="wrap service-section"><h2>${escapeHtml(words.related)}</h2>${serviceLinks(locale, catalog, service.slug)}</section>
-<section class="wrap service-contact"><h2>${escapeHtml(words.contact)}</h2><p>${escapeHtml(words.contactText)}</p><a class="button" href="https://t.me/galoperidools" target="_blank" rel="noopener noreferrer">Telegram @galoperidools</a><div class="service-contacts"><a href="mailto:kirill.volkov.by@gmail.com">kirill.volkov.by@gmail.com</a><a href="tel:+375298189887">+375 29 818-98-87</a></div></section></main>
-<footer class="footer wrap service-footer"><a class="wordmark" href="${home}">it<span>makers</span></a><p>${escapeHtml(words.footer)}</p><a href="${home}#projects">${escapeHtml(words.examples)}</a></footer></body></html>`;
 }
 
 /** Только канонические главные и услуги; интерактивные бизнес-примеры остаются noindex. */

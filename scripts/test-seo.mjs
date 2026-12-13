@@ -131,9 +131,56 @@ test('content, navigation and portfolio are present before JavaScript executes',
     assert.ok(home.includes('/' + locale + '/services/web-development/'));
     for (const url of urls.filter((item) => item.includes('/' + locale + '/services/'))) {
       const html = await read(toFile(url));
-      assert.equal([...html.matchAll(/<details>/g)].length, 3);
+      assert.equal([...html.matchAll(/<details>/g)].length, 5);
       assert.ok(html.includes('https://t.me/galoperidools'));
       assert.ok(!tags(html, 'script').some((tag) => tag.src?.endsWith('/app.js')));
+    }
+  }
+});
+
+test('home service links open the matching format in every locale', async () => {
+  for (const locale of ['ru', 'be', 'en']) {
+    const home = await read(locale + '/index.html');
+    const links = tags(home, 'a').filter((tag) => tag.class === 'service-home-link');
+    assert.equal(links.length, 15);
+    for (const link of links) {
+      const target = new URL(link.href, origin + '/' + locale + '/');
+      assert.ok(target.pathname.startsWith('/' + locale + '/services/'));
+      assert.ok(target.hash.length > 1);
+      const html = await read(toFile(target));
+      assert.ok(
+        tags(html, 'article').some((tag) => tag.id === target.hash.slice(1)),
+        link.href,
+      );
+    }
+  }
+});
+
+test('service visitors can inspect relevant work and send a contextual email without JavaScript', async () => {
+  for (const url of urls.filter((item) => item.includes('/services/'))) {
+    const html = await read(toFile(url));
+    const links = tags(html, 'a');
+    const exampleLinks = links.filter((tag) => tag['data-project']);
+    if (/\/(web-development|mobile-apps)\/$/.test(url)) {
+      assert.equal(new Set(exampleLinks.map((tag) => tag['data-project'])).size, 4);
+      for (const link of exampleLinks) {
+        assert.ok(link.href.startsWith(new URL(url).pathname.slice(0, 4) + 'projects/'));
+      }
+    } else {
+      assert.equal(
+        tags(html, 'article').filter((tag) => tag.class === 'service-scenario').length,
+        3,
+      );
+    }
+    const mail = links.find(
+      (tag) => tag.href?.startsWith('mailto:') && tag.href.includes('subject='),
+    );
+    assert.ok(mail);
+    const params = new URL(mail.href.replaceAll('&amp;', '&')).searchParams;
+    assert.ok(params.get('subject'));
+    assert.ok(params.get('body').includes(url));
+    for (const link of links.filter((tag) => tag.href?.startsWith('#'))) {
+      assert.ok(html.includes('id="' + link.href.slice(1) + '"'), url + ' -> ' + link.href);
     }
   }
 });

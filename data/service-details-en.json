@@ -1,0 +1,478 @@
+{
+  "ui": {
+    "formats": "Choose a suitable format",
+    "results": "What you receive after launch",
+    "estimate": "What affects the price and schedule",
+    "brief": "What to tell us first",
+    "examplesIntro": "Open a project to explore its pages and main user journeys.",
+    "scenarios": "How this can work for your business",
+    "nav": "On this page",
+    "navFormats": "Formats",
+    "navExamples": "Examples",
+    "navScope": "Scope",
+    "navProcess": "Our process",
+    "navFaq": "Questions",
+    "preview": "Explore the project",
+    "previewTitle": "Project preview",
+    "close": "Close project",
+    "openSeparately": "Open separately",
+    "discussExample": "Discuss a similar project",
+    "resultLabel": "What we deliver",
+    "contactHint": "Send your answers by Telegram or email. A short message in your own words is enough — we will clarify the details together.",
+    "mailGreeting": "Hello! I would like to discuss:",
+    "mailPage": "Service page:",
+    "showcase": "A working scenario",
+    "context": "Company context",
+    "question": "Customer question",
+    "answer": "Prepared answer",
+    "search": "A page in search",
+    "request": "Request",
+    "work": "In progress",
+    "review": "Review",
+    "priceNote": "We agree the scope, stages, price and schedule before starting. Paid services, hosting and accounts are discussed separately."
+  },
+  "services": {
+    "web-development": {
+      "cta": "Discuss your website",
+      "benefits": [
+        "From structure to hosting",
+        "Comfortable on mobile",
+        "Forms and integrations"
+      ],
+      "formats": [
+        {
+          "id": "business-card",
+          "title": "A small business website",
+          "text": "For an independent professional, studio or small company that needs to explain its work clearly and give customers a way to get in touch.",
+          "features": [
+            "Services, examples and contacts",
+            "One or a few concise pages"
+          ]
+        },
+        {
+          "id": "landing-page",
+          "title": "A landing page for a service or campaign",
+          "text": "A page built around a specific offer. Visitors arrive from an ad, learn the terms, explore examples and make an enquiry.",
+          "features": [
+            "One purpose and a clear next step",
+            "Answers before getting in touch"
+          ]
+        },
+        {
+          "id": "business-website",
+          "title": "Company website and catalogue",
+          "text": "For a company with several services or a complex product. We organise the offering, explain specifications and help visitors find what they need.",
+          "features": [
+            "Sections, search and product pages",
+            "Enquiries and configuration requests"
+          ]
+        },
+        {
+          "id": "ecommerce",
+          "title": "An online store",
+          "text": "For selling products, from a clear catalogue to a cart and checkout. We agree the integrations around how your business operates.",
+          "features": [
+            "Products, filters and a cart",
+            "Payments, delivery and inventory as agreed"
+          ]
+        }
+      ],
+      "results": [
+        "Agreed pages and content",
+        "Layouts for phones, tablets and computers",
+        "Forms and agreed third-party connections",
+        "A domain, HTTPS and a deployed website",
+        "Source code, access and instructions",
+        "A clear plan for support and development"
+      ],
+      "factors": [
+        "The number of pages and design variations",
+        "Catalogues, accounts and form complexity",
+        "Available copy, photographs and brand assets",
+        "Payment, CRM and booking integrations"
+      ],
+      "brief": [
+        "What do you offer and who are your customers?",
+        "What should a visitor do on the website?",
+        "Which materials and services do you already have?",
+        "When would you like to launch and what budget are you considering?"
+      ],
+      "faq": [
+        [
+          "Will the site be comfortable on mobile?",
+          "Yes. We plan mobile screens alongside the main version, checking navigation, text sizes, buttons, forms and photographs. Responsive layouts are part of the agreed development scope."
+        ],
+        [
+          "Can you add online booking?",
+          "Yes. We can show a ByDay booking workflow or review your existing service. Before development, we agree the services, staff, schedule and where enquiries should go."
+        ]
+      ],
+      "showcase": {
+        "kind": "project",
+        "project": "lumi"
+      },
+      "caseNotes": {
+        "lumi": "Customers explore services and prices, choose a treatment and move into the ByDay booking flow.",
+        "les": "House photographs, stay details, date selection and a price calculation in one journey.",
+        "titan": "Machine filters and technical specifications help a buyer make a specific equipment enquiry.",
+        "detal": "Part-number search, product pages and an order list for an automotive parts store."
+      },
+      "scenarios": []
+    },
+    "mobile-apps": {
+      "cta": "Discuss your app",
+      "benefits": [
+        "iOS and Android",
+        "From screens to release",
+        "Connected to your business"
+      ],
+      "formats": [
+        {
+          "id": "pwa",
+          "title": "PWA",
+          "text": "A website that can be added to a phone’s home screen and opened from an icon. Useful for catalogues, customer accounts or regular bookings.",
+          "features": [
+            "One web version across devices",
+            "Features checked on the required platforms"
+          ]
+        },
+        {
+          "id": "native-app",
+          "title": "Native app",
+          "text": "A solution built for iOS or Android. Suitable when system capabilities, company devices and platform-specific interaction matter.",
+          "features": [
+            "Features of a particular platform",
+            "Equipment and system API connections"
+          ]
+        },
+        {
+          "id": "cross-platform",
+          "title": "Cross-platform app",
+          "text": "An app for two platforms with shared code. We help assess where this approach makes development and maintenance more practical.",
+          "features": [
+            "Shared iOS and Android workflows",
+            "Platform differences taken into account"
+          ]
+        }
+      ],
+      "results": [
+        "User journeys and screen designs",
+        "Working apps in the agreed format",
+        "Connections to agreed APIs and services",
+        "Core journeys tested on devices",
+        "Source code and release materials",
+        "A plan for updates and ongoing support"
+      ],
+      "factors": [
+        "The number of screens and user journeys",
+        "Native, shared or web-based code",
+        "The availability of a backend and APIs",
+        "Payments, notifications, devices and store requirements"
+      ],
+      "brief": [
+        "Who will use the app and how often?",
+        "What should be easier than on a regular website?",
+        "Do you already have a backend, APIs and accounts?",
+        "Which platforms and devices need support?"
+      ],
+      "faq": [
+        [
+          "Can you build an app for our own devices?",
+          "Yes. Smart home and other proprietary devices require the manufacturer’s protocols or SDK, a description of available commands and test equipment. We first review connectivity and limitations."
+        ],
+        [
+          "Do you support the app after release?",
+          "Yes, as a separately agreed stage. We can fix bugs, add features, update dependencies and adapt the product to platform changes. The format and response terms are discussed in advance."
+        ]
+      ],
+      "showcase": {
+        "kind": "project",
+        "project": "maki"
+      },
+      "caseNotes": {
+        "maki": "A restaurant menu, ingredients, cart and repeat ordering for food delivery.",
+        "market": "Search, favourites, product pages and a cart for e-commerce or a marketplace.",
+        "finance": "Account overview, cards, transaction history and spending limits in a banking interface.",
+        "nestra": "Lighting, climate and scene controls for one manufacturer’s smart home devices."
+      },
+      "scenarios": []
+    },
+    "ai": {
+      "cta": "Discuss your AI task",
+      "benefits": [
+        "Start with the workflow",
+        "Evaluate value in a pilot",
+        "Keep a person in control"
+      ],
+      "formats": [
+        {
+          "id": "training",
+          "title": "Team training",
+          "text": "Practical work with tools using employees’ everyday tasks. We cover requests, context, checking answers and handling data.",
+          "features": [
+            "Sessions for your team’s roles and tasks",
+            "Examples, instructions and error reviews"
+          ]
+        },
+        {
+          "id": "consulting",
+          "title": "Consulting",
+          "text": "We help choose a task where AI is useful, looking at the workflow, available data, constraints and how to evaluate the outcome.",
+          "features": [
+            "Priority implementation scenarios",
+            "A pilot plan and evaluation criteria"
+          ]
+        },
+        {
+          "id": "integration",
+          "title": "Product integration",
+          "text": "We connect a model to a website, CRM, bot or internal tool. We plan access to knowledge and handover of complex cases to staff.",
+          "features": [
+            "Connections to data and business systems",
+            "Answer checks and access controls"
+          ]
+        }
+      ],
+      "results": [
+        "A defined scenario and success criteria",
+        "A suitable tool or model",
+        "A pilot or integration in the agreed scope",
+        "Rules for data access and answer checks",
+        "Instructions for employees",
+        "An understanding of usage and support costs"
+      ],
+      "factors": [
+        "Data readiness and quality",
+        "The number of systems to connect",
+        "Hosting and access requirements",
+        "Required accuracy and evaluation effort"
+      ],
+      "brief": [
+        "Which recurring task would you like to simplify?",
+        "Which documents or data does the workflow depend on?",
+        "Who checks the result and makes the decision?",
+        "How will we know the process has improved?"
+      ],
+      "faq": [
+        [
+          "What happens when AI makes a mistake?",
+          "We plan checks, constraints and handover to a person. The pilot gathers error examples so we can refine the rules. Human involvement in important actions is agreed separately."
+        ],
+        [
+          "Can we start with training only?",
+          "Yes. Training and consulting are available separately from development. Your team can first explore the tools on its own tasks, then decide whether an integration is needed."
+        ]
+      ],
+      "showcase": {
+        "kind": "assistant",
+        "title": "A support assistant",
+        "question": "Where can I check my order status?",
+        "sources": [
+          "Customer guide",
+          "Support guidelines"
+        ],
+        "answer": "You can find the order status in your account. If it has not updated, I can pass the question to a member of the team.",
+        "footer": "Company knowledge with a clear handover to a person."
+      },
+      "caseNotes": {},
+      "scenarios": [
+        {
+          "title": "Customer replies",
+          "text": "An assistant uses agreed product materials, prepares an answer and passes unusual requests to an employee."
+        },
+        {
+          "title": "Document search",
+          "text": "An employee asks a question in everyday language and receives a relevant excerpt with a link to the original material."
+        },
+        {
+          "title": "Enquiry processing",
+          "text": "Incoming messages are grouped by topic, with a summary and a prepared draft for the employee."
+        }
+      ]
+    },
+    "seo-smm": {
+      "cta": "Discuss your promotion",
+      "benefits": [
+        "Technical work and content",
+        "Website and social channels",
+        "Evaluation through data"
+      ],
+      "formats": [
+        {
+          "id": "seo",
+          "title": "Website SEO",
+          "text": "We help search engines read the pages and connect them to actual customer queries, working on technical foundations, structure and content.",
+          "features": [
+            "Indexing, metadata and language versions",
+            "Service pages and useful material"
+          ]
+        },
+        {
+          "id": "smm",
+          "title": "Social media and content",
+          "text": "We help a business communicate regularly on social platforms, from profile setup and planning to copy and visuals.",
+          "features": [
+            "Topics and a publication schedule",
+            "Content in your company’s voice"
+          ]
+        },
+        {
+          "id": "advertising",
+          "title": "Advertising and landing pages",
+          "text": "We connect an ad to a specific service, prepare the destination page and agree how enquiries will be evaluated.",
+          "features": [
+            "Specific offers and audiences",
+            "Analytics events and outcome reviews"
+          ]
+        }
+      ],
+      "results": [
+        "A review and prioritised work plan",
+        "Technical fixes in the agreed scope",
+        "A page structure and content briefs",
+        "Material for the selected channels",
+        "Agreed goals and analytics events",
+        "A clear report and next steps"
+      ],
+      "factors": [
+        "The state of the website and existing content",
+        "The number of services and target regions",
+        "New copy and visual content required",
+        "Advertising channels, analytics and media budget"
+      ],
+      "brief": [
+        "Which services or products do you want to promote?",
+        "Where are your customers based?",
+        "Do you have a website, social profiles and analytics?",
+        "What counts as a useful enquiry for your business?"
+      ],
+      "faq": [
+        [
+          "How is SEO different from advertising?",
+          "SEO builds organic search visibility through the quality and content of a website. Advertising places paid messages in selected channels with a separate budget. The approaches can be combined around business needs."
+        ],
+        [
+          "Can you work on an existing website?",
+          "Yes. We start by checking page accessibility, structure, copy and available data. After the review, we propose priorities and explain where the site needs changes."
+        ]
+      ],
+      "showcase": {
+        "kind": "search",
+        "title": "From a query to an enquiry",
+        "query": "website development for business",
+        "checks": [
+          "A page for a specific service",
+          "A clear offering",
+          "A way to get in touch"
+        ]
+      },
+      "caseNotes": {},
+      "scenarios": [
+        {
+          "title": "Finding a service",
+          "text": "A customer reaches a page about their specific need: the format, examples, scope and a next step."
+        },
+        {
+          "title": "Arriving from an ad",
+          "text": "An ad leads to the relevant offer, so visitors can focus on the service they came for."
+        },
+        {
+          "title": "Regular content",
+          "text": "A publication plan combines answers to questions, service explanations and material about the company’s work."
+        }
+      ]
+    },
+    "support": {
+      "cta": "Discuss product support",
+      "benefits": [
+        "Understand your project",
+        "Work to a clear plan",
+        "Document key decisions"
+      ],
+      "formats": [
+        {
+          "id": "audit",
+          "title": "Project review",
+          "text": "We get to know the code and deployment, recover the context and identify the tasks that matter most.",
+          "features": [
+            "Product state and dependencies",
+            "A plan for the first changes"
+          ]
+        },
+        {
+          "id": "improvements",
+          "title": "Fixes and development",
+          "text": "We can join for one task or a backlog of changes, checking affected journeys and showing results in stages.",
+          "features": [
+            "Bugs, features and integrations",
+            "Checks before publication"
+          ]
+        },
+        {
+          "id": "maintenance",
+          "title": "Ongoing support",
+          "text": "We agree the working process, releases, availability and incident procedures, helping with infrastructure and documentation.",
+          "features": [
+            "Updates, backups and monitoring",
+            "Agreed response and support terms"
+          ]
+        }
+      ],
+      "results": [
+        "A map of the project and its components",
+        "A prioritised task list",
+        "Implemented and checked changes",
+        "Release and recovery procedures",
+        "Current instructions and decision history",
+        "Agreed terms for ongoing support"
+      ],
+      "factors": [
+        "Code quality and documentation coverage",
+        "The number of components and external dependencies",
+        "Service criticality and response expectations",
+        "Task size and release frequency"
+      ],
+      "brief": [
+        "What works already and what is getting in the way?",
+        "Where is the project hosted and who owns the access?",
+        "Do you have source code, instructions and backups?",
+        "Do you need a single change or ongoing support?"
+      ],
+      "faq": [
+        [
+          "What if there is very little documentation?",
+          "We start with source code, available configuration and a conversation with your team. Recovering context is included in the estimate, and we document key decisions and operating procedures as we go."
+        ],
+        [
+          "How do you publish changes?",
+          "We agree the release scope and conditions first. Before making changes, we save the required backups, check affected features and prepare a way back to the previous state. We check the service again after publication."
+        ]
+      ],
+      "showcase": {
+        "kind": "support",
+        "title": "A clear change plan",
+        "tasks": [
+          "Review the enquiry form",
+          "Update the catalogue",
+          "Check the release"
+        ],
+        "footer": "Each task has a defined result and a review stage."
+      },
+      "caseNotes": {},
+      "scenarios": [
+        {
+          "title": "Enquiries are not coming through",
+          "text": "We trace the customer journey and the cause, agree a fix, then check the form and its result after release."
+        },
+        {
+          "title": "A new feature is needed",
+          "text": "We clarify the workflow, assess its impact and add the feature while checking related journeys."
+        },
+        {
+          "title": "Another team is handing over",
+          "text": "We collect access and source code, review deployment and document the product’s structure and next tasks."
+        }
+      ]
+    }
+  }
+}

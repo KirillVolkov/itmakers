@@ -80,8 +80,9 @@
       ],
       "examples": [
         "lumi",
-        "garage",
-        "les"
+        "les",
+        "titan",
+        "detal"
       ]
     },
     {
@@ -141,6 +142,7 @@
       "examples": [
         "maki",
         "market",
+        "finance",
         "nestra"
       ]
     },

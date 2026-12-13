@@ -10,15 +10,8 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { preferencesMarkup } from './preferences-markup.mjs';
-import {
-  locales,
-  seoMetadata,
-  serviceLinks,
-  servicePage,
-  sitemap,
-  notFoundPage,
-  escapeHtml,
-} from './seo.mjs';
+import { locales, seoMetadata, serviceLinks, sitemap, notFoundPage, escapeHtml } from './seo.mjs';
+import { servicePage } from './service-pages.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = path.join(root, 'src');
 const output = path.join(root, 'dist');
@@ -26,6 +19,11 @@ const seo = {};
 for (const locale of locales)
   seo[locale] = JSON.parse(
     await fs.readFile(path.join(root, 'data/seo-' + locale + '.json'), 'utf8'),
+  );
+const serviceDetails = {};
+for (const locale of locales)
+  serviceDetails[locale] = JSON.parse(
+    await fs.readFile(path.join(root, 'data/service-details-' + locale + '.json'), 'utf8'),
   );
 const verification = JSON.parse(
   await fs.readFile(path.join(root, 'data/search-verification.json'), 'utf8'),
@@ -50,6 +48,37 @@ for (const locale of locales) {
       throw Error('Incomplete service: ' + service.slug);
   }
 }
+for (const locale of locales) {
+  const details = serviceDetails[locale];
+  for (const slug of serviceSlugs) {
+    const item = details.services[slug],
+      reference = serviceDetails.ru.services[slug];
+    if (
+      !item ||
+      item.formats.length < 3 ||
+      item.results.length < 5 ||
+      item.factors.length < 3 ||
+      item.brief.length < 3 ||
+      item.faq.length < 2
+    )
+      throw Error('Incomplete service details: ' + locale + '/' + slug);
+    if (
+      JSON.stringify(item.formats.map((format) => format.id)) !==
+      JSON.stringify(reference.formats.map((format) => format.id))
+    )
+      throw Error('Service anchor mismatch: ' + locale + '/' + slug);
+    for (const format of item.formats)
+      if (
+        !/^[a-z-]+$/.test(format.id) ||
+        !format.title ||
+        !format.text ||
+        format.features.length < 2
+      )
+        throw Error('Invalid service format: ' + slug);
+  }
+  for (const key of Object.keys(serviceDetails.ru.ui))
+    if (!details.ui[key]) throw Error('Missing service label: ' + locale + '/' + key);
+}
 // Эти файлы получают отдельную копию для ru/be/en. Общие файлы ниже переводов не содержат.
 const translatedFiles = [
   'style.css',
@@ -70,6 +99,7 @@ const sharedFiles = [
   'case-design.js',
   'case-design.css',
   'seo.css',
+  'service-page.js',
 ];
 const localizedAssets = [...translatedFiles, 'cases.js'];
 const catalog = JSON.parse(await fs.readFile(path.join(root, 'i18n/source.json'), 'utf8'));
@@ -206,7 +236,14 @@ for (const locale of locales) {
     const pagePath = 'services/' + service.slug + '/';
     const target = path.join(directory, pagePath);
     await fs.mkdir(target, { recursive: true });
-    const html = servicePage(locale, service, seo[locale], localizedProjects);
+    const html = servicePage(
+      locale,
+      service,
+      seo[locale],
+      localizedProjects,
+      serviceDetails[locale],
+      previewContext.window.ITMAKERS_CARDS.card,
+    );
     await fs.writeFile(
       path.join(target, 'index.html'),
       decoratePage(html, locale, pagePath, false, { localized: true, service }),
