@@ -93,3 +93,20 @@
       discussExample();
   });
 })();
+
+/** Переключает готовые сценарии схемы. Содержимое остаётся доступным в статическом HTML. */
+(() => {
+  document.querySelectorAll('[data-service-visual]').forEach((figure) => {
+    figure.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-service-scene]');
+      if (!button || !figure.contains(button)) return;
+      const index = button.dataset.serviceScene;
+      figure
+        .querySelectorAll('[data-service-scene]')
+        .forEach((el) => el.setAttribute('aria-pressed', String(el === button)));
+      figure.querySelectorAll('[data-service-panel]').forEach((panel) => {
+        panel.hidden = panel.dataset.servicePanel !== index;
+      });
+    });
+  });
+})();

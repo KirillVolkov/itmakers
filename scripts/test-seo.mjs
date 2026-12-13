@@ -171,6 +171,14 @@ test('service visitors can inspect relevant work and send a contextual email wit
         tags(html, 'article').filter((tag) => tag.class === 'service-scenario').length,
         3,
       );
+      assert.equal(
+        tags(html, 'button').filter(
+          (tag) => 'data-service-scene' in tag || tag['data-service-scene'] === '0',
+        ).length,
+        3,
+      );
+      const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
+      assert.equal(new Set(ids).size, ids.length, 'SVG and section IDs must be unique: ' + url);
     }
     const mail = links.find(
       (tag) => tag.href?.startsWith('mailto:') && tag.href.includes('subject='),
@@ -209,7 +217,34 @@ test('business examples stay noindex, while legacy routes and 404 remain usable'
       tags(project, 'meta').find((tag) => tag.name === 'robots')?.content,
       'noindex,follow',
     );
+    assert.ok(!project.includes('/app-experience.js'));
+    for (const id of ['maki', 'lapa', 'nestra', 'market', 'finance']) {
+      const app = await read(locale + '/projects/' + id + '/index.html');
+      const scripts = tags(app, 'script')
+        .map((tag) => tag.src)
+        .filter(Boolean);
+      assert.equal(
+        tags(app, 'meta').find((tag) => tag.name === 'robots')?.content,
+        'noindex,follow',
+      );
+      assert.ok(
+        scripts.indexOf('/app-experience.js') > scripts.indexOf('/' + locale + '/cases.js'),
+      );
+      assert.ok(
+        scripts.indexOf('/app-experience.js') <
+          scripts.findIndex((src) => /\/(mobile-demo|business-apps)\.js$/.test(src)),
+      );
+      for (const asset of [
+        ...scripts,
+        ...tags(app, 'link')
+          .filter((tag) => tag.rel === 'stylesheet')
+          .map((tag) => tag.href),
+      ]) {
+        await fs.access(path.join(root, asset.replace(/^\//, '')));
+      }
+    }
   }
+  assert.ok((await fs.stat(path.join(root, 'assets/cases/lapa-luna.jpg'))).size > 1000);
   const entry = await read('index.html');
   if (verification.google)
     assert.equal(

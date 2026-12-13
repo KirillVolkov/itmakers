@@ -170,6 +170,19 @@
       "path": "/Users/kir.volkov/.codex/generated_images/01a25b1c-cb46-7962-9756-0dba10b6a677/exec-15483c7a-8bf9-41d7-b09c-5ae30dbf065d.png",
       "tool": "built-in image_gen",
       "asset": "dist/assets/cases/maki-california.jpg"
+    },
+    {
+      "key": "lapa-luna",
+      "prompt": "Use case: photorealistic-natural.\nAsset type: square editorial pet photograph for a grooming app profile, suitable for a circular avatar crop.\nPrimary request: a friendly adult white Pomeranian dog named Luna, sitting on a soft muted grey-blue grooming salon couch in a bright, quiet grooming salon.\nComposition: square photograph, entire head and shoulders centered and fully visible, comfortable breathing room around both ears and head for a circular crop. Dog looks calmly toward the camera. Natural proportions.\nLighting: soft natural daylight from a side window, realistic gentle shadows, subtle salon background out of focus.\nMaterials and style: detailed natural white fur texture with individual fine hairs, candid editorial photography, lifelike eyes, believable grooming salon environment.\nConstraints: no people, no text, no logo, no watermark, no collar with writing, no cartoon, no 3D render, no postcard or glossy advertising aesthetic.",
+      "path": "/Users/kir.volkov/.codex/generated_images/01a2707b-aca8-79a3-9144-7c18c4ae8b56/exec-0760864e-e796-462b-a039-c1f6daf235cf.png",
+      "tool": "built-in image_gen",
+      "asset": "dist/assets/cases/lapa-luna.jpg",
+      "optimization": {
+        "tool": "sips",
+        "format": "JPEG",
+        "max_dimension": 800,
+        "quality": 82
+      }
     }
   ],
   "edits": [

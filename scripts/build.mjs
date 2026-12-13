@@ -25,6 +25,32 @@ for (const locale of locales)
   serviceDetails[locale] = JSON.parse(
     await fs.readFile(path.join(root, 'data/service-details-' + locale + '.json'), 'utf8'),
   );
+/** Локализованные данные продукта должны сохранять один контракт при свободном переводе строк. */
+function validateExperience(value, reference, name) {
+  if (typeof value !== typeof reference || value === null)
+    throw Error('Invalid experience data: ' + name);
+  if (typeof reference === 'string') {
+    if (!value.trim()) throw Error('Empty experience text: ' + name);
+    return;
+  }
+  if (Array.isArray(reference)) {
+    if (!Array.isArray(value) || value.length !== reference.length)
+      throw Error('Experience list mismatch: ' + name);
+    reference.forEach((item, index) => validateExperience(value[index], item, name + '/' + index));
+  } else if (typeof reference === 'object') {
+    if (JSON.stringify(Object.keys(value).sort()) !== JSON.stringify(Object.keys(reference).sort()))
+      throw Error('Experience keys mismatch: ' + name);
+    Object.keys(reference).forEach((key) =>
+      validateExperience(value[key], reference[key], name + '/' + key),
+    );
+  }
+}
+const experiences = {};
+for (const locale of locales)
+  experiences[locale] = JSON.parse(
+    await fs.readFile(path.join(root, 'data/app-experience-' + locale + '.json'), 'utf8'),
+  );
+for (const locale of locales) validateExperience(experiences[locale], experiences.ru, locale);
 const verification = JSON.parse(
   await fs.readFile(path.join(root, 'data/search-verification.json'), 'utf8'),
 );
@@ -98,8 +124,11 @@ const sharedFiles = [
   'appearance.css',
   'case-design.js',
   'case-design.css',
+  'app-experience.js',
+  'app-experience.css',
   'seo.css',
   'service-page.js',
+  'service-illustrations.css',
 ];
 const localizedAssets = [...translatedFiles, 'cases.js'];
 const catalog = JSON.parse(await fs.readFile(path.join(root, 'i18n/source.json'), 'utf8'));
@@ -204,6 +233,7 @@ for (const locale of locales) {
   const caseContent = JSON.parse(
     await fs.readFile(path.join(root, 'data/cases-' + locale + '.json'), 'utf8'),
   );
+  caseContent.experience = experiences[locale];
   await fs.writeFile(
     path.join(directory, 'cases.js'),
     'window.ITMAKERS_CASES=' + JSON.stringify(caseContent) + ';\n',
@@ -263,7 +293,11 @@ for (const locale of locales) {
       project.description +
       '"><title>' +
       project.name +
-      ' — itmakers</title><script src="/theme-init.js"></script><link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml"><link rel="stylesheet" href="/demo.css"><link rel="stylesheet" href="/appearance.css"><link rel="stylesheet" href="/case-design.css"><script defer src="/preferences.js"></script><script defer src="/projects.js"></script><script defer src="/cases.js"></script><script defer src="/case-design.js"></script><script defer src="/demo.js"></script><script defer src="/byday-config.js"></script><script defer src="/byday.js"></script>' +
+      ' — itmakers</title><script src="/theme-init.js"></script><link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml"><link rel="stylesheet" href="/demo.css"><link rel="stylesheet" href="/appearance.css"><link rel="stylesheet" href="/case-design.css">' +
+      (project.category === 'apps' ? '<link rel="stylesheet" href="/app-experience.css">' : '') +
+      '<script defer src="/preferences.js"></script><script defer src="/projects.js"></script><script defer src="/cases.js"></script><script defer src="/case-design.js"></script>' +
+      (project.category === 'apps' ? '<script defer src="/app-experience.js"></script>' : '') +
+      '<script defer src="/demo.js"></script><script defer src="/byday-config.js"></script><script defer src="/byday.js"></script>' +
       (project.category === 'apps' ? '<script defer src="/' + appScript + '"></script>' : '') +
       '</head><body data-project="' +
       project.id +

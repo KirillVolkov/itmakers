@@ -39,6 +39,9 @@
   const dog =
     '<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M26 32C10 17 4 37 17 61l16-12m41-17c16-15 22 5 9 29L67 49" fill="#9d7050"/><path d="M24 35c4-24 48-24 52 0l5 34c-6 28-56 28-62 0l5-34Z" fill="#e6b88b"/><path d="M37 67c4-13 22-13 26 0 4 18-30 18-26 0Z" fill="#fbe3c6"/><circle cx="35" cy="49" r="3" fill="#352f2d"/><circle cx="65" cy="49" r="3" fill="#352f2d"/><path d="M44 62q6-5 12 0l-6 7-6-7Z" fill="#352f2d"/><path d="M45 74q5 6 10 0" stroke="#352f2d" stroke-width="2" stroke-linecap="round"/></svg>';
   const money = (n) => new Intl.NumberFormat('be-BY').format(n) + ' BYN';
+  let fulfillment = 'delivery',
+    master = 0;
+  const slotTimes = ['10:00', '12:30', '15:00', '17:30'];
   let tab = p.id === 'maki' ? 'menu' : p.id === 'lapa' ? 'booking' : 'home';
   const status =
     '<div class="app-status"><span>9:41</span><div class="dynamic-island" aria-hidden="true"></div><span class="phone-signal" aria-label="Радок стану">▮▮▮ <svg viewBox="0 0 26 14" width="24" height="13" aria-hidden="true"><rect x="1" y="1" width="21" height="12" rx="3" fill="none" stroke="currentColor"/><rect x="3" y="3" width="17" height="8" rx="1" fill="currentColor"/><path d="M24 5v4" stroke="currentColor" stroke-width="2"/></svg></span></div>';
@@ -93,6 +96,54 @@
         .join('') +
       '</nav><div class="app-toast" id="app-toast" role="status" hidden></div></main>';
     window.ITMAKERS_APP_DECORATE(root, p.id, tab);
+    window.ITMAKERS_LIVE.decorate(
+      root,
+      p.id,
+      tab,
+      {
+        fulfillment,
+        items: sushi,
+        visibleItems: sushi.filter((s) => sushiCategory === 'all' || s.category === sushiCategory),
+        pet,
+        pets,
+        master,
+        visit,
+        unavailableSlot: slotTimes[(date + master) % slotTimes.length],
+        room,
+        rooms,
+        scenario,
+        secured,
+      },
+      {
+        fulfillment(value) {
+          fulfillment = value === 'pickup' ? 'pickup' : 'delivery';
+          render();
+        },
+        repeat() {
+          cart.phila = (cart.phila || 0) + 1;
+          cart.nigiri = (cart.nigiri || 0) + 1;
+          tab = 'cart';
+          render();
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        },
+        addFood(id) {
+          if (!sushi.some((item) => item.id === id)) return;
+          cart[id] = (cart[id] || 0) + 1;
+          render();
+          toast(window.ITMAKERS_CASES.ui.addToCart);
+        },
+        master(value) {
+          master = value === 1 ? 1 : 0;
+          render();
+        },
+        light() {
+          rooms[room].light = !rooms[room].light;
+          if (rooms[room].light && !rooms[room].brightness) rooms[room].brightness = 65;
+          scenario = 'manual';
+          render();
+        },
+      },
+    );
     if (focused)
       document.querySelector('[data-focus="' + focused + '"]')?.focus({ preventScroll: true });
   }
@@ -579,6 +630,8 @@
   }
   /** Выбирает экран по ID дадаткі и актиуной укладке, затем уызыуает shell. */
   function render() {
+    if (p.id === 'lapa' && slot === slotTimes[(date + master) % slotTimes.length])
+      slot = slotTimes.find((time) => time !== slotTimes[(date + master) % slotTimes.length]);
     let content;
     if (p.id === 'maki')
       content = tab === 'menu' ? sushiMenu() : tab === 'cart' ? sushiCart() : sushiAbout();
@@ -648,6 +701,7 @@
         pet: pets[pet].name,
         service: grooming[groom].name,
         price: grooming[groom].price,
+        master,
         date: window.ITMAKERS_DATE(dates[date], { day: 'numeric', month: 'long' }),
         time: slot,
       };
@@ -751,8 +805,9 @@
       cartCount() +
       ' шт. на ' +
       money(cartTotal()) +
-      '. Адрас: ' +
-      f.get('address') +
+      (fulfillment === 'pickup'
+        ? '. ' + window.ITMAKERS_CASES.experience.maki.pickupPlace
+        : '. Адрас: ' + f.get('address')) +
       '. Праверце склад і адрас дастаўкі.' +
       (f.get('notes') ? ' ' + window.ITMAKERS_CASES.ui.notes + ': ' + f.get('notes') : '');
     result.scrollIntoView({

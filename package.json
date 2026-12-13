@@ -7,7 +7,7 @@
     "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "test": "node --test scripts/test-preferences.mjs scripts/test-seo.mjs",
-    "check": "node --check scripts/build.mjs && node --check src/app.js && node --check src/demo.js && node --check src/mobile-demo.js && node --check src/byday.js && node --check src/business-apps.js && node --check src/preferences.js && node --check src/theme-init.js && node --check src/case-design.js && node --check scripts/seo.mjs && node --check src/project-cards.js && node --check scripts/service-pages.mjs && node --check src/service-page.js",
+    "check": "node --check scripts/build.mjs && node --check src/app.js && node --check src/demo.js && node --check src/mobile-demo.js && node --check src/byday.js && node --check src/business-apps.js && node --check src/preferences.js && node --check src/theme-init.js && node --check src/case-design.js && node --check scripts/seo.mjs && node --check src/project-cards.js && node --check scripts/service-pages.mjs && node --check src/service-page.js && node --check src/app-experience.js && node --check scripts/service-visuals.mjs",
     "format": "npx --yes --package prettier@3.10.2 -- prettier --write --ignore-unknown src scripts docs README.md package.json .prettierrc.json deploy/hoster-by/compose.yml",
     "format:check": "npx --yes --package prettier@3.10.2 -- prettier --check --ignore-unknown src scripts docs README.md package.json .prettierrc.json deploy/hoster-by/compose.yml",
     "pretest": "npm run build"

@@ -1,0 +1,855 @@
+/* Предметная оболочка мобильных продуктов. Палитры приложений остаются самостоятельными. */
+.lively-app .app-content {
+  padding-inline: 20px;
+}
+.lively-app .lively-greeting {
+  margin-block: 18px 22px;
+}
+.lively-app .lively-greeting h1 {
+  font-size: 29px;
+  line-height: 1.13;
+  letter-spacing: -1.1px;
+  max-width: 330px;
+}
+.lively-app .lively-greeting p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+.lively-app .app-greeting > span {
+  font-size: 13px;
+}
+.lively-destination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 2px 0 15px;
+  color: var(--app-muted);
+}
+.lively-destination svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.lively-fulfillment {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: color-mix(in srgb, var(--app-ink) 6%, transparent);
+  border-radius: 13px;
+  margin-bottom: 20px;
+}
+.lively-fulfillment button {
+  flex: 1;
+  min-height: 42px;
+  background: transparent;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--app-muted);
+}
+.lively-fulfillment button.selected {
+  background: var(--app-ink);
+  color: var(--app-bg);
+  box-shadow: 0 3px 8px #0001;
+}
+.lively-repeat {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 15px;
+  align-items: center;
+  margin: 20px 0 26px;
+  padding: 14px;
+  border: 1px solid #e6d6c9;
+  border-radius: 15px;
+  background: #fffaf6;
+}
+.lively-repeat > img {
+  width: 74px;
+  height: 88px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.lively-repeat small,
+.lively-repeat strong {
+  display: block;
+}
+.lively-repeat small {
+  font-size: 12px;
+  color: var(--app-muted);
+  margin-bottom: 5px;
+}
+.lively-repeat strong {
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+.lively-repeat button {
+  padding: 8px 0 2px;
+  background: none;
+  color: #a34126;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 36px;
+  text-align: left;
+}
+.lively-food-photo {
+  width: 100%;
+  padding: 0;
+  background: #f2e7dc;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+}
+.lively-food-photo img {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s;
+}
+.lively-food-photo:hover img {
+  transform: scale(1.05);
+}
+.lively-app .sushi-card > h2 {
+  font-size: 16px;
+  line-height: 1.35;
+  min-height: 44px;
+}
+.lively-food-tag {
+  display: block;
+  margin: 6px 12px;
+  font-size: 12px;
+  color: var(--app-muted);
+}
+.lively-app .sushi-card > p {
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 62px;
+}
+.lively-app .sushi-card strong {
+  font-size: 16px;
+}
+.lively-app .add-item {
+  width: 40px;
+  height: 40px;
+}
+.lively-receiving {
+  display: flex;
+  gap: 13px;
+  padding: 19px 16px;
+  margin-block: 22px;
+  border: 1px solid color-mix(in srgb, var(--app-ink) 15%, transparent);
+  border-radius: 14px;
+  text-align: left;
+}
+.lively-receiving > span > svg {
+  width: 22px;
+  height: 22px;
+}
+.lively-receiving strong {
+  font-size: 15px;
+  line-height: 1.4;
+  display: block;
+}
+.lively-receiving p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--app-muted);
+  margin-top: 7px;
+}
+.lively-rewards {
+  background: #733722;
+  color: #fff4ec;
+  padding: 25px;
+  border-radius: 18px;
+  margin-block: 15px 25px;
+  position: relative;
+  overflow: hidden;
+}
+.lively-rewards:after {
+  content: '';
+  position: absolute;
+  right: -20px;
+  top: -35px;
+  width: 130px;
+  height: 130px;
+  border: 22px solid #ffffff0d;
+  border-radius: 50%;
+}
+.lively-rewards > span {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  display: block;
+  margin-bottom: 25px;
+}
+.lively-rewards > strong {
+  font-size: 24px;
+  display: block;
+  letter-spacing: -0.04em;
+}
+.lively-rewards > p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 12px;
+  max-width: 240px;
+}
+.lively-app .pet-portrait {
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.lively-app .pet-portrait > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+}
+.lively-app .pet-portrait.lively-corgi > img {
+  object-position: 90% 50%;
+  transform: scale(1.65);
+  transform-origin: 75% 42%;
+}
+.lively-app .pet-profile {
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 4px 20px #334c7110;
+}
+.lively-app .pet-profile h2 {
+  font-size: 23px;
+}
+.lively-app .pet-profile p {
+  font-size: 13px;
+}
+.lively-care-note {
+  padding: 16px 3px 21px;
+  border-bottom: 1px solid #dfe4ed;
+  margin-bottom: 25px;
+}
+.lively-care-note > span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7790;
+}
+.lively-care-note > p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin-top: 7px;
+  color: #46536d;
+}
+.lively-masters {
+  margin-block: 27px;
+}
+.lively-masters h2,
+.lively-home-log h2,
+.lively-recent h2 {
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+.lively-masters > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.lively-masters button {
+  padding: 16px 13px;
+  background: #fff;
+  border: 1px solid #dce1ec;
+  border-radius: 14px;
+  text-align: left;
+  color: #26344f;
+}
+.lively-masters button.selected {
+  border: 2px solid #6c7fbb;
+  padding: 15px 12px;
+  background: #f2f4ff;
+}
+.lively-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #d9e3f0, #b8c5e1);
+  color: #44567c;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.lively-masters strong {
+  display: block;
+  margin-block: 12px 5px;
+  font-size: 16px;
+}
+.lively-masters small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #67758e;
+}
+.lively-app .time-slots button {
+  min-height: 49px;
+  line-height: 1.3;
+}
+.lively-app .time-slots button:disabled {
+  background: #e8ebf1;
+  border-style: dashed;
+  color: #a0a8b5;
+  cursor: default;
+}
+.lively-app .time-slots button small {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  margin-top: 3px;
+}
+.lively-pet-age {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #6b7790;
+}
+.lively-app .pet-list-card .lively-pet-notes {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 14px;
+  border-top: 1px solid #dfe4ed;
+  padding-top: 12px;
+  text-align: left;
+}
+.lively-visit-master {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-top: 1px solid #dfe4ed;
+  margin-top: 22px;
+  padding-top: 20px;
+}
+.lively-visit-master small,
+.lively-visit-master strong {
+  display: block;
+}
+.lively-visit-master small {
+  font-size: 12px;
+  color: #77839a;
+}
+.lively-visit-note {
+  font-size: 14px;
+  line-height: 1.8 !important;
+  margin-top: 18px !important;
+}
+.lively-room-view {
+  isolation: isolate;
+  position: relative;
+}
+.lively-room-view:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #101f1cd9, transparent 65%);
+  z-index: 0;
+  pointer-events: none;
+}
+.lively-room-view > img {
+  filter: brightness(var(--room-light, 1));
+  transition: filter 0.35s;
+}
+.lively-room-view > span {
+  z-index: 1 !important;
+  pointer-events: none;
+}
+.lively-room-pin {
+  position: absolute;
+  z-index: 2;
+  right: 28px;
+  top: 24px;
+  display: grid;
+  place-items: center;
+  width: 47px;
+  height: 47px;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  background: #172e29a1;
+  color: #c3d6c9;
+  backdrop-filter: blur(8px);
+}
+.lively-room-pin.on {
+  background: #d7e8a7;
+  color: #27372b;
+  box-shadow: 0 0 28px #dcecad70;
+}
+.lively-room-pin svg {
+  width: 24px;
+  height: 24px;
+}
+.lively-device-details {
+  font-size: 12px;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 10px 0 0;
+  min-height: 36px;
+  opacity: 0.65;
+}
+.lively-home-log {
+  margin-block: 28px;
+  padding: 23px;
+  border: 1px solid #31453b;
+  border-radius: 17px;
+  background: #1a2c25;
+}
+.lively-home-log > div {
+  display: flex;
+  gap: 14px;
+  padding-block: 12px;
+  border-top: 1px solid #32473c;
+}
+.lively-home-log time {
+  font-size: 11px;
+  color: #91ac9a;
+  padding-top: 3px;
+  white-space: nowrap;
+}
+.lively-home-log p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #cbd9ce;
+}
+.lively-app .market-feature h2 {
+  font-size: 24px;
+  line-height: 1.2;
+  max-width: 205px;
+}
+.lively-app .market-feature img {
+  height: 155px;
+  opacity: 0.95;
+}
+.lively-sort {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 20px 0;
+  font-size: 12px;
+  color: var(--app-muted);
+}
+.lively-sort select {
+  font: inherit;
+  font-size: 13px;
+  border: 1px solid #d3ddce;
+  border-radius: 7px;
+  background: transparent;
+  padding: 9px 28px 9px 10px;
+  color: var(--app-ink);
+  min-width: 0;
+  max-width: 60%;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23555' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+.lively-product-delivery {
+  display: block;
+  padding: 11px 13px;
+  border-top: 1px solid #e4e9e0;
+  font-size: 11px;
+  color: #526c47;
+  line-height: 1.5;
+}
+.lively-product-meta {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 18px;
+  color: #66795b;
+}
+.lively-product-meta span {
+  font-size: 13px;
+}
+.lively-product-meta small {
+  font-size: 11px;
+  letter-spacing: 0.035em;
+}
+.lively-recent {
+  margin-block: 30px;
+}
+.lively-recent > div {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+.lively-recent button {
+  flex: 0 0 135px;
+  border: 1px solid #dce3d6;
+  border-radius: 12px;
+  padding: 12px;
+  background: #fff;
+  text-align: left;
+  color: #2e3e28;
+}
+.lively-recent img {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.lively-recent span,
+.lively-recent strong {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.lively-recent strong {
+  margin-top: 7px;
+}
+.lively-app .finance-bank-card {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 90% 120%, #95b096 0, transparent 50%),
+    linear-gradient(125deg, #2c4a3b, #668f75);
+  box-shadow: 0 15px 30px #224c3d25;
+  border: 1px solid #92b49a55;
+}
+.lively-app .finance-bank-card:after {
+  width: 210px;
+  height: 210px;
+  right: -100px;
+  top: -95px;
+  left: auto;
+  border: 38px double #c2d1b32b;
+  transform: rotate(25deg);
+  background: none;
+  box-shadow: 0 0 0 25px #c2d1b310;
+  z-index: -1;
+}
+.lively-app .finance-bank-card.frozen {
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+.lively-goal {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 18px;
+  background: #eef3ed;
+  border: 1px solid #d6e0d4;
+  border-radius: 16px;
+  color: #314e3c;
+  text-align: left;
+  width: 100%;
+  margin: 23px 0;
+}
+.lively-ring {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+.lively-goal > span {
+  min-width: 0;
+  flex: 1;
+}
+.lively-goal small {
+  display: block;
+  font-size: 11px;
+  color: #778875;
+  margin-bottom: 5px;
+}
+.lively-goal strong {
+  display: block;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.lively-goal em {
+  display: block;
+  font-size: 11px;
+  font-style: normal;
+  color: #778875;
+  margin-top: 7px;
+}
+.lively-goal > b {
+  font-size: 13px;
+  align-self: start;
+  margin-top: 6px;
+}
+.lively-app .finance-transactions [role='button'] {
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+.lively-app .finance-transactions [role='button']:hover {
+  background: #dce7dc55;
+}
+.lively-app .finance-transactions [role='button']:focus-visible {
+  outline: 2px solid #6a937b;
+  outline-offset: 3px;
+}
+.lively-app .finance-transactions h3 {
+  font-size: 14px;
+}
+.lively-app .finance-transactions article > strong {
+  font-size: 14px;
+}
+.lively-spending-donut {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 230px;
+  height: 230px;
+  margin: 30px auto;
+}
+.lively-spending-donut > .lively-ring {
+  width: 230px;
+  height: 230px;
+}
+.lively-spending-donut > div {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 165px;
+  margin: auto;
+  text-align: center;
+}
+.lively-spending-donut span {
+  font-size: 12px;
+  color: #7e8d7e;
+  line-height: 1.6;
+  max-width: 140px;
+}
+.lively-spending-donut strong {
+  font-size: 23px;
+  line-height: 1.5;
+  letter-spacing: -0.04em;
+  margin-top: 10px;
+}
+/* Листы товара, блюда, устройства и операции не показывают неработающих кнопок. */
+.lively-sheet {
+  width: min(430px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid #d6dcd1;
+  border-radius: 22px;
+  color: var(--app-ink, #25372b);
+  background: var(--app-bg, #fafcf8);
+  box-shadow: 0 25px 100px #10201550;
+}
+.lively-sheet::backdrop {
+  background: #0b161cb5;
+  backdrop-filter: blur(5px);
+}
+.lively-sheet-bar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  background: var(--app-bg, #fafcf8);
+  padding: 16px 20px;
+  border-bottom: 1px solid #92a08233;
+  z-index: 2;
+}
+.lively-sheet-bar strong {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.lively-sheet-bar button {
+  font-size: 28px;
+  line-height: 1;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+.lively-sheet-body {
+  padding: 24px;
+}
+.lively-sheet-photo {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+  margin-bottom: 22px;
+}
+.lively-sheet-body h2 {
+  font-size: 27px;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  margin: 12px 0 18px;
+}
+.lively-sheet-body h3 {
+  font-size: 17px;
+  line-height: 1.5;
+  margin-top: 24px;
+}
+.lively-sheet-body p {
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 12px 0 24px;
+  color: var(--app-muted, #6b786c);
+}
+.lively-sheet-body .app-button {
+  width: 100%;
+  min-height: 50px;
+}
+.lively-sheet-kicker {
+  display: block;
+  color: var(--app-muted, #6b786c);
+  font-size: 13px;
+}
+.lively-detail-list {
+  margin: 24px 0 0;
+}
+.lively-detail-list > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 17px 0;
+  border-top: 1px solid #92a08233;
+}
+.lively-detail-list dt {
+  font-size: 12px;
+  color: var(--app-muted, #6b786c);
+}
+.lively-detail-list dd {
+  font-size: 15px;
+  margin: 0;
+  line-height: 1.6;
+}
+.lively-goal-ring {
+  display: block;
+  width: 170px;
+  height: 170px;
+  margin: 10px auto 28px;
+}
+.lively-transaction-state {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #dbeadb;
+  color: #377156;
+  font-size: 28px;
+  margin-bottom: 22px;
+}
+.lively-device-orbit {
+  height: 200px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  color: #ccdda8;
+  isolation: isolate;
+}
+.lively-device-orbit > span {
+  width: 90px;
+  height: 90px;
+  display: grid;
+  place-items: center;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #799a7c, #2e5e47);
+  color: #e4eed0;
+  box-shadow: 0 15px 30px #041e1833;
+  font-size: 40px;
+  font-weight: 500;
+  z-index: 1;
+}
+.lively-device-orbit i {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border: 1px solid #95bca544;
+  border-radius: 50%;
+  transform: rotateX(58deg) rotate(-35deg);
+}
+.lively-device-orbit i:nth-child(3) {
+  transform: rotateY(58deg) rotate(35deg);
+}
+.lively-device-orbit i:nth-child(4) {
+  transform: rotateY(-58deg) rotate(35deg);
+}
+@media (max-width: 350px) {
+  .lively-app .app-content {
+    padding-inline: 15px;
+  }
+  .lively-app .lively-greeting h1 {
+    font-size: 26px;
+  }
+  .lively-repeat {
+    grid-template-columns: 60px minmax(0, 1fr);
+    padding: 12px;
+    gap: 10px;
+  }
+  .lively-repeat > img {
+    width: 60px;
+    height: 83px;
+  }
+  .lively-app .sushi-card > p {
+    font-size: 12px;
+  }
+  .lively-food-photo img {
+    height: 120px;
+  }
+  .lively-goal {
+    gap: 10px;
+    padding: 13px;
+  }
+  .lively-goal > .lively-ring {
+    width: 45px;
+    height: 45px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lively-food-photo img,
+  .lively-room-view > img,
+  .lively-app .finance-transactions [role='button'] {
+    transition: none;
+  }
+}
+.lively-app [hidden] {
+  display: none !important;
+}
+
+/* Старые полосы используют отрицательные поля 24px; согласуем их с новой шириной контента. */
+.lively-app .app-chips,
+.lively-app .business-chips {
+  margin-inline: -20px;
+  padding-inline: 20px;
+  width: calc(100% + 40px);
+  max-width: calc(100% + 40px);
+}
+.lively-app .grooming-card h3 {
+  font-size: 16px;
+}
+.lively-app .grooming-card p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.lively-app .grooming-card small {
+  font-size: 13px;
+}
+.lively-app .pet-profile small {
+  font-size: 12px;
+}
+.lively-app .app-section-title > span {
+  font-size: 12px;
+}
+@media (max-width: 350px) {
+  .lively-app .app-chips,
+  .lively-app .business-chips {
+    margin-inline: -15px;
+    padding-inline: 15px;
+    width: calc(100% + 30px);
+    max-width: calc(100% + 30px);
+  }
+}

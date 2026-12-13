@@ -1,0 +1,153 @@
+{
+  "ui": {
+    "close": "Close",
+    "details": "Details",
+    "selected": "Selected",
+    "choose": "Choose",
+    "back": "Back",
+    "today": "Today",
+    "yesterday": "Yesterday"
+  },
+  "maki": {
+    "greeting": "What shall we make today?",
+    "delivery": "Delivery",
+    "pickup": "Pickup",
+    "address": "Minsk · 12 Yakuba Kolasa St",
+    "deliveryHint": "At your table in 45–60 minutes",
+    "pickupHint": "Ready to collect in 20 minutes",
+    "repeatTitle": "Your usual order",
+    "repeatText": "Philadelphia + salmon nigiri",
+    "repeat": "Order again · 42 BYN",
+    "foodTitle": "Made after you order",
+    "foodNote": "Fresh rice and chilled fish. Soy sauce, ginger and wasabi come separately, just as you prefer.",
+    "add": "Add to your order",
+    "loyalty": "Your rewards",
+    "loyaltyText": "350 points · available on your next order",
+    "getting": "How you will receive it",
+    "pickupPlace": "Collect at 12 Yakuba Kolasa St",
+    "pickupTime": "The kitchen starts after confirmation",
+    "deliveryTime": "We will check the address and notes before cooking",
+    "aboutFood": "Ingredients and portion"
+  },
+  "lapa": {
+    "greeting": "Who needs a little grooming?",
+    "petNotes": [
+      "Comfortable with the dryer. Sensitive ears.",
+      "First visit. Needs a little time to settle in."
+    ],
+    "petAges": [
+      "3 years · 12 kg",
+      "2 years · 4 kg"
+    ],
+    "careLabel": "Care profile",
+    "lastCare": "Last groom · 4 weeks ago",
+    "masterTitle": "Choose your groomer",
+    "masters": [
+      {
+        "name": "Alina",
+        "role": "Haircuts and undercoat care",
+        "initials": "AL"
+      },
+      {
+        "name": "Maria",
+        "role": "Gentle care and first visits",
+        "initials": "MR"
+      }
+    ],
+    "masterLabel": "Your groomer",
+    "unavailable": "Booked",
+    "visitNote": "Bring a favourite treat. Arrive five minutes early to give your pet time to settle in.",
+    "salon": "LAPA · 8 Kozlova St",
+    "careButton": "About your pet"
+  },
+  "nestra": {
+    "greeting": "Good to be home.",
+    "liveRoom": "Room lighting",
+    "activity": "Around your home",
+    "initialEvents": [
+      "NESTRA Air is maintaining the target temperature",
+      "NESTRA Hub connected your devices"
+    ],
+    "changedLight": "Lighting changed",
+    "changedTemp": "New temperature",
+    "changedCurtains": "Curtains adjusted",
+    "changedScene": "Scene applied",
+    "deviceTitle": "Device details",
+    "model": "Model",
+    "connection": "Connection",
+    "firmware": "Software version",
+    "connectionValue": "Via your home NESTRA Hub",
+    "firmwareValue": "1.8.2 · up to date",
+    "models": [
+      "Light S2",
+      "Shade M1",
+      "Air T3",
+      "Guard H1"
+    ],
+    "deviceHint": "Settings apply to the selected room. A scene can update them across your entire home.",
+    "roomNames": {
+      "Гостиная": "Living room",
+      "Спальня": "Bedroom",
+      "Кухня": "Kitchen"
+    },
+    "sceneNames": {
+      "home": "Home",
+      "away": "Away",
+      "night": "Night",
+      "manual": "Manual"
+    },
+    "now": "Just now"
+  },
+  "market": {
+    "greeting": "Good things for everyday life.",
+    "destination": "Pickup point · 8 Kozlova St",
+    "delivery": "Courier",
+    "pickup": "Pickup point",
+    "sort": "Sort products",
+    "sortOptions": [
+      "Recommended",
+      "Price: low to high",
+      "Price: high to low"
+    ],
+    "arrival": "Arrives tomorrow",
+    "selection": "Chosen for you",
+    "selectionText": "Sound, light and a calmer workspace",
+    "recent": "Recently viewed",
+    "stock": "In stock · ships from Minsk",
+    "getting": "How to receive it",
+    "pickupHint": "8 Kozlova St · daily 10:00–21:00",
+    "deliveryHint": "The courier will call before arriving",
+    "sku": "Product code",
+    "seller": "MARKET · things for everyday life",
+    "specsTitle": "The details that matter",
+    "pickupNote": "Show your order number at the pickup point"
+  },
+  "finance": {
+    "greeting": "Good evening, Alex",
+    "greetingNote": "Your account at a glance",
+    "goal": "A quiet weekend away",
+    "goalNote": "Savings goal",
+    "goalProgress": "Saved",
+    "goalTarget": "Target",
+    "goalHint": "Another 2,500 BYN to go. A goal keeps your progress separate from everyday spending.",
+    "goalButton": "View goal",
+    "spending": "Where your money goes",
+    "transaction": "Transaction details",
+    "merchant": "Recipient",
+    "date": "Date and time",
+    "category": "Category",
+    "account": "Payment card",
+    "receipt": "Transaction ID",
+    "completed": "Completed",
+    "card": "Main card · 4812",
+    "goalStatus": "1,500 of 4,000 BYN",
+    "locations": [
+      "Groceries and supermarkets",
+      "Coffee to go",
+      "Account top-up",
+      "Monthly subscription",
+      "Getting around town",
+      "Shopping for home"
+    ]
+  }
+}

@@ -7,7 +7,7 @@
 | Группа                      | Где находится                                                                       | Происхождение и условия                                                                                             |
 | --------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | Первые шесть фото           | `nord.jpg`, `coffee.jpg`, `beauty.jpg`, `industrial.jpg`, `forest.jpg`, `sushi.jpg` | Созданы встроенным ImageGen; промпты в `image-prompts.json`                                                         |
-| 23 дополнительных фото      | `dist/assets/cases/`                                                                | Встроенный ImageGen; промпты, исходные пути и правка OSNOVA в `image-prompts-realistic.json`                        |
+| 24 дополнительных фото      | `dist/assets/cases/`                                                                | Встроенный ImageGen; промпты, исходные пути и правка OSNOVA в `image-prompts-realistic.json`                        |
 | Шрифт Manrope               | Локальные `*.woff2`                                                                 | SIL Open Font License, текст в `dist/assets/Manrope-OFL.txt`                                                        |
 | Иконки AI-инструментов      | `dist/assets/ai/`                                                                   | [Lobe Icons](https://github.com/lobehub/lobe-icons), `@lobehub/icons-static-svg` 1.107.0, MIT в `LICENSE.txt` рядом |
 | Знак itmakers и иллюстрации | SVG в `dist/assets/`                                                                | Собственная графика проекта; старые иллюстрации товаров сохранены, MARKET использует фото                           |
@@ -34,3 +34,5 @@
 ## Логотип и карточка ссылки
 
 `itmakers-social.png` — карточка Open Graph 1200×630, `itmakers-logo.png` — логотип 512×512 для структурированных данных. Это графика из существующего геометрического знака, без сторонних фотографий. Исходная геометрия находится в `itmakers-mark.svg`, воспроизводимый генератор — `scripts/create-social-images.swift`. На macOS: `swift scripts/create-social-images.swift dist/assets`. Для сборки сайта Swift не требуется: готовые PNG отслеживаются Git. После изменения визуала проверьте результат и опубликуйте обычным релизом.
+
+`cases/lapa-luna.jpg` добавлен для профиля белого шпица в ЛАПЕ: встроенный ImageGen, квадратное фото 800×800. Точный промпт и путь оригинала находятся в `image-prompts-realistic.json`, запись `lapa-luna`. SVG-иллюстрации AI, продвижения и сопровождения написаны в `scripts/service-visuals.mjs` специально для этого сайта; чужие иллюстрации и скриншоты не используются.

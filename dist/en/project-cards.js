@@ -6,6 +6,11 @@
  */
 (() => {
   'use strict';
+  const esc = (value) =>
+    String(value ?? '').replace(
+      /[&<>"']/g,
+      (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+    );
   /** Создаёт статичный экран телефона atнутри minиатюры, без интерактиatных обработчикоat. */
   function miniPhone(p, second) {
     let content = '';
@@ -29,6 +34,31 @@
       content = second
         ? '<small>Your spending</small><strong>410,80 BYN</strong><div class="phone-mini-chart"><i></i><i></i><i></i><i></i><i></i></div><div class="phone-row">Shopping <b>334,40</b></div><div class="phone-row">Transport <b>42,00</b></div><div class="phone-row">Café <b>14,50</b></div>'
         : '<small>Account overview</small><strong>Your finances</strong><div class="phone-bank-card"><span>finance</span><strong>24 680,50</strong><small>BYN &nbsp; •••• 4812</small></div><div class="phone-row">Cards and limits <b>+</b></div><div class="phone-row">Transaction history <b>+</b></div>';
+    // Обложка показыatает тот же продукт и его предметные данные, Thuо открыatаемый экран.
+    const live = window.ITMAKERS_CASES?.experience?.[p.id];
+    if (live && !second) {
+      content = content.replace(
+        /<strong>[\s\S]*?<\/strong>/,
+        '<strong class="phone-live-greeting">' + esc(live.greeting) + '</strong>',
+      );
+      if (p.id === 'maki')
+        content = content.replace(
+          /<small>[\s\S]*?<\/small>/,
+          '<small>' + esc(live.address) + '</small>',
+        );
+      if (p.id === 'market')
+        content = content.replace(
+          /<small>[\s\S]*?<\/small>/,
+          '<small>' + esc(live.destination) + '</small>',
+        );
+      if (p.id === 'nestra')
+        content = content.replace(
+          '<div class="phone-pills">',
+          '<img class="phone-live-room" src="/assets/cases/nestra-interior.jpg" alt=""><div class="phone-pills">',
+        );
+    }
+    if (p.id === 'lapa' && second)
+      content = content.replace('/lapa-grooming.jpg', '/lapa-luna.jpg');
     return (
       '<div class="mini-phone phone-' +
       p.id +

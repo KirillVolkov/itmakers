@@ -288,7 +288,80 @@
           "title": "Enquiry processing",
           "text": "Incoming messages are grouped by topic, with a summary and a prepared draft for the employee."
         }
-      ]
+      ],
+      "visual": {
+        "ui": {
+          "eyebrow": "From a problem to a working solution",
+          "select": "Choose a workflow",
+          "aiTitle": "AI with your company’s context",
+          "aiIntro": "See where an answer comes from and where a person makes the decision.",
+          "seoTitle": "A clear route for every visitor",
+          "seoIntro": "The channel, offer and next step need to connect. Choose how your customer arrives.",
+          "supportTitle": "Changes to a working product",
+          "supportIntro": "We understand the connections first, then change and test the right part.",
+          "source": "Where we begin",
+          "output": "The intended outcome",
+          "human": "Reviewed by your team",
+          "knowledge": "Company knowledge",
+          "page": "The right page",
+          "product": "Your product",
+          "website": "Website",
+          "data": "Data",
+          "check": "Testing",
+          "release": "Release",
+          "service": "Service",
+          "ready": "A clear next step"
+        },
+        "title": "AI with your company’s context",
+        "intro": "See where an answer comes from and where a person makes the decision.",
+        "items": [
+          {
+            "label": "Customer replies",
+            "sources": [
+              "Delivery.md",
+              "Returns.pdf",
+              "Product catalogue"
+            ],
+            "title": "Where can I check my order?",
+            "text": "An answer grounded in company material, with a handover to a person when information is missing.",
+            "steps": [
+              "Find relevant material",
+              "Include the source",
+              "Review the answer"
+            ]
+          },
+          {
+            "label": "Document search",
+            "sources": [
+              "Instructions",
+              "Internal policies",
+              "Knowledge base"
+            ],
+            "title": "How do I arrange a return?",
+            "text": "A team member receives the relevant instruction together with a link to the original document.",
+            "steps": [
+              "Ask in your own words",
+              "Search the documents",
+              "Open the source"
+            ]
+          },
+          {
+            "label": "Enquiry processing",
+            "sources": [
+              "Email",
+              "Website form",
+              "CRM"
+            ],
+            "title": "Organise incoming enquiries",
+            "text": "Messages are grouped by topic. The team sees a short summary and a prepared draft.",
+            "steps": [
+              "Identify the topic",
+              "Prepare a draft",
+              "Assign an owner"
+            ]
+          }
+        ]
+      }
     },
     "seo-smm": {
       "cta": "Discuss your promotion",
@@ -380,7 +453,80 @@
           "title": "Regular content",
           "text": "A publication plan combines answers to questions, service explanations and material about the company’s work."
         }
-      ]
+      ],
+      "visual": {
+        "ui": {
+          "eyebrow": "From a problem to a working solution",
+          "select": "Choose a workflow",
+          "aiTitle": "AI with your company’s context",
+          "aiIntro": "See where an answer comes from and where a person makes the decision.",
+          "seoTitle": "A clear route for every visitor",
+          "seoIntro": "The channel, offer and next step need to connect. Choose how your customer arrives.",
+          "supportTitle": "Changes to a working product",
+          "supportIntro": "We understand the connections first, then change and test the right part.",
+          "source": "Where we begin",
+          "output": "The intended outcome",
+          "human": "Reviewed by your team",
+          "knowledge": "Company knowledge",
+          "page": "The right page",
+          "product": "Your product",
+          "website": "Website",
+          "data": "Data",
+          "check": "Testing",
+          "release": "Release",
+          "service": "Service",
+          "ready": "A clear next step"
+        },
+        "title": "A clear route for every visitor",
+        "intro": "The channel, offer and next step need to connect. Choose how your customer arrives.",
+        "items": [
+          {
+            "label": "Finding a service",
+            "sources": [
+              "Search query",
+              "Website development",
+              "A specific service"
+            ],
+            "title": "A page built around the customer’s need",
+            "text": "Visitors see the format, examples and terms, then choose a convenient way to get in touch.",
+            "steps": [
+              "Search query",
+              "Service page",
+              "Enquiry"
+            ]
+          },
+          {
+            "label": "Arriving from an ad",
+            "sources": [
+              "Advertisement",
+              "Mobile app",
+              "A clear audience"
+            ],
+            "title": "The ad and page tell the same story",
+            "text": "An ad for a delivery app leads to mobile development with a menu, cart and ordering journeys.",
+            "steps": [
+              "Advertisement",
+              "Relevant offer",
+              "Contact"
+            ]
+          },
+          {
+            "label": "Regular content",
+            "sources": [
+              "Social media",
+              "Useful content",
+              "Getting to know the product"
+            ],
+            "title": "Content that explains the process",
+            "text": "A post about online booking explains the workflow and leads to more detail about ByDay.",
+            "steps": [
+              "Useful content",
+              "Interest in the solution",
+              "Next step"
+            ]
+          }
+        ]
+      }
     },
     "support": {
       "cta": "Discuss product support",
@@ -472,7 +618,80 @@
           "title": "Another team is handing over",
           "text": "We collect access and source code, review deployment and document the product’s structure and next tasks."
         }
-      ]
+      ],
+      "visual": {
+        "ui": {
+          "eyebrow": "From a problem to a working solution",
+          "select": "Choose a workflow",
+          "aiTitle": "AI with your company’s context",
+          "aiIntro": "See where an answer comes from and where a person makes the decision.",
+          "seoTitle": "A clear route for every visitor",
+          "seoIntro": "The channel, offer and next step need to connect. Choose how your customer arrives.",
+          "supportTitle": "Changes to a working product",
+          "supportIntro": "We understand the connections first, then change and test the right part.",
+          "source": "Where we begin",
+          "output": "The intended outcome",
+          "human": "Reviewed by your team",
+          "knowledge": "Company knowledge",
+          "page": "The right page",
+          "product": "Your product",
+          "website": "Website",
+          "data": "Data",
+          "check": "Testing",
+          "release": "Release",
+          "service": "Service",
+          "ready": "A clear next step"
+        },
+        "title": "Changes to a working product",
+        "intro": "We understand the connections first, then change and test the right part.",
+        "items": [
+          {
+            "label": "Enquiries are not coming through",
+            "sources": [
+              "Enquiry form",
+              "Processing",
+              "Email or CRM"
+            ],
+            "title": "Restore the enquiry journey",
+            "text": "We find where an enquiry goes missing, fix the cause and check the whole journey after release.",
+            "steps": [
+              "Reproduce the issue",
+              "Fix the cause",
+              "Check the outcome"
+            ]
+          },
+          {
+            "label": "A new feature is needed",
+            "sources": [
+              "Current website",
+              "Catalogue",
+              "Integrations"
+            ],
+            "title": "Add a catalogue while keeping the connections",
+            "text": "Navigation, data and existing forms are considered together. We test the new feature alongside them.",
+            "steps": [
+              "Define the journey",
+              "Build the change",
+              "Test and release"
+            ]
+          },
+          {
+            "label": "Another team is handing over",
+            "sources": [
+              "Source code",
+              "Hosting",
+              "Documentation"
+            ],
+            "title": "Take over ongoing maintenance",
+            "text": "We map the product, its release and recovery process, then agree on the first tasks.",
+            "steps": [
+              "Gather context",
+              "Check backups and access",
+              "Agree on a plan"
+            ]
+          }
+        ]
+      }
     }
   }
 }

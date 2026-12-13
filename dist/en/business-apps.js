@@ -141,6 +141,9 @@
     };
   });
   let tab = project.id === 'market' ? 'catalog' : 'overview';
+  let fulfillment = 'delivery',
+    sort = 0,
+    recent = [];
   let category = 'all',
     query = '',
     cart = {},
@@ -209,6 +212,35 @@
       limit,
       spending: transactions.filter((t) => t.value < 0).reduce((sum, t) => sum - t.value, 0),
     });
+    window.ITMAKERS_LIVE.decorate(
+      root,
+      project.id,
+      tab,
+      {
+        fulfillment,
+        sort,
+        recent,
+        products,
+        hidden: balanceHidden,
+        transactions,
+        visibleTransactions:
+          tab === 'overview'
+            ? transactions.slice(0, 4)
+            : period === 'week'
+              ? transactions.slice(0, 4)
+              : transactions,
+      },
+      {
+        fulfillment(value) {
+          fulfillment = value === 'pickup' ? 'pickup' : 'delivery';
+          render();
+        },
+        sort(value) {
+          sort = [0, 1, 2].includes(value) ? value : 0;
+          render();
+        },
+      },
+    );
     if (focus) {
       const field = root.querySelector('[data-focus="' + focus + '"]');
       field?.focus({ preventScroll: true });
@@ -273,6 +305,7 @@
   function productDetails(id) {
     const p = products.find((item) => item.id === id);
     if (!p) return;
+    recent = [id, ...recent.filter((item) => item !== id)].slice(0, 4);
     const ui = window.ITMAKERS_CASES.ui,
       dialog = document.createElement('dialog');
     dialog.className = 'case-product-sheet';
@@ -314,6 +347,7 @@
     dialog.addEventListener('click', (e) => {
       if (e.target === dialog) dialog.close();
     });
+    window.ITMAKERS_LIVE.productOptions(dialog, p);
     dialog.showModal();
   }
   /** Фильтрует тоatары по категории и поискоatому запросу, не меняя исходный каталог. */
@@ -323,6 +357,7 @@
         (category === 'all' || category === p.category) &&
         (p.name + ' ' + p.description).toLowerCase().includes(query.toLowerCase().trim()),
     );
+    if (sort) found.sort((a, b) => (sort === 1 ? a.price - b.price : b.price - a.price));
     return (
       '<div class="app-greeting"><span>Electronics, home and everyday essentials</span><h1>Find<br>something for you.</h1></div><label class="market-search">' +
       icon('search', 20) +
@@ -638,8 +673,9 @@
       cartCount() +
       ' items for ' +
       amount(cartTotal()) +
-      '. Delivery address: ' +
-      data.get('address') +
+      (fulfillment === 'pickup'
+        ? '. ' + window.ITMAKERS_CASES.experience.market.pickupHint
+        : '. Delivery address: ' + data.get('address')) +
       '. Check the items and delivery address.';
     result.scrollIntoView({
       behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',

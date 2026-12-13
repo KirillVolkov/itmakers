@@ -1107,3 +1107,20 @@
     font-size: 12px;
   }
 }
+
+/* Превью мобильных продуктов использует те же фото и приветствия, что открываемый экран. */
+.mini-phone-content > .phone-live-greeting {
+  font-size: clamp(12px, 3cqw, 20px);
+  line-height: 1.2;
+}
+.mini-phone-content > .phone-live-room {
+  height: 76px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-block: 12px 7px;
+}
+.phone-nestra .mini-phone-content > .phone-live-room ~ .phone-dial {
+  width: 75px;
+  height: 75px;
+  margin-block: 10px;
+}
