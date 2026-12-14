@@ -108,6 +108,11 @@ assert actual == set(files), 'Static bundle file list mismatch'
 for name, digest in files.items():
     path = bundle / 'dist' / name
     assert not path.is_symlink() and hashlib.sha256(path.read_bytes()).hexdigest() == digest, name
+for name, digest in manifest.get('runtime_files', {}).items():
+    assert Path(name).name == name, 'Invalid runtime file path'
+    path = bundle / name
+    assert path.is_file() and not path.is_symlink() and hashlib.sha256(path.read_bytes()).hexdigest() == digest, name
+has_contact = (bundle / 'contact-api.py').is_file()
 prayer_health()
 before = snapshot()
 assert proxy in before and 'prayer-cloud_web' in json.loads(text(['docker', 'inspect', proxy]))[0]['NetworkSettings']['Networks']
@@ -122,11 +127,12 @@ shutil.copy2(ingress, backup / 'Prayer.Caddyfile')
 old_current = os.readlink(root / 'site/current') if (root / 'site/current').is_symlink() else None
 assert old_current is not None or not (root / 'site/current').exists(), 'Unknown current directory layout'
 old_files = {}
-for name in ['Caddyfile', 'compose.yml']:
+for name in ['Caddyfile', 'compose.yml', 'contact-api.py', 'configure-mail.py']:
     path = root / name
     old_files[name] = path.read_bytes() if path.exists() else None
     if path.exists():
         shutil.copy2(path, backup / ('itmakers.' + name))
+had_contact = b'  contact:' in (old_files.get('compose.yml') or b'')
 
 block = (bundle / ('ingress-https.caddy' if https_active else 'ingress-http.caddy')).read_text().strip()
 pattern = r'(?ms)^# BEGIN itmakers managed block\n.*?^# END itmakers managed block\n?'
@@ -150,12 +156,21 @@ try:
         for filename in filenames:
             (Path(directory) / filename).chmod(0o644)
     switch_release('releases/' + release_id)
-    for name in ['Caddyfile', 'compose.yml', 'ingress-http.caddy', 'ingress-https.caddy']:
+    runtime_names = ['Caddyfile', 'compose.yml', 'ingress-http.caddy', 'ingress-https.caddy']
+    if has_contact:
+        runtime_names += ['contact-api.py', 'configure-mail.py']
+        # Секреты не входят в пакет, не заменяются релизом и не копируются в публичный dist.
+        mail_directory = root / 'mail'
+        mail_directory.mkdir(mode=0o750, exist_ok=True)
+        os.chown(mail_directory, 0, 10001)
+        mail_directory.chmod(0o750)
+    for name in runtime_names:
         shutil.copyfile(bundle / name, root / name)
         (root / name).chmod(0o644)
     command(compose + ['config', '--quiet'])
     web_started = True
-    command(compose + ['up', '--pull', 'never', '--no-build', '--force-recreate', '-d', '--wait', '--wait-timeout', '45', 'web'])
+    services = ['contact', 'web'] if has_contact else ['web']
+    command(compose + ['up', '--pull', 'never', '--no-build', '--force-recreate', '-d', '--wait', '--wait-timeout', '45', *services])
     assert text(['docker', 'exec', proxy, 'wget', '-q', '-O', '-', 'http://itmakers-web:8080/healthz']) == 'ok'
     print('itmakers container healthy; checking ingress candidate', flush=True)
     container_candidate = '/tmp/itmakers-Caddyfile-' + stamp
@@ -172,6 +187,10 @@ try:
                             ('/style.css', 'style.css'), ('/app.js', 'app.js'), ('/byday.js', 'byday.js'),
                             ('/assets/itmakers-mark.svg', 'assets/itmakers-mark.svg')]:
         assert hashlib.sha256(request(route)).hexdigest() == files[filename], route
+    if has_contact:
+        assert json.loads(request('/api/contact/receipt/00000000-0000-0000-0000-000000000000', expected_status=404)) == {'ok': False}
+        for route in ['/ru/contact/', '/be/contact/', '/en/contact/', '/ru/thank-you/', '/be/thank-you/', '/en/thank-you/']:
+            assert hashlib.sha256(request(route)).hexdigest() == files[route.lstrip('/') + 'index.html'], route
     if https_active:
         redirect = text(['curl', '--silent', '--show-error', '--max-time', '10', '--resolve',
                          'www.itmakers.by:443:127.0.0.1', '--output', '/dev/null',
@@ -198,11 +217,16 @@ except BaseException:
         command(['docker', 'restart', '--time', '10', proxy])
         wait_prayer()
     if old_current:
+        if has_contact and not had_contact and web_started:
+            command(compose + ['stop', 'contact'], check=False)
         switch_release(old_current)
         for name, data in old_files.items():
             if data is not None:
                 (root / name).write_bytes(data)
-        command(compose + ['up', '--pull', 'never', '--no-build', '--force-recreate', '-d', '--wait', '--wait-timeout', '45', 'web'])
+            elif name in ['contact-api.py', 'configure-mail.py']:
+                (root / name).unlink(missing_ok=True)
+        services = ['contact', 'web'] if had_contact else ['web']
+        command(compose + ['up', '--pull', 'never', '--no-build', '--force-recreate', '-d', '--wait', '--wait-timeout', '45', *services])
     elif web_started:
         command(compose + ['stop', 'web'], check=False)
     raise

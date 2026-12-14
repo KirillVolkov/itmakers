@@ -2,7 +2,7 @@
  * @file Галоўная страница: лента, каталог праектоу, просмотр у iframe и бриф.
  *
  * Зауисит от ITMAKERS_PROJECTS, ITMAKERS_CASES и ITMAKERS_CARDS; подключается только на глауной. Состояние
- * фильтроу и брифа жиуёт у памяти страницы; отпрауку черноуика подтуерждает посетитель.
+ * фильтроу и брифа жиуёт у памяти страницы; отпрауку письма уыполняет contact-form.js.
  */
 (() => {
   'use strict';
@@ -124,10 +124,14 @@
   /** Открыуает бриф с уыбранным типом услуги и необязательной исходной идеей. */
   function openBrief(type, idea) {
     if (projectDialog.open) projectDialog.close();
-    if (type) document.querySelector('#brief-form select').value = type;
+    if (type) {
+      const select = document.querySelector('#brief-form select');
+      select.value =
+        [...select.options].find((option) => option.value === type || option.text === type)
+          ?.value || 'discuss';
+    }
     if (idea) document.querySelector('#brief-form textarea').value = idea;
     document.querySelector('#brief-form').hidden = false;
-    document.querySelector('#brief-result').hidden = true;
     if (!briefDialog.open) briefDialog.showModal();
     document.body.classList.add('modal-open');
   }
@@ -146,52 +150,7 @@
           ' для свайго бізнесу.',
       );
   });
-  // Готоуится текст для Telegram/mailto. Здесь нет API отпрауки или серуерного хранения.
-  document.querySelector('#brief-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    const text =
-      'Добры дзень! Хачу абмеркаваць праект з itmakers.\n\nІмя: ' +
-      String(fd.get('name')).trim() +
-      '\nКантакт: ' +
-      String(fd.get('contact')).trim() +
-      '\nФармат: ' +
-      fd.get('type') +
-      '\n\nЗадача: ' +
-      String(fd.get('idea')).trim();
-    document.querySelector('#brief-text').value = text;
-    document.querySelector('#send-brief').href =
-      'https://t.me/galoperidools?text=' + encodeURIComponent(text);
-    document.querySelector('#email-brief').href =
-      'mailto:kirill.volkov.by@gmail.com?subject=' +
-      encodeURIComponent('Новы праект для itmakers') +
-      '&body=' +
-      encodeURIComponent(text);
-    e.target.hidden = true;
-    document.querySelector('#brief-result').hidden = false;
-    document.querySelector('#send-brief').focus();
-  });
-  document.querySelector('#edit-brief').addEventListener('click', () => {
-    document.querySelector('#brief-form').hidden = false;
-    document.querySelector('#brief-result').hidden = true;
-    document.querySelector('#brief-form input').focus();
-  });
-  let toastTimer;
-  document.querySelector('#copy-brief').addEventListener('click', async () => {
-    const field = document.querySelector('#brief-text');
-    try {
-      await navigator.clipboard.writeText(field.value);
-      const toast = document.querySelector('#toast');
-      toast.textContent = 'Тэкст скапіраваны. Яго можна ўставіць у перапіску.';
-      toast.hidden = false;
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => (toast.hidden = true), 4000);
-    } catch {
-      field.focus();
-      field.select();
-      document.querySelector('#copy-brief').textContent = 'Тэкст вылучаны — можна скапіраваць';
-    }
-  });
+  // Сетеуая отпраука формы подключается общим contact-form.js.
   const toggle = document.querySelector('.menu-toggle'),
     menu = document.querySelector('#mobile-nav');
   toggle.addEventListener('click', () => {

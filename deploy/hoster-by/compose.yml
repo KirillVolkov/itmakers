@@ -1,4 +1,4 @@
-# Отдельный статический сервис itmakers. Внешние 80/443 обслуживает прокси Prayer.
+# itmakers: статический сайт и собственный почтовый API. Внешние 80/443 — прокси Prayer.
 # Тома доступны только для чтения; служебные данные Caddy ограничены tmpfs.
 name: itmakers
 services:
@@ -16,6 +16,10 @@ services:
     networks:
       prayer_web:
         aliases: [itmakers-web]
+      contact: {}
+    depends_on:
+      contact:
+        condition: service_healthy
     read_only: true
     tmpfs: ['/tmp:size=8m,mode=1777']
     cap_drop: [ALL]
@@ -30,7 +34,40 @@ services:
       retries: 6
       start_period: 3s
     restart: unless-stopped
+  contact:
+    image: python:3.13-alpine
+    user: '10001:10001'
+    command: ['python3', '-B', '/app/contact-api.py']
+    environment:
+      PYTHONUNBUFFERED: '1'
+    volumes:
+      - ./contact-api.py:/app/contact-api.py:ro
+      - ./site/current/contact-config.json:/app/contact.json:ro
+      - ./mail:/run/mail:ro
+    expose: ['8081']
+    networks: [contact]
+    read_only: true
+    tmpfs: ['/tmp:size=4m,mode=1777']
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    mem_limit: 64m
+    cpus: 0.25
+    pids_limit: 64
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'python3',
+          '-c',
+          'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8081/healthz", timeout=2).read()',
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+      start_period: 3s
+    restart: unless-stopped
 networks:
+  contact: {}
   prayer_web:
     external: true
     name: prayer-cloud_web

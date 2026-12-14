@@ -16,6 +16,13 @@
     header Cache-Control "no-cache"
     header X-Content-Type-Options nosniff
     respond /healthz "ok" 200
+    # API доступен только через web; доверенный адрес клиента перезаписывается прокси.
+    @contactApi path /api/contact /api/contact/*
+    handle @contactApi {
+        reverse_proxy contact:8081 {
+            header_up X-Real-IP {client_ip}
+        }
+    }
     # Убираем index.html из публичного адреса, сохраняя query для рекламных ссылок.
     @indexQuery {
         path_regexp indexQuery ^(.*/)index[.]html$

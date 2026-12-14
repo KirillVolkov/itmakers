@@ -5,7 +5,7 @@
  * Разметка примеров берётся из того же чистого renderer, что и на главной. Все секции,
  * ссылки и контакты доступны без JS; service-page.js добавляет только просмотр в диалоге.
  */
-import { escapeHtml as esc, localePath, pageUrl, serviceLinks } from './seo.mjs';
+import { escapeHtml as esc, localePath, pageUrl, serviceLinks, contacts } from './seo.mjs';
 import { serviceVisual } from './service-visuals.mjs';
 import { preferencesMarkup } from './preferences-markup.mjs';
 const mark =
@@ -68,12 +68,12 @@ export function servicePage(locale, service, catalog, projects, details, renderP
   const path = 'services/' + service.slug + '/',
     home = localePath(locale);
   const title = esc(service.heading);
-  const mailBody = `${ui.mailGreeting} ${service.name}\n\n${data.brief.map((item) => item + '\n').join('\n')}\n${ui.mailPage} ${pageUrl(locale, path)}`;
   const mail =
-    'mailto:kirill.volkov.by@gmail.com?subject=' +
-    encodeURIComponent(service.name) +
-    '&body=' +
-    encodeURIComponent(mailBody);
+    localePath(locale, 'contact/') +
+    '?service=' +
+    encodeURIComponent(service.slug === 'seo-smm' ? 'seo' : service.slug) +
+    '&from=' +
+    encodeURIComponent(localePath(locale, path));
   const cards = (items) =>
     items
       .map(
@@ -98,7 +98,7 @@ export function servicePage(locale, service, catalog, projects, details, renderP
 </head><body class="studio-page service-page"><a class="skip-link" href="#service-content">${esc(words.deliverables)}</a>
 <header class="header wrap service-header"><a class="wordmark" href="${home}" aria-label="itmakers — ${esc(words.home)}">${brand}</a><div class="header-actions">${preferencesMarkup(path, locale)}</div></header>
 <main id="service-content"><section class="wrap service-hero"><nav class="service-breadcrumbs" aria-label="${esc(words.home)}"><a href="${home}">${esc(words.home)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(service.name)}</span></nav>
-<div class="service-hero-grid"><div class="service-hero-copy"><span class="eyebrow">itmakers · ${esc(words.region)}</span><h1>${title}</h1><p class="service-lead">${esc(service.intro)}</p><div class="service-actions"><a class="button" href="https://t.me/galoperidools" target="_blank" rel="noopener noreferrer">${esc(data.cta)}</a><a class="text-link" href="${esc(mail)}">${esc(words.email)}</a></div>${list(data.benefits, 'service-benefits')}</div>${showcase(locale, service, catalog, details, projects, renderProject)}</div></section>
+<div class="service-hero-grid"><div class="service-hero-copy"><span class="eyebrow">itmakers · ${esc(words.region)}</span><h1>${title}</h1><p class="service-lead">${esc(service.intro)}</p><div class="service-actions"><a class="button" href="${esc(contacts.telegram.url)}" target="_blank" rel="noopener noreferrer">${esc(data.cta)}</a><a class="text-link" href="${esc(mail)}">${esc(words.email)}</a></div>${list(data.benefits, 'service-benefits')}</div>${showcase(locale, service, catalog, details, projects, renderProject)}</div></section>
 <nav class="service-page-nav" aria-label="${esc(ui.nav)}"><div class="wrap service-page-nav-inner"><div class="service-section-links">${navigation.map(([id, label]) => `<a href="#${id}">${esc(label)}</a>`).join('')}</div><a class="service-nav-cta" href="#service-contact">${esc(data.cta)}</a></div></nav>
 <section class="wrap service-section service-examples-section" id="service-examples" aria-labelledby="service-examples-title"><div class="service-section-heading"><span class="eyebrow">${esc(service.name)}</span><h2 id="service-examples-title">${esc(examples.length ? words.examples : ui.scenarios)}</h2><p>${esc(examples.length ? ui.examplesIntro : service.fit)}</p></div>${examples.length ? `<div class="project-grid service-project-grid">${examples.map((project) => projectCard(project, locale, data, renderProject)).join('')}</div>` : `${serviceVisual(service.slug, data)}<div class="service-scenario-grid">${data.scenarios.map((scenario) => `<article class="service-scenario"><h3>${esc(scenario.title)}</h3><p>${esc(scenario.text)}</p></article>`).join('')}</div>`}</section>
 <section class="wrap service-section" id="service-formats" aria-labelledby="service-formats-title"><div class="service-section-heading"><h2 id="service-formats-title">${esc(ui.formats)}</h2>${examples.length ? `<p>${esc(service.fit)}</p>` : ''}</div><div class="service-formats-grid">${data.formats.map((format) => `<article class="service-format-card" id="${esc(format.id)}"><h3>${esc(format.title)}</h3><p>${esc(format.text)}</p>${list(format.features)}</article>`).join('')}</div></section>
@@ -107,7 +107,7 @@ export function servicePage(locale, service, catalog, projects, details, renderP
 <section class="wrap service-section service-results-section" aria-labelledby="service-results-title"><div class="service-results-panel"><div><span class="eyebrow">${esc(ui.resultLabel)}</span><h2 id="service-results-title">${esc(ui.results)}</h2></div>${list(data.results, 'service-results-list')}</div></section>
 <section class="wrap service-section" aria-labelledby="service-estimate-title"><div class="service-estimate-grid"><div><h2 id="service-estimate-title">${esc(ui.estimate)}</h2><p>${esc(ui.priceNote)}</p></div>${list(data.factors, 'service-estimate-factors')}</div></section>
 <section class="wrap service-section" id="service-questions" aria-labelledby="service-questions-title"><h2 id="service-questions-title">${esc(words.faq)}</h2><div class="service-faq">${[...service.faq, ...data.faq].map(([question, answer]) => `<details><summary>${esc(question)}</summary><p>${esc(answer)}</p></details>`).join('')}</div></section>
-<section class="wrap service-contact" id="service-contact" aria-labelledby="service-contact-title"><div class="service-contact-panel"><div class="service-contact-copy"><span class="eyebrow">itmakers</span><h2 id="service-contact-title" tabindex="-1">${esc(words.contact)}</h2><p>${esc(words.contactText)}</p><a class="button" href="https://t.me/galoperidools" target="_blank" rel="noopener noreferrer">${esc(data.cta)}</a><div class="service-contacts"><a href="${esc(mail)}">kirill.volkov.by@gmail.com</a><a href="tel:+375298189887">+375 29 818-98-87</a></div></div><div class="service-brief-note"><h3>${esc(ui.brief)}</h3>${list(data.brief)}<p>${esc(ui.contactHint)}</p></div></div></section>
+<section class="wrap service-contact" id="service-contact" aria-labelledby="service-contact-title"><div class="service-contact-panel"><div class="service-contact-copy"><span class="eyebrow">itmakers</span><h2 id="service-contact-title" tabindex="-1">${esc(words.contact)}</h2><p>${esc(words.contactText)}</p><a class="button" href="${esc(contacts.telegram.url)}" target="_blank" rel="noopener noreferrer">${esc(data.cta)}</a><div class="service-contacts"><a href="${esc(mail)}">${esc(contacts.email)}</a><a href="${esc(contacts.phone.href)}">${esc(contacts.phone.label)}</a></div></div><div class="service-brief-note"><h3>${esc(ui.brief)}</h3>${list(data.brief)}<p>${esc(ui.contactHint)}</p></div></div></section>
 <section class="wrap service-section service-related"><h2>${esc(words.related)}</h2>${serviceLinks(locale, catalog, service.slug)}</section></main>
 <footer class="footer wrap service-footer"><a class="wordmark" href="${home}">it<span>makers</span></a><p>${esc(words.footer)}</p><a href="${home}#projects">${esc(words.examples)}</a></footer>
 <dialog class="project-dialog service-preview-dialog" id="service-preview-dialog" aria-labelledby="service-preview-title" data-frame-label="${esc(ui.previewTitle)}"><div class="project-toolbar"><div class="project-dialog-info"><strong id="service-preview-title">${esc(ui.previewTitle)}</strong></div><div class="toolbar-actions"><a data-open-service-example target="_blank" rel="noopener noreferrer">${esc(ui.openSeparately)}</a><button type="button" class="close-button" data-close-service-example aria-label="${esc(ui.close)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div><div class="preview-viewport" data-service-viewport><iframe title="${esc(ui.previewTitle)}" data-service-frame sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation-by-user-activation"></iframe></div><div class="project-dialog-bottom"><button type="button" class="button compact" data-service-contact>${esc(ui.discussExample)}</button></div></dialog>

@@ -25,6 +25,34 @@ const types = {
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://127.0.0.1');
+    // Почтовый API запускается отдельно; без него локальная форма честно сообщает об ошибке.
+    if (url.pathname === '/api/contact' || url.pathname.startsWith('/api/contact/')) {
+      if (!process.env.CONTACT_API_ORIGIN) {
+        res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ ok: false, error: 'unavailable' }));
+        return;
+      }
+      const target = new URL(req.url, process.env.CONTACT_API_ORIGIN);
+      if (
+        target.protocol !== 'http:' ||
+        !['127.0.0.1', 'localhost', '[::1]'].includes(target.hostname)
+      )
+        throw Error('Local API required');
+      const upstream = http.request(
+        target,
+        { method: req.method, headers: req.headers },
+        (response) => {
+          res.writeHead(response.statusCode, response.headers);
+          response.pipe(res);
+        },
+      );
+      upstream.on('error', () => {
+        if (!res.headersSent) res.writeHead(503, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: false, error: 'unavailable' }));
+      });
+      req.pipe(upstream);
+      return;
+    }
     // Повторяем production-нормализацию адресов для локальной проверки SEO.
     if (url.pathname.endsWith('/index.html')) {
       res.writeHead(308, { Location: url.pathname.slice(0, -10) + url.search });

@@ -10,7 +10,16 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { preferencesMarkup } from './preferences-markup.mjs';
-import { locales, seoMetadata, serviceLinks, sitemap, notFoundPage, escapeHtml } from './seo.mjs';
+import {
+  locales,
+  seoMetadata,
+  serviceLinks,
+  sitemap,
+  notFoundPage,
+  escapeHtml,
+  contacts,
+} from './seo.mjs';
+import { contactConfig, contactMarkup, contactDialog, contactPage } from './contact-pages.mjs';
 import { servicePage } from './service-pages.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = path.join(root, 'src');
@@ -51,6 +60,14 @@ for (const locale of locales)
     await fs.readFile(path.join(root, 'data/app-experience-' + locale + '.json'), 'utf8'),
   );
 for (const locale of locales) validateExperience(experiences[locale], experiences.ru, locale);
+const contactWords = Object.fromEntries(
+  await Promise.all(
+    locales.map(async (locale) => [
+      locale,
+      JSON.parse(await fs.readFile(path.join(root, 'data/contact-' + locale + '.json'), 'utf8')),
+    ]),
+  ),
+);
 const verification = JSON.parse(
   await fs.readFile(path.join(root, 'data/search-verification.json'), 'utf8'),
 );
@@ -129,6 +146,8 @@ const sharedFiles = [
   'seo.css',
   'service-page.js',
   'service-illustrations.css',
+  'contact.css',
+  'contact-form.js',
 ];
 const localizedAssets = [...translatedFiles, 'cases.js'];
 const catalog = JSON.parse(await fs.readFile(path.join(root, 'i18n/source.json'), 'utf8'));
@@ -179,6 +198,18 @@ function decoratePage(html, locale, pagePath = '', project = false, options = {}
     '<html lang="' + locale + '"',
   );
   html = html.replace('<!--SITE_PREFERENCES-->', preferencesMarkup(pagePath, locale, !project));
+  const contactUi = contactConfig(locale, contacts, contactWords[locale], translate);
+  html = html
+    .replace('<!--CONTACT_CONFIG-->', contactMarkup(contactUi))
+    .replace('<!--CONTACT_DIALOG-->', contactDialog(contactUi));
+  for (const [key, value] of Object.entries({
+    TELEGRAM_URL: contacts.telegram.url,
+    TELEGRAM_LABEL: contacts.telegram.label,
+    EMAIL: contacts.email,
+    PHONE_HREF: contacts.phone.href,
+    PHONE_LABEL: contacts.phone.label,
+  }))
+    html = html.replaceAll('{{CONTACT_' + key + '}}', escapeHtml(value));
   html = html.replace(/(src|href)="(assets\/[^"#]+)"/g, '$1="/$2"');
   html = html.replace(
     /(src|href)="\/?([a-z-]+\.(?:js|css))"/g,
@@ -188,10 +219,14 @@ function decoratePage(html, locale, pagePath = '', project = false, options = {}
       (localizedAssets.includes(file) ? localeAsset(file, locale) : '/' + file) +
       '"',
   );
-  const title = project ? html.match(/<title>([^<]+)<\/title>/)?.[1] : options.service?.title;
-  const description = project
-    ? html.match(/<meta name="description" content="([^"]*)"/)?.[1]
-    : options.service?.description;
+  const title =
+    project || options.auxiliary
+      ? html.match(/<title>([^<]+)<\/title>/)?.[1]
+      : options.service?.title;
+  const description =
+    project || options.auxiliary
+      ? html.match(/<meta name="description" content="([^"]*)"/)?.[1]
+      : options.service?.description;
   html = html
     .replace(/<title>[^<]*<\/title>/g, '')
     .replace(
@@ -204,6 +239,7 @@ function decoratePage(html, locale, pagePath = '', project = false, options = {}
     project,
     service: options.service,
     verification,
+    auxiliary: options.auxiliary,
   });
   const credit =
     '<small class="geo-credit"><a href="https://db-ip.com" target="_blank" rel="noopener noreferrer">IP Geolocation by DB-IP</a></small>';
@@ -262,6 +298,19 @@ for (const locale of locales) {
         '</p></div>',
     );
   await fs.writeFile(path.join(directory, 'index.html'), homeHtml);
+  for (const thankYou of [false, true]) {
+    const pagePath = thankYou ? 'thank-you/' : 'contact/';
+    const target = path.join(directory, pagePath);
+    await fs.mkdir(target, { recursive: true });
+    const config = contactConfig(locale, contacts, contactWords[locale], translate);
+    await fs.writeFile(
+      path.join(target, 'index.html'),
+      decoratePage(contactPage(config, thankYou), locale, pagePath, false, {
+        localized: true,
+        auxiliary: true,
+      }),
+    );
+  }
   for (const service of seo[locale].services) {
     const pagePath = 'services/' + service.slug + '/';
     const target = path.join(directory, pagePath);
@@ -319,6 +368,7 @@ await fs.writeFile(
 );
 await fs.writeFile(path.join(output, 'sitemap.xml'), sitemap(seo.ru));
 await fs.writeFile(path.join(output, '404.html'), notFoundPage());
+await fs.writeFile(path.join(output, 'contact-config.json'), JSON.stringify(contacts) + '\n');
 console.log(
-  'Built 3 stable locales, 18 indexable pages, 45 interactive examples, 16 legacy aliases and 404.',
+  'Built 3 stable locales, 18 indexable pages, 45 interactive examples, 6 contact/result pages, 16 legacy aliases and 404.',
 );

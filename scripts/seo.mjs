@@ -6,6 +6,11 @@
  * /ru/, /be/, /en/ — постоянные адреса с самоссылочным canonical.
  */
 
+import { readFileSync } from 'node:fs';
+export const contacts = JSON.parse(
+  readFileSync(new URL('../data/contact.json', import.meta.url), 'utf8'),
+);
+
 export const origin = 'https://itmakers.by';
 export const locales = ['ru', 'be', 'en'];
 export const escapeHtml = (value) =>
@@ -30,15 +35,15 @@ function organization() {
     name: 'itmakers',
     url: origin + '/',
     logo: { '@type': 'ImageObject', url: origin + '/assets/itmakers-logo.png' },
-    email: 'kirill.volkov.by@gmail.com',
-    telephone: '+375298189887',
-    sameAs: ['https://t.me/galoperidools'],
+    email: contacts.email,
+    telephone: contacts.phone.href.slice(4),
+    sameAs: [contacts.telegram.url],
     areaServed: { '@type': 'Country', name: 'Belarus' },
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',
-      email: 'kirill.volkov.by@gmail.com',
-      telephone: '+375298189887',
+      email: contacts.email,
+      telephone: contacts.phone.href.slice(4),
       availableLanguage: ['Russian', 'Belarusian', 'English'],
     },
   };
@@ -49,7 +54,7 @@ export function seoMetadata(
   locale,
   path,
   catalog,
-  { title, description, project = false, service, verification = {} } = {},
+  { title, description, project = false, auxiliary = false, service, verification = {} } = {},
 ) {
   title ||= catalog.home.title;
   description ||= catalog.home.description;
@@ -60,7 +65,7 @@ export function seoMetadata(
     .join('');
   const defaultUrl = path ? pageUrl('ru', path) : origin + '/';
   let graph = [];
-  if (!project) {
+  if (!project && !auxiliary) {
     graph = [
       organization(),
       {
@@ -126,7 +131,7 @@ export function seoMetadata(
     : '';
   return `<title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeHtml(description)}">
-<meta name="robots" content="${project ? 'noindex,follow' : 'index,follow,max-image-preview:large'}">
+<meta name="robots" content="${project || auxiliary ? 'noindex,follow' : 'index,follow,max-image-preview:large'}">
 <link rel="canonical" href="${canonical}">${alternates}<link rel="alternate" hreflang="x-default" href="${defaultUrl}">
 <meta property="og:site_name" content="itmakers"><meta property="og:type" content="website">
 <meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}">

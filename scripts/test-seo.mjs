@@ -24,6 +24,47 @@ const toFile = (url) => new URL(url).pathname.replace(/^\//, '') + 'index.html';
 const sitemap = await read('sitemap.xml');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 
+test('contact pages use business contacts and require a receipt before showing success', async () => {
+  for (const locale of ['ru', 'be', 'en']) {
+    const home = await read(locale + '/index.html');
+    const contact = await read(locale + '/contact/index.html');
+    const result = await read(locale + '/thank-you/index.html');
+    for (const html of [home, contact, result]) {
+      assert.ok(html.includes('https://t.me/itmakersby'));
+      assert.ok(html.includes('tel:+375259984974'));
+      assert.ok(!/galoperidools|375298189887|kirill\.volkov\.by@gmail\.com/.test(html));
+      assert.ok(tags(html, 'script').some((tag) => tag.src === '/contact-form.js'));
+    }
+    for (const [page, html] of [
+      ['contact/', contact],
+      ['thank-you/', result],
+    ]) {
+      assert.equal(
+        tags(html, 'meta').find((tag) => tag.name === 'robots')?.content,
+        'noindex,follow',
+      );
+      assert.equal(
+        tags(html, 'link').find((tag) => tag.rel === 'canonical')?.href,
+        origin + '/' + locale + '/' + page,
+      );
+      assert.ok(!urls.includes(origin + '/' + locale + '/' + page));
+    }
+    const config = JSON.parse(
+      contact.match(/<script type="application\/json" id="contact-config">([\s\S]*?)<\/script>/)[1],
+    );
+    assert.equal(config.email, 'itmakers.by@gmail.com');
+    assert.equal(config.locale, locale);
+    assert.ok(
+      tags(contact, 'form').some((tag) => tag.action === '/api/contact' && tag.method === 'post'),
+    );
+    assert.equal(
+      result.match(/<h1 data-receipt-title>([^<]+)<\/h1>/)[1],
+      config.words.neutralTitle,
+    );
+    assert.ok(!contact.includes('mailto:'));
+  }
+});
+
 test('sitemap contains only the 18 canonical home and service pages', async () => {
   assert.equal(new Set(urls).size, 18);
   assert.equal(urls.length, 18);
@@ -97,7 +138,10 @@ test('search pages contain valid JSON-LD and complete social sharing metadata', 
     assert.equal(graph['@context'], 'https://schema.org');
     assert.ok(
       graph['@graph'].some(
-        (item) => item['@type'] === 'Organization' && item.telephone === '+375298189887',
+        (item) =>
+          item['@type'] === 'Organization' &&
+          item.telephone === '+375259984974' &&
+          item.email === 'itmakers.by@gmail.com',
       ),
     );
     assert.ok(graph['@graph'].some((item) => item['@type'] === 'WebPage' && item.url === url));
@@ -133,7 +177,7 @@ test('content, navigation and portfolio are present before JavaScript executes',
     for (const url of urls.filter((item) => item.includes('/' + locale + '/services/'))) {
       const html = await read(toFile(url));
       assert.equal([...html.matchAll(/<details>/g)].length, 5);
-      assert.ok(html.includes('https://t.me/galoperidools'));
+      assert.ok(html.includes('https://t.me/itmakersby'));
       assert.ok(!tags(html, 'script').some((tag) => tag.src?.endsWith('/app.js')));
     }
   }
@@ -157,7 +201,7 @@ test('home service links open the matching format in every locale', async () => 
   }
 });
 
-test('service visitors can inspect relevant work and send a contextual email without JavaScript', async () => {
+test('service visitors can inspect relevant work and open a contextual enquiry form', async () => {
   for (const url of urls.filter((item) => item.includes('/services/'))) {
     const html = await read(toFile(url));
     const links = tags(html, 'a');
@@ -181,13 +225,12 @@ test('service visitors can inspect relevant work and send a contextual email wit
       const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
       assert.equal(new Set(ids).size, ids.length, 'SVG and section IDs must be unique: ' + url);
     }
-    const mail = links.find(
-      (tag) => tag.href?.startsWith('mailto:') && tag.href.includes('subject='),
-    );
+    const locale = new URL(url).pathname.split('/')[1];
+    const mail = links.find((tag) => tag.href?.startsWith('/' + locale + '/contact/?'));
     assert.ok(mail);
-    const params = new URL(mail.href.replaceAll('&amp;', '&')).searchParams;
-    assert.ok(params.get('subject'));
-    assert.ok(params.get('body').includes(url));
+    const params = new URL(mail.href.replaceAll('&amp;', '&'), origin).searchParams;
+    assert.ok(params.get('service'));
+    assert.equal(params.get('from'), new URL(url).pathname);
     for (const link of links.filter((tag) => tag.href?.startsWith('#'))) {
       assert.ok(html.includes('id="' + link.href.slice(1) + '"'), url + ' -> ' + link.href);
     }

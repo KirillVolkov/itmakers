@@ -1,0 +1,189 @@
+/* Форма и страница результата используют общую палитру обеих тем. */
+.contact-channels {
+  display: grid;
+  gap: 12px;
+  margin-top: 30px;
+}
+.contact-channel {
+  display: grid;
+  gap: 6px;
+  padding: 18px;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.contact-channel:hover {
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+.contact-channel span {
+  font-size: 1rem;
+}
+.contact-channel strong {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.contact-dialog .brief-intro h2 {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+}
+.contact-dialog .brief-intro p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.contact-dialog .brief-content label,
+.contact-page-form label {
+  font-size: 1rem;
+}
+.contact-dialog .brief-content input,
+.contact-dialog .brief-content textarea,
+.contact-dialog .brief-content select {
+  font-size: 1rem;
+}
+.contact-form-heading {
+  margin-bottom: 24px;
+}
+.contact-form-heading h2 {
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  line-height: 1.15;
+}
+.contact-form-heading p {
+  margin-top: 10px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.contact-error {
+  padding: 14px;
+  border: 1px solid #b55242;
+  border-radius: 8px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.contact-dialog .form-hint,
+.contact-page-form .form-hint {
+  font-size: 1rem;
+}
+[data-contact-form] button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.contact-page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.contact-page main {
+  flex: 1;
+  width: 100%;
+}
+.contact-page-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 100px);
+  padding: 65px 0 80px;
+  align-items: start;
+}
+.contact-page-intro h1,
+.contact-receipt h1 {
+  font-size: clamp(2.7rem, 6vw, 5.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.contact-page-intro .eyebrow {
+  margin-bottom: 24px;
+}
+.contact-page-form {
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  max-height: none;
+  overflow: visible;
+}
+.contact-page-footer {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 25px;
+  padding-bottom: 30px;
+  border-top: 1px solid var(--line);
+}
+.contact-receipt {
+  max-width: 860px;
+  padding: 65px 0 80px;
+  margin: auto;
+}
+.contact-receipt-mark {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  margin-bottom: 35px;
+}
+.contact-receipt-mark .brand-symbol {
+  width: 38px;
+  height: 38px;
+}
+.contact-receipt.is-sent .contact-receipt-mark {
+  background: var(--lime);
+  color: #172019;
+  border-color: transparent;
+}
+.contact-receipt .eyebrow {
+  margin-bottom: 20px;
+}
+.contact-receipt-text {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  max-width: 640px;
+  margin-top: 25px;
+  color: var(--muted);
+}
+.contact-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 25px;
+  margin-top: 35px;
+}
+.contact-receipt .contact-channels {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 50px;
+}
+@media (max-width: 760px) {
+  .contact-page-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding-top: 35px;
+  }
+  .contact-page-form {
+    padding: 22px;
+  }
+  .contact-page .header-actions {
+    gap: 10px;
+  }
+  .contact-page .header-actions > .text-link {
+    display: none;
+  }
+  .contact-dialog .brief-intro {
+    padding-bottom: 25px;
+  }
+  .contact-dialog .contact-channels {
+    margin-top: 22px;
+  }
+  .contact-dialog .contact-channel {
+    padding: 14px;
+  }
+  .contact-dialog .brief-intro h2 {
+    padding-right: 20px;
+  }
+  .contact-receipt {
+    padding-top: 40px;
+  }
+  .contact-receipt .contact-channels {
+    grid-template-columns: 1fr;
+  }
+}

@@ -28,6 +28,8 @@ DEPLOY_FILES = (
     'deploy.py',
     'activate-https.py',
     'itmakers-https.service',
+    'contact-api.py',
+    'configure-mail.py',
 )
 
 
@@ -64,10 +66,12 @@ def package(output):
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, destination)
             files[relative.as_posix()] = hashlib.sha256(destination.read_bytes()).hexdigest()
+        runtime_files = {}
         for name in DEPLOY_FILES:
             shutil.copyfile(CONFIG / name, stage / name)
+            runtime_files[name] = hashlib.sha256((stage / name).read_bytes()).hexdigest()
         (stage / 'manifest.json').write_text(
-            json.dumps({'source_commit': commit, 'files': files}, indent=2) + '\n',
+            json.dumps({'source_commit': commit, 'files': files, 'runtime_files': runtime_files}, indent=2) + '\n',
             encoding='utf-8',
         )
         # Повторная проверка не допускает архив из двух разных состояний checkout.
