@@ -49,6 +49,7 @@ test('contact pages use business contacts and require a receipt before showing s
       );
       assert.ok(!urls.includes(origin + '/' + locale + '/' + page));
     }
+    assert.ok(tags(home, 'a').some((tag) => tag.href === '/' + locale + '/contact/'));
     const config = JSON.parse(
       contact.match(/<script type="application\/json" id="contact-config">([\s\S]*?)<\/script>/)[1],
     );

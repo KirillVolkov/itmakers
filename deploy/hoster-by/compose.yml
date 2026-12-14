@@ -51,7 +51,7 @@ services:
     cap_drop: [ALL]
     security_opt: ['no-new-privileges:true']
     mem_limit: 64m
-    cpus: 0.25
+    cpus: 0.5
     pids_limit: 64
     healthcheck:
       test:
@@ -59,12 +59,12 @@ services:
           'CMD',
           'python3',
           '-c',
-          'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8081/healthz", timeout=2).read()',
+          'import socket; s=socket.create_connection(("127.0.0.1",8081),2); s.sendall(b"GET /healthz HTTP/1.0\r\nHost: localhost\r\n\r\n"); assert b"200 OK" in s.recv(64)',
         ]
-      interval: 5s
-      timeout: 3s
+      interval: 10s
+      timeout: 8s
       retries: 6
-      start_period: 3s
+      start_period: 10s
     restart: unless-stopped
 networks:
   contact: {}

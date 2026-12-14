@@ -17,6 +17,7 @@ import os
 from pathlib import Path
 import re
 import smtplib
+import socketserver
 import ssl
 import threading
 import time
@@ -36,6 +37,14 @@ class ContactError(Exception):
     """Ожидаемая ошибка содержит только публичный код, без ответа SMTP или секретов."""
     def __init__(self, status, code):
         self.status, self.code = status, code
+
+
+class ContactHTTPServer(ThreadingHTTPServer):
+    """Старт и loopback-healthcheck не требуют обратного DNS имени контейнера."""
+    def server_bind(self):
+        socketserver.TCPServer.server_bind(self)
+        self.server_name = 'itmakers-contact'
+        self.server_port = self.server_address[1]
 
 
 def load_json(path):
@@ -250,4 +259,4 @@ def handler_for(service, origins=None):
 if __name__ == '__main__':
     contacts = load_json(os.environ.get('CONTACT_SITE_CONFIG', '/app/contact.json'))
     service = ContactService(contacts, os.environ.get('CONTACT_MAIL_CONFIG', '/run/mail/config.json'))
-    ThreadingHTTPServer(('0.0.0.0', 8081), handler_for(service)).serve_forever()
+    ContactHTTPServer(('0.0.0.0', 8081), handler_for(service)).serve_forever()

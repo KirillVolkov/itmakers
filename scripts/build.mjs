@@ -203,6 +203,7 @@ function decoratePage(html, locale, pagePath = '', project = false, options = {}
     .replace('<!--CONTACT_CONFIG-->', contactMarkup(contactUi))
     .replace('<!--CONTACT_DIALOG-->', contactDialog(contactUi));
   for (const [key, value] of Object.entries({
+    FORM_URL: '/' + locale + '/contact/',
     TELEGRAM_URL: contacts.telegram.url,
     TELEGRAM_LABEL: contacts.telegram.label,
     EMAIL: contacts.email,

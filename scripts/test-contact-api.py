@@ -29,7 +29,7 @@ class ContactHTTPTests(unittest.TestCase):
         self.delivered = []
         self.mailer = lambda payload, contacts, settings: self.delivered.append((payload, contacts['email']))
         self.service = api.ContactService(CONTACTS, self.settings, lambda *args: self.mailer(*args))
-        self.server = api.ThreadingHTTPServer(('127.0.0.1', 0), api.handler_for(self.service, {ORIGIN}))
+        self.server = api.ContactHTTPServer(('127.0.0.1', 0), api.handler_for(self.service, {ORIGIN}))
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
         self.base = 'http://127.0.0.1:' + str(self.server.server_address[1])
