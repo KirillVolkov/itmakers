@@ -85,6 +85,22 @@ class ContactHTTPTests(unittest.TestCase):
         self.assertEqual(self.request(self.payload())[:2], (503, {'ok': False, 'error': 'unavailable'}))
         self.assertEqual(self.delivered, [])
 
+    def test_reply_email_is_required_and_format_checked(self):
+        missing = self.payload()
+        missing.pop('contact')
+        self.assertEqual(self.request(missing)[0], 400)
+        invalid = ['', '   ', '@itmakersby', '+375259984974', 'plain-text', 'user@', 'user@example', 'user name@example.com', '.user@example.com', 'user.@example.com', 'user..name@example.com', 'user@example..com', 'user@-example.com', 'user@example-.com', 'user@example.c', 'user@example.com\r\nBcc: other@example.com', 'a' * 65 + '@example.com', 'user@' + 'a' * 64 + '.com', 'a' * 64 + '@' + ('b' * 63 + '.') * 3 + 'cc']
+        for value in invalid:
+            with self.subTest(value=value):
+                self.assertEqual(self.request(self.payload(contact=value))[0], 400)
+        self.assertEqual(self.delivered, [])
+        for value in ['user@example.com', 'First.Last+project@sub.example.by', "o'hara@example.com", 'user@xn--d1acufc.xn--p1ai', 'USER@XN--D1ACUFC.XN--P1AI']:
+            with self.subTest(value=value):
+                result = api.validate(self.payload(contact=value), self.service.types, CONTACTS['emailPattern'])
+                self.assertEqual(result['contact'], value)
+        self.assertEqual(self.request(self.payload(contact='  reply@example.com  '))[0], 200)
+        self.assertEqual(self.delivered[0][0]['contact'], 'reply@example.com')
+
     def test_validation_honeypot_and_header_injection(self):
         for update in [{'name': '   '}, {'idea': ''}, {'contact': 'a@example.com\r\nBcc: other@example.com'}, {'website': 'spam'}, {'type': 'unknown'}, {'source': 'https://other.example/'}]:
             self.assertEqual(self.request(self.payload(**update))[0], 400)
@@ -132,7 +148,7 @@ class ContactHTTPTests(unittest.TestCase):
 
 class SMTPTests(unittest.TestCase):
     def test_gmail_tls_recipient_and_reply_to(self):
-        payload = api.validate({'requestId': str(uuid.uuid4()), 'locale': 'ru', 'name': 'Проверка', 'contact': 'reply@example.com', 'type': 'ai', 'idea': 'Текст обращения', 'source': '/ru/'}, {item['id'] for item in CONTACTS['types']})
+        payload = api.validate({'requestId': str(uuid.uuid4()), 'locale': 'ru', 'name': 'Проверка', 'contact': 'reply@example.com', 'type': 'ai', 'idea': 'Текст обращения', 'source': '/ru/'}, {item['id'] for item in CONTACTS['types']}, CONTACTS['emailPattern'])
         connection = MagicMock()
         connection.__enter__.return_value = connection
         connection.send_message.return_value = {}
@@ -149,7 +165,7 @@ class SMTPTests(unittest.TestCase):
         connection = MagicMock()
         connection.__enter__.return_value = connection
         connection.login.side_effect = smtplib.SMTPAuthenticationError(535, b'private server response')
-        payload = {'type': 'ai', 'locale': 'ru', 'name': 'Test', 'contact': '@test', 'idea': 'test', 'requestId': str(uuid.uuid4()), 'source': '/ru/'}
+        payload = {'type': 'ai', 'locale': 'ru', 'name': 'Test', 'contact': 'reply@example.com', 'idea': 'test', 'requestId': str(uuid.uuid4()), 'source': '/ru/'}
         with patch.object(api.smtplib, 'SMTP_SSL', return_value=connection):
             with self.assertRaises(api.ContactError) as error:
                 api.send_mail(payload, CONTACTS, {'username': CONTACTS['email'], 'password': 'test-fixture'})

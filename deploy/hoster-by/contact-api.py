@@ -30,7 +30,6 @@ ORIGINS = {
     'https://itmakers.majesticlemur32.chatgpt.site',
 }
 ID = re.compile(r'^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$')
-EMAIL = re.compile(r'^[A-Za-z0-9.!#$%&\x27*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[A-Za-z]{2,}$')
 
 
 class ContactError(Exception):
@@ -51,18 +50,20 @@ def load_json(path):
     return json.loads(Path(path).read_text(encoding='utf-8'))
 
 
-def validate(payload, types):
+def validate(payload, types, email_pattern):
     """Ограничивает поля и не принимает адрес получателя, From или заголовки от клиента."""
     if not isinstance(payload, dict) or payload.get('website'):
         raise ContactError(400, 'validation')
     result = {}
-    for key, maximum in [('name', 80), ('contact', 160), ('type', 80), ('idea', 2000)]:
+    for key, maximum in [('name', 80), ('contact', 254), ('type', 80), ('idea', 2000)]:
         value = payload.get(key)
         if not isinstance(value, str) or not value.strip() or len(value) > maximum:
             raise ContactError(400, 'validation')
         if any(ord(char) < 32 and (key != 'idea' or char not in '\n\r\t') for char in value):
             raise ContactError(400, 'validation')
         result[key] = value.strip()
+    if not re.fullmatch(email_pattern, result['contact']):
+        raise ContactError(400, 'validation')
     if result['type'] not in types or payload.get('locale') not in ('ru', 'be', 'en'):
         raise ContactError(400, 'validation')
     request_id = payload.get('requestId', '')
@@ -80,7 +81,7 @@ def send_mail(payload, contacts, settings):
     if not settings.get('username') or not settings.get('password'):
         raise ContactError(503, 'unavailable')
     username = settings['username']
-    if not EMAIL.fullmatch(username):
+    if not re.fullmatch(contacts['emailPattern'], username):
         raise ContactError(503, 'unavailable')
     names = {item['id']: item['source'] for item in contacts['types']}
     message = EmailMessage()
@@ -89,11 +90,10 @@ def send_mail(payload, contacts, settings):
     message['Subject'] = 'Заявка с itmakers.by · ' + names[payload['type']]
     message['Date'] = formatdate(localtime=False)
     message['Message-ID'] = make_msgid(domain=username.split('@')[1])
-    if EMAIL.fullmatch(payload['contact']):
-        message['Reply-To'] = payload['contact']
+    message['Reply-To'] = payload['contact']
     message.set_content(
         'Новая заявка с itmakers.by\n\n'
-        + 'Имя: ' + payload['name'] + '\nКонтакт: ' + payload['contact']
+        + 'Имя: ' + payload['name'] + '\nEmail: ' + payload['contact']
         + '\nФормат: ' + names[payload['type']] + '\nЯзык: ' + payload['locale']
         + '\nСтраница: https://itmakers.by' + payload['source']
         + '\nНомер обращения: ' + payload['requestId']
@@ -147,7 +147,7 @@ class ContactService:
             return self.receipts.get(request_id, {}).get('done', False)
 
     def submit(self, raw, client):
-        payload = validate(raw, self.types)
+        payload = validate(raw, self.types, self.contacts['emailPattern'])
         digest = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
         request_id = payload['requestId']
         now = time.monotonic()

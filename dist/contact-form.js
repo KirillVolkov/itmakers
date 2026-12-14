@@ -10,6 +10,8 @@
   if (!element) return;
   const config = JSON.parse(element.textContent);
   const { words, locale } = config;
+  // Одно выражение из публичной конфигурации используется также Python API.
+  const emailPattern = new RegExp(config.emailPattern);
   const receiptKey = 'itmakers.contact.receipt';
   const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   const endpoint =
@@ -33,6 +35,13 @@
   for (const form of document.querySelectorAll('[data-contact-form]')) {
     const button = form.querySelector('[type="submit"]');
     const error = form.querySelector('[data-contact-error]');
+    const email = form.elements.contact;
+    const validateEmail = () => {
+      const value = email.value.trim();
+      email.setCustomValidity(value && !emailPattern.test(value) ? words.errors.email : '');
+    };
+    email.addEventListener('input', validateEmail);
+    email.addEventListener('change', validateEmail);
     let requestId = '',
       fingerprint = '';
     const params = new URLSearchParams(location.search);
@@ -50,9 +59,15 @@
         ]),
       );
       error.hidden = true;
-      if (!data.name || !data.contact || !data.idea) {
+      if (!data.name || !data.idea) {
         error.textContent = words.errors.validation;
         error.hidden = false;
+        return;
+      }
+      if (!emailPattern.test(data.contact)) {
+        error.textContent = words.errors.email;
+        error.hidden = false;
+        email.focus();
         return;
       }
       const content = JSON.stringify(data);

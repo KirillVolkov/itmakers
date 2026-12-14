@@ -10,8 +10,8 @@
   "emailNote": "We’ll send it to the team at {email}. No email app needed.",
   "name": "What should we call you?",
   "namePlaceholder": "Your name",
-  "contact": "How can we reply?",
-  "contactPlaceholder": "Email, phone or Telegram",
+  "contact": "Your contact email",
+  "contactPlaceholder": "name@example.com",
   "type": "What would you like to build?",
   "idea": "A little about your project",
   "ideaPlaceholder": "What you need, what you already have and when you’d like to launch",
@@ -23,16 +23,17 @@
   "services": "Explore our services",
   "back": "Back to the service page",
   "successTitle": "Your enquiry has been sent.",
-  "successText": "Thanks for telling us about your project. We’ll reply using the contact details you provided.",
+  "successText": "Thanks for telling us about your project. We’ll reply to the email address you provided.",
   "successCaption": "Email sent to the itmakers team",
   "neutralTitle": "Let’s talk about your project.",
   "neutralText": "Get in touch in whichever way suits you, or leave an enquiry using our form.",
   "newRequest": "Leave an enquiry",
   "errors": {
-    "validation": "Please check your name, contact details and project description. Fields cannot contain only spaces.",
+    "validation": "Please check your name, email and project description. Fields cannot contain only spaces.",
     "rate_limit": "Too many attempts. Please wait a little or message us on Telegram.",
     "unavailable": "We couldn’t send the email. Try again later or message us on Telegram. Your text is still in the form.",
     "network": "The server didn’t respond. Check your connection and try again. Your text is still in the form.",
-    "pending": "This enquiry is still being sent. Please wait a little before trying again."
+    "pending": "This enquiry is still being sent. Please wait a little before trying again.",
+    "email": "Enter a valid email address, for example name@example.com."
   }
 }

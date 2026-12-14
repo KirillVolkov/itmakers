@@ -35,7 +35,7 @@ function form(config, id = 'contact-form') {
   return `<div class="contact-form-heading"><h2>${esc(words.emailHeading)}</h2><p>${esc(words.emailNote.replace('{email}', config.email))}</p></div>
 <form id="${id}" data-contact-form action="/api/contact" method="post">
 <label>${esc(words.name)}<input name="name" autocomplete="name" placeholder="${esc(words.namePlaceholder)}" required maxlength="80"></label>
-<label>${esc(words.contact)}<input name="contact" placeholder="${esc(words.contactPlaceholder)}" required maxlength="160"></label>
+<label>${esc(words.contact)}<input name="contact" type="email" autocomplete="email" placeholder="${esc(words.contactPlaceholder)}" required maxlength="254"></label>
 <label>${esc(words.type)}<select name="type">${types.map((item) => `<option value="${esc(item.id)}">${esc(item.label)}</option>`).join('')}</select></label>
 <label>${esc(words.idea)}<textarea name="idea" rows="4" placeholder="${esc(words.ideaPlaceholder)}" required maxlength="2000"></textarea></label>
 <div hidden aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>

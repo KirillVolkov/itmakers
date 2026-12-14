@@ -55,6 +55,42 @@ test('contact pages use business contacts and require a receipt before showing s
     );
     assert.equal(config.email, 'itmakers.by@gmail.com');
     assert.equal(config.locale, locale);
+    for (const html of [home, contact]) {
+      assert.equal(tags(html, 'input').filter((tag) => tag.name === 'contact').length, 1);
+      assert.match(
+        html,
+        /<input\b(?=[^>]*\bname="contact")(?=[^>]*\btype="email")(?=[^>]*\brequired\b)[^>]*>/,
+      );
+      assert.equal(
+        tags(html, 'input').find((tag) => tag.name === 'contact')?.autocomplete,
+        'email',
+      );
+    }
+    if (locale === 'ru') assert.equal(config.words.contact, 'Ваш email для контакта');
+    const emailPattern = new RegExp(config.emailPattern);
+    for (const email of [
+      'user@example.com',
+      'First.Last+project@sub.example.by',
+      "o'hara@example.com",
+      'user@xn--d1acufc.xn--p1ai',
+      'USER@XN--D1ACUFC.XN--P1AI',
+    ])
+      assert.ok(emailPattern.test(email), email);
+    for (const email of [
+      '',
+      '@itmakersby',
+      '+375259984974',
+      'user@',
+      'user@example',
+      '.user@example.com',
+      'user..name@example.com',
+      'user@example..com',
+      'user@-example.com',
+      'user@example-.com',
+      'user name@example.com',
+      'a'.repeat(65) + '@example.com',
+    ])
+      assert.ok(!emailPattern.test(email), email);
     assert.ok(
       tags(contact, 'form').some((tag) => tag.action === '/api/contact' && tag.method === 'post'),
     );
