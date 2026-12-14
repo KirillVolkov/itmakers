@@ -106,12 +106,13 @@ test('search pages contain valid JSON-LD and complete social sharing metadata', 
       assert.ok(graph['@graph'].some((item) => item['@type'] === 'BreadcrumbList'));
     }
     const metadata = tags(html, 'meta');
-    if (!url.includes('/services/') && verification.google)
-      assert.equal(
-        metadata.find((tag) => tag.name === 'google-site-verification')?.content,
-        verification.google,
-        url,
-      );
+    if (!url.includes('/services/')) {
+      for (const [provider, value] of Object.entries(verification)) {
+        if (!value) continue;
+        const name = provider === 'google' ? 'google-site-verification' : 'yandex-verification';
+        assert.equal(metadata.find((tag) => tag.name === name)?.content, value, url);
+      }
+    }
     assert.equal(metadata.find((tag) => tag.property === 'og:url')?.content, url);
     assert.equal(
       metadata.find((tag) => tag.name === 'twitter:card')?.content,
@@ -246,11 +247,11 @@ test('business examples stay noindex, while legacy routes and 404 remain usable'
   }
   assert.ok((await fs.stat(path.join(root, 'assets/cases/lapa-luna.jpg'))).size > 1000);
   const entry = await read('index.html');
-  if (verification.google)
-    assert.equal(
-      tags(entry, 'meta').find((tag) => tag.name === 'google-site-verification')?.content,
-      verification.google,
-    );
+  for (const [provider, value] of Object.entries(verification)) {
+    if (!value) continue;
+    const name = provider === 'google' ? 'google-site-verification' : 'yandex-verification';
+    assert.equal(tags(entry, 'meta').find((tag) => tag.name === name)?.content, value);
+  }
   assert.equal(tags(entry, 'link').find((tag) => tag.rel === 'canonical')?.href, origin + '/ru/');
   assert.ok((await read('projects/lumi/index.html')).includes('/ru/demo.js'));
   assert.match(await read('404.html'), /name="robots" content="noindex,follow"/);
